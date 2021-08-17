@@ -8,6 +8,7 @@ Weekly Meeting Time: Thursday 1200
 ## Week 4
 
 Everyone: Create design sketch
+
 Everyone: Create design skeleton
 
 ## Week 5
