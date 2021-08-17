@@ -1,13 +1,18 @@
 # List the membership of this group.  (Remove entries if you have fewer
 # than three members.)
 #
+# The focus just says what each member is willing to focus on, so they will
+# be the designated member for said area. This is not strict and may change.
 
 members:
   - name: Zack Noyes
     uid: u6867384
     contact: IEatCode#3826
+    focus: AI, Solution Structure
   - name: Andrew Kerr
     uid: u7286774
+    focus: Design
   - name: Olivia Walters
     uid: u7280249
     discord: olivax727#0898
+    focus: Documentaition, Algorithims
