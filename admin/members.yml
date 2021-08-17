@@ -7,12 +7,17 @@
 members:
   - name: Zack Noyes
     uid: u6867384
-    contact: IEatCode#3826
+    email: u6867384@anu.edu.au
+    discord: IEatCode#3826
     focus: AI, Solution Structure
   - name: Andrew Kerr
     uid: u7286774
-    focus: Design
+    discord: Andrew Kerr#2130
+    email: u7286774@anu.edu.au
+    mobile: 0467 553 808
+    focus: Visuals / GUI, AI
   - name: Olivia Walters
     uid: u7280249
     discord: olivax727#0898
-    focus: Documentaition, Algorithims
+    email: u7280249@anu.edu.au
+    focus: Documentation, Algorithms
