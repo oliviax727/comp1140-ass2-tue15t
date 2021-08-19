@@ -1,13 +1,23 @@
 # List the membership of this group.  (Remove entries if you have fewer
 # than three members.)
 #
+# The focus just says what each member is willing to focus on, so they will
+# be the designated member for said area. This is not strict and may change.
 
 members:
   - name: Zack Noyes
     uid: u6867384
-    contact: IEatCode#3826
+    email: u6867384@anu.edu.au
+    discord: IEatCode#3826
+    focus: AI, Solution Structure
   - name: Andrew Kerr
     uid: u7286774
+    discord: Andrew Kerr#2130
+    email: u7286774@anu.edu.au
+    mobile: 0467 553 808
+    focus: Visuals / GUI, AI
   - name: Olivia Walters
     uid: u7280249
     discord: olivax727#0898
+    email: u7280249@anu.edu.au
+    focus: Documentation, Algorithms
