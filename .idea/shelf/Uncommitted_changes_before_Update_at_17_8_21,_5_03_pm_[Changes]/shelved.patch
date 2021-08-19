@@ -1,0 +1,40 @@
+Index: admin/members.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+># List the membership of this group.  (Remove entries if you have fewer\n# than three members.)\n#\n\nmembers:\n  - name:\n    uid:\n  - name:\n    uid:\n  - name:\n    uid:\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/admin/members.yml b/admin/members.yml
+--- a/admin/members.yml	(revision 9454375ad23a64bbfcbd135aca14b2c3d32fa885)
++++ b/admin/members.yml	(date 1629182833515)
+@@ -7,5 +7,6 @@
+     uid:
+   - name:
+     uid:
+-  - name:
+-    uid:
++  - name: Olivia Walters
++    uid: u7280249
++    discord: olivax727#0898
+Index: .idea/runConfigurations.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/runConfigurations.xml b/.idea/runConfigurations.xml
+new file mode 100644
+--- /dev/null	(date 1629182834043)
++++ b/.idea/runConfigurations.xml	(date 1629182834043)
+@@ -0,0 +1,10 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="RunConfigurationProducerService">
++    <option name="ignoredProducers">
++      <set>
++        <option value="com.android.tools.idea.compose.preview.runconfiguration.ComposePreviewRunConfigurationProducer" />
++      </set>
++    </option>
++  </component>
++</project>
+\ No newline at end of file
