@@ -7,8 +7,4 @@ public class State {
     Agent blackAgent;
     Agent whiteAgent;
 
-    void changePlayer() {
-
-    }
-
 }

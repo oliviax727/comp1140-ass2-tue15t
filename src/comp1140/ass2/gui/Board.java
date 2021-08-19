@@ -1,11 +1,14 @@
 package comp1140.ass2.gui;
 
+import comp1140.ass2.controller.MoveMaker;
+import comp1140.ass2.model.Move;
+import comp1140.ass2.model.State;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class Board extends Application {
+public class Board extends Application implements MoveMaker {
 
     private static final int BOARD_WIDTH = 933;
     private static final int BOARD_HEIGHT = 700;
@@ -22,4 +25,10 @@ public class Board extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+
+    @Override
+    public Move getMove(State state) { return null; }
+
+    // There might be other methods here, but it really depends on the template
+    // we get given.
 }
