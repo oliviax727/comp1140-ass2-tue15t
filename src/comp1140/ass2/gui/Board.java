@@ -1,7 +1,7 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.controller.MoveMaker;
-import comp1140.ass2.model.Move;
+import comp1140.ass2.model.Step;
 import comp1140.ass2.model.State;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -27,7 +27,7 @@ public class Board extends Application implements MoveMaker {
     }
 
     @Override
-    public Move getMove(State state) { return null; }
+    public Step getStep(State gameState) { return null; }
 
     // There might be other methods here, but it really depends on the template
     // we get given.

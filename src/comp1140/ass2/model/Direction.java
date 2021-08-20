@@ -7,4 +7,7 @@ public enum Direction {
     EAST,
     SOUTH,
     WEST;
+    public Location toPoint() {
+        return null;
+    }
 }

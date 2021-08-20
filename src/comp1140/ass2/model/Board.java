@@ -2,15 +2,18 @@ package comp1140.ass2.model;
 
 public class Board {
 
-    private Piece[][] pieces;
+    private Die[][] pieces;
 
-    public Piece getPieceAt(int x, int y) { return null; }
-
-    public void makeMove(Move move) {}
-
-    // For debugging
-    public void printBoard() {}
+    public static final Board initialBoard = null;
 
     Board() {}
 
+    public Die getPieceAt(Location location) { return null; }
+
+    public void setPieceAt(Location location) {}
+
+    public void makeStep(Step Step) {}
+
+    // For debugging
+    public void printBoard() {}
 }
