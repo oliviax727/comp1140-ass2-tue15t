@@ -1,26 +1,28 @@
 package comp1140.ass2.model;
 
+import java.util.Objects;
+
+
 public class Location {
-    private int x;
-    private int y;
+    // Coordinate on Board
+    public int x;
+    public int y;
 
-    Location (int x, int y) {}
+    // Constructor given x and y position
+    Location(int x, int y) {}
 
-    public void setX(int x) {
-    }
-
-    public void setY(int y) {
-    }
-
-    public int getX() {
-        return 0;
-    }
-
-    public int getY() {
-        return 0;
-    }
-
+    /**
+     * @return Is location on the 7x7 board.
+     */
     public boolean onBoard() {
+        return false;
+    }
+
+    /**
+     * @param location Other location
+     * @return Checks that this location is the same position as the otther location.
+     */
+    public boolean equals(Location location) {
         return false;
     }
 
