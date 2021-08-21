@@ -26,6 +26,12 @@ public class Board extends Application implements MoveMaker {
         primaryStage.show();
     }
 
+    /**
+     * Given a current game state, it will return a step (move) for the human player to play.
+     *
+     * @param gameState Current game state
+     * @return Step (move) decided by the human player
+     */
     @Override
     public Step getStep(State gameState) { return null; }
 
