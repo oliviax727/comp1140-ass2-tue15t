@@ -1,5 +1,5 @@
 package comp1140.ass2.model;
-package java.util;
+package java.util.List;
 
 public class Move {
     Location diceLoc;
