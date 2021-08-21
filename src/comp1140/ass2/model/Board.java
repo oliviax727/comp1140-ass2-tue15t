@@ -23,7 +23,7 @@ public class Board {
      * @param location Location on board
      * @param piece A die
      */
-    public void setPieceAt(Location location, Die piece) {}
+    private void setPieceAt(Location location, Die piece) {}
 
     /**
      * Applies the step (move) to the board.

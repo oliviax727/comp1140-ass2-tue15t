@@ -4,6 +4,8 @@ public class Location {
     private int x;
     private int y;
 
+    Location (int x, int y) {}
+
     public void setX(int x) {
     }
 

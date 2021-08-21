@@ -7,7 +7,7 @@ public class Step {
 
     static class TipStep extends Step {}
     static class JumpStep extends Step {}
-    static class Pass extends Step {}
+    static class EndMove extends Step {}
 
     public Location getLoc() {
         return null;

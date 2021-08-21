@@ -20,6 +20,7 @@ class Die {
 
     Die(Player player) {} //Default Starting Die for a player
 
+    // Set values of the die
     private void setValues(int topValue, int bottomValue, int northValue, int eastValue, int southValue, int westValue)
     { }
 
@@ -30,7 +31,6 @@ class Die {
     // Top and bottom should not be passed into this (make an assertion in the
     // actual program)
     public void tipTo(Direction dir) {}
-    public void jumpIn(Direction dir) {}
 
     public int getValueAt(Direction dir) { return 0; }
 

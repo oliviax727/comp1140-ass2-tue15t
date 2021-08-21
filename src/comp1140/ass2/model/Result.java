@@ -1,6 +1,6 @@
 package comp1140.ass2.model;
 
-public enum GameOver implements Turn {
+public enum Result {
     BLACK_WIN,
     WHITE_WIN,
     DRAW

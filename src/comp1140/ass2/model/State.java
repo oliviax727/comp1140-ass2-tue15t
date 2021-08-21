@@ -38,6 +38,11 @@ public class State {
         return false;
     }
 
+    public Result getResult() {
+        assert isGameOver();
+        return null;
+    }
+
     public boolean isDraw() { return false; }
 
     public Player getWinner() { return null; }

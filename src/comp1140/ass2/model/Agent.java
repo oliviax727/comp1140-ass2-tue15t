@@ -32,7 +32,7 @@ public class Agent {
     }
 
     /**
-     * @return player name
+     * @return Name of player (name)
      */
     public String getName() {
         return null;
