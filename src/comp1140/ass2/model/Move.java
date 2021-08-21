@@ -1,10 +1,14 @@
 package comp1140.ass2.model;
+package java.util.*;
 
-public class Step {
+public class Move {
     Location diceLoc;
-    Direction dir;
-    boolean finishMoveAfterStep;
+    List<Step> steps;
 
+    static class Step {
+        boolean finishMoveAfterStep;
+        Direction dir;
+    }
     static class TipStep extends Step {}
     static class JumpStep extends Step {}
     static class Pass extends Step {}
