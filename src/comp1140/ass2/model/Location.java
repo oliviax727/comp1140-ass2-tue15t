@@ -20,7 +20,7 @@ public class Location {
 
     /**
      * @param location Other location
-     * @return Checks that this location is the same position as the otther location.
+     * @return Checks that this location is the same position as the other location.
      */
     public boolean equals(Location location) {
         return false;

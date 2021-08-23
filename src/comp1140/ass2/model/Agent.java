@@ -3,9 +3,9 @@ package comp1140.ass2.model;
 import comp1140.ass2.controller.MoveMaker;
 
 public class Agent {
-    private final Player player = null;
-    private final MoveMaker moveMaker = null;
-    private final String name = null;
+    private final Player player = null; // Black or white
+    private final MoveMaker moveMaker = null; // Code used to make a move, e.g. AI5, Human...
+    private final String name = null; // Player name
 
     /**
      * Given a player, moveMaker, and name, construct the corresponding Agent.
