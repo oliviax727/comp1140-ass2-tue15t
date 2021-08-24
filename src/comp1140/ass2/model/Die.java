@@ -27,9 +27,13 @@ class Die {
             {3, 0, 2, 5, 4, 1}  // WEST   Left Rotation
     };
 
+    // Initial Black/White Dice
+    public static final Die initialBlackDie = new Die(Player.BLACK);
+    public static final Die initialWhiteDie = new Die(Player.WHITE);
+
     // Corresponds to each side adding up to 7, in an order equal to what is seen on the Cublino README
-    private static final int[] initialBlackDie = new int[] {6, 5, 4, 2, 3, 1};
-    private static final int[] initialWhiteDie = new int[] {6, 2, 3, 5, 4, 1};
+    private static final int[] initialBlackDieArr = new int[] {6, 5, 4, 2, 3, 1};
+    private static final int[] initialWhiteDieArr = new int[] {6, 2, 3, 5, 4, 1};
 
     // Construct a die with given player and sides
     Die(Player player, int[] values) {
@@ -40,10 +44,10 @@ class Die {
     //Default Starting Die for a player
     Die(Player player) {
         if (player == Player.BLACK) {
-            this.dice = initialBlackDie;
+            this.dice = initialBlackDieArr;
         }
         else if (player == Player.WHITE) {
-            this.dice = initialWhiteDie;
+            this.dice = initialWhiteDieArr;
         }
         this.owner = player;
     }
