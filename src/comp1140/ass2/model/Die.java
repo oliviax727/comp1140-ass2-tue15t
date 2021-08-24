@@ -18,7 +18,7 @@ class Die {
     */
     private int[] dice;
 
-    private int[][] permutation = new int[][] {
+    private final int[][] permutation = new int[][] {
             {0, 4, 1, 2, 3, 5}, // UP     AntiClockwise Horizontal
             {0, 2, 3, 4, 1, 5}, // DOWN   Clockwise Horizontal
             {4, 1, 0, 3, 5, 2}, // NORTH  Forward Rotation
