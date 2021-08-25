@@ -1,11 +1,14 @@
 package comp1140.ass2.gui;
 
+import comp1140.ass2.controller.MoveMaker;
+import comp1140.ass2.model.Step;
+import comp1140.ass2.model.State;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class Board extends Application {
+public class Board extends Application implements MoveMaker {
 
     private static final int BOARD_WIDTH = 933;
     private static final int BOARD_HEIGHT = 700;
@@ -22,4 +25,16 @@ public class Board extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+
+    /**
+     * Given a current game state, it will return a step (move) for the human player to play.
+     *
+     * @param gameState Current game state
+     * @return Step (move) decided by the human player
+     */
+    @Override
+    public Step getStep(State gameState) { return null; }
+
+    // There might be other methods here, but it really depends on the template
+    // we get given.
 }
