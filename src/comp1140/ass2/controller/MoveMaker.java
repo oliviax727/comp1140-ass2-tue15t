@@ -10,5 +10,6 @@ public interface MoveMaker {
      * @param gameState Current game state
      * @return Step (move) decided by Agent
      */
-    Step getStep(State gameState);
+
+    Step getStep(State gameState, int maxTime);
 }

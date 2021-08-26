@@ -33,7 +33,7 @@ public class Board extends Application implements MoveMaker {
      * @return Step (move) decided by the human player
      */
     @Override
-    public Step getStep(State gameState) { return null; }
+    public Step getStep(State gameState, int maxTime) { return null; }
 
     // There might be other methods here, but it really depends on the template
     // we get given.
