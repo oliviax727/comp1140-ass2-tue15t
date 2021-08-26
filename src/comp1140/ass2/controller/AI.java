@@ -3,7 +3,17 @@ package comp1140.ass2.controller;
 import comp1140.ass2.model.Step;
 import comp1140.ass2.model.State;
 
+import java.lang.reflect.Method;
+import java.util.Map;
+
 public class AI implements MoveMaker {
+
+    Method aiType;
+
+    AI(String aiType) throws NoSuchMethodException {
+        Class[] args = new Class[]{State.class, Integer.class};
+        this.aiType = this.getClass().getMethod("getStep", args);
+    }
 
     /**
      * Given a current game state, it will return a step (move) for the AI to play.
@@ -12,6 +22,18 @@ public class AI implements MoveMaker {
      * @return Step (move) decided by AI
      */
     @Override
-    public Step getStep(State gameState) { return null; }
+    public Step getStep(State gameState, int maxTime) {
+        final long start = System.currentTimeMillis();
+        long end;
+        do {
+            end = System.currentTimeMillis();
+
+        } while (end - start < maxTime);
+        return null;
+    }
+
+    private Step runAI(State gameState, int generation) {
+        return null;
+    }
 
 }
