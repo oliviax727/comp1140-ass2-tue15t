@@ -1,5 +1,6 @@
 package comp1140.ass2.model;
 
+import java.security.InvalidParameterException;
 import java.util.Arrays;
 
 class Die {
@@ -27,13 +28,10 @@ class Die {
             {3, 0, 2, 5, 4, 1}  // WEST   Left Rotation
     };
 
-    // Initial Black/White Dice
-    public static final Die initialBlackDie = new Die(Player.BLACK);
-    public static final Die initialWhiteDie = new Die(Player.WHITE);
-
-    // Corresponds to each side adding up to 7, in an order equal to what is seen on the Cublino README
-    private static final int[] initialBlackDieArr = new int[] {6, 5, 4, 2, 3, 1};
-    private static final int[] initialWhiteDieArr = new int[] {6, 2, 3, 5, 4, 1};
+    // Corresponds to each side adding up to 7, in an
+    // order equal to what is seen on the Cublino README.
+    private static final int[] INITIAL_BLACK = new int[] {6, 5, 4, 2, 3, 1};
+    private static final int[] INITIAL_WHITE = new int[] {6, 2, 3, 5, 4, 1};
 
     // Construct a die with given player and sides
     Die(Player player, int[] values) {
@@ -44,27 +42,30 @@ class Die {
     //Default Starting Die for a player
     Die(Player player) {
         if (player == Player.BLACK) {
-            this.dice = initialBlackDieArr;
+            this.dice = INITIAL_BLACK;
         }
         else if (player == Player.WHITE) {
-            this.dice = initialWhiteDieArr;
+            this.dice = INITIAL_WHITE;
         }
         this.owner = player;
     }
 
     // Set values of the die
-    private void setValues(int[] values) {
-        dice = values;
-    }
-    private void setValues(Direction dir, int value) {
-        dice[dir.ordinal()] = value;
-    }
+    private void setValues(int[] values) { dice = values; }
+
+    private void setValueAt(Direction dir, int value) { dice[dir.ordinal()] = value; }
 
     /**
      * Rotate die in direction.
      * @param dir Direction of tipping the die.
      */
-    public void tipTo(Direction dir) { rotate(dir); }
+    public void tipTo(Direction dir) {
+        if (dir == Direction.UP || dir == Direction.DOWN) {
+            throw new InvalidParameterException("The tipTo method does not allow Direction.UP and Direction.DOWN as inputs");
+        } else {
+            rotate(dir);
+        }
+    }
 
     public int getValueAt(Direction dir) { return dice[dir.ordinal()]; }
 
@@ -81,9 +82,7 @@ class Die {
      * Top and bottom rotations follow right-hand rule
      * e.g. Top = Rotate Anticlockwise
     */
-    private void rotate(Direction x) {
-        rotate(x.ordinal());
-    }
+    private void rotate(Direction x) { rotate(x.ordinal()); }
 
     // Rotate given an integer rotation
     private void rotate(int x) {
