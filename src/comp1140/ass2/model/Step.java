@@ -34,4 +34,16 @@ public class Step {
     public String toString() {
         return "";
     }
+
+    // Creates a step based on a decoding string
+    public static Step decode(Step encoding) {
+        //TODO Step Decoding
+        return null;
+    }
+
+    // Returns a step as an encoding string
+    public static String encode(Step step) {
+        //TODO Step Encoding
+        return "";
+    }
 }

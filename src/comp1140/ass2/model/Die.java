@@ -92,4 +92,16 @@ class Die {
         }
         dice = temp;
     }
+
+    // Creates a die based on a decoding string
+    public static Die decode(String encoding) {
+        //TODO Die Decoding
+        return null;
+    }
+
+    // Returns a die as an encoding string
+    public static String encode(Die die) {
+        //TODO Die Encoding
+        return "";
+    }
 }

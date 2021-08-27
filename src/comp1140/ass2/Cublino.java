@@ -26,7 +26,7 @@ public class Cublino {
      * @return true if the input state is well formed, otherwise false
      */
     public static Boolean isStateWellFormed(String state) {
-        return null; // FIXME Task 3 (P)
+        return null; //FIXME Task 3 (P)
     }
 
     /**
@@ -53,7 +53,7 @@ public class Cublino {
      * @return true if the input state is valid, otherwise false
      */
     public static Boolean isStateValid(String state) {
-        return null; // FIXME Task 4 (P)
+        return null; //FIXME Task 4 (P)
     }
 
     /**
@@ -71,7 +71,7 @@ public class Cublino {
      * @return 1 if player one has won, 2 if player two has won, 3 if the result is a draw, otherwise 0.
      */
     public static int isGameOverPur(String state) {
-        return -1; // FIXME Task 6 (D)
+        return -1; //FIXME Task 6 (D)
     }
 
     /**
@@ -96,7 +96,7 @@ public class Cublino {
      * @return true if the step is valid for the given state, otherwise false
      */
     public static Boolean isValidStepPur(String state, String step) {
-        return null; // FIXME Task 7 (D)
+        return null; //FIXME Task 7 (D)
     }
 
     /**
@@ -122,7 +122,7 @@ public class Cublino {
      * @return true if the move is valid for the given state, otherwise false
      */
     public static Boolean isValidMovePur(String state, String move) {
-        return null; // FIXME Task 8 (P)
+        return null; //FIXME Task 8 (P)
     }
 
     /**
@@ -139,7 +139,7 @@ public class Cublino {
      * @return the resulting state after the move has been applied
      */
     public static String applyMovePur(String state, String move) {
-        return null; // FIXME Task 9 (P)
+        return null; //FIXME Task 9 (P)
     }
 
     /**
@@ -156,8 +156,8 @@ public class Cublino {
      * @return a valid move for the current game state.
      */
     public static String generateMovePur(String state) {
-        return null; // FIXME Task 11 (D)
-        // FIXME Task 13 (HD): Implement a "smart" generateMove()
+        return null; //FIXME Task 11 (D)
+        //FIXME Task 13 (HD): Implement a "smart" generateMove()
     }
 
     /**
@@ -173,7 +173,7 @@ public class Cublino {
      * @return 1 if player one has won, 2 if player two has won, otherwise 0.
      */
     public static int isGameOverContra(String state) {
-        return -1; // FIXME Task 14a (HD)
+        return -1; //FIXME Task 14a (HD)
     }
 
     /**
@@ -191,7 +191,7 @@ public class Cublino {
      * @return the resulting state after the move has been applied
      */
     public static String applyMoveContra(String state, String move) {
-        return null; // FIXME Task 14b (HD)
+        return null; //FIXME Task 14b (HD)
     }
 
     /**
@@ -205,7 +205,7 @@ public class Cublino {
      * @return a move for the current game state.
      */
     public static String generateMoveContra(String state) {
-        return null; // FIXME Task 14c (HD)
+        return null; //FIXME Task 14c (HD)
     }
 
 }

@@ -15,4 +15,16 @@ public class Move {
     public Step[] getSteps() {
         return null;
     }
+
+    // Creates a move based on a decoding string
+    public static Move decode(String encoding) {
+        //TODO Move Decoding
+        return null;
+    }
+
+    // Returns a move as an encoding string
+    public static String encode(Move move) {
+        //TODO Move Encoding
+        return "";
+    }
 }

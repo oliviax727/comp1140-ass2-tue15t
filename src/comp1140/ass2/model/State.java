@@ -109,4 +109,16 @@ public class State {
     public String toString() {
         return "";
     }
+
+    // Creates a state based on a decoding string
+    public static State decode(String encoding) {
+        //TODO State Decoding
+        return null;
+    }
+
+    // Returns a state as an encoding string
+    public static String encode(State state) {
+        //TODO State Encoding
+        return "";
+    }
 }
