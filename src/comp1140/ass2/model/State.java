@@ -5,10 +5,10 @@ public class State {
 
     private Board board; // Game board
     private Turn currentTurn; // Current turn
-    private final Agent blackAgent = null; // Agent playing for black
-    private final Agent whiteAgent = null; // Agent playing for white
-    private boolean isFirstStep; //useful for deciding if you are allowed to jump step, or finish your move
-
+    private final Agent blackAgent; // Agent playing for black
+    private final Agent whiteAgent; // Agent playing for white
+    private final boolean isPur; // Is the game Cublino Pur or Contra?
+    private boolean isFirstStep; // Is it the first step?
     private static Board initialBoard; // Board at start of the game
 
     /**
@@ -16,7 +16,11 @@ public class State {
      * @param blackAgent Black player agent
      * @param whiteAgent White player agent
      */
-    State(Agent blackAgent, Agent whiteAgent) {
+    State(Agent blackAgent, Agent whiteAgent, boolean isPur, boolean whiteTurn) {
+        this.blackAgent = blackAgent;
+        this.whiteAgent = whiteAgent;
+        this.isPur = isPur;
+        currentTurn = whiteTurn? Turn.WHITE_TURN: Turn.BLACK_TURN;
     }
 
     /**

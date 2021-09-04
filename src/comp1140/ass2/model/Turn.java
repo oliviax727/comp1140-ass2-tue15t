@@ -4,5 +4,13 @@ package comp1140.ass2.model;
 public enum Turn {
     WHITE_TURN,
     BLACK_TURN,
-    GAMEOVER
+    GAMEOVER;
+
+    Turn otherTurn() {
+        if (this == WHITE_TURN) {
+            return BLACK_TURN;
+        } else {
+            return WHITE_TURN;
+        }
+    }
 }
