@@ -106,6 +106,7 @@ class Die {
 
     // Creates a die based on a decoding string - assumes that the encoding is valid
     // TODO change to other method (Olivia)
+    // TODO @Olivia: When you change this - I suggest making this take in a char rather than a String, as that is all that is used.
     public static Die decode(String encoding) {
         /*
          * Our die decode function only cares about its permutation
