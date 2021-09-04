@@ -65,6 +65,9 @@ class Die {
         assert (isValidCharacter(character));
         String encoding = Character.toString(character);
 
+        // TODO @OLivia: Non-urgent, but probably fix this. Right now its got
+        //  my dodgy code of converting to a string and back again. I figured
+        //  you'd want to decide how to make the change.
         int state = (int)encoding.toUpperCase().charAt(0) - 65;
 
         if (encoding.toUpperCase().charAt(0) == encoding.charAt(0)) {

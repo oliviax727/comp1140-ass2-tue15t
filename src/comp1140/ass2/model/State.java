@@ -31,7 +31,7 @@ public class State {
         // TODO State Decoding (Olivia)
         //  please use `isCharPur`, and the `Board(String die)` constructor.
         //  These functions will be useful. Also make sure to
-        //  assert `(isValid(encoding));` at the start.
+        //  `assert (isValid(encoding));` at the start.
         // To stop errors (remove this when implementing):
         this(null, null, false, false);
     }
