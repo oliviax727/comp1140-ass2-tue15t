@@ -1,8 +1,12 @@
 package comp1140.ass2.model;
 
 import java.security.InvalidParameterException;
-import java.util.Arrays;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.IntStream;
+
+import static comp1140.ass2.model.Direction.*;
+import static comp1140.ass2.model.Player.BLACK;
+import static comp1140.ass2.model.Player.WHITE;
 
 class Die {
     // Black or White Die?
@@ -35,14 +39,7 @@ class Die {
     private static final int[] INITIAL_WHITE = new int[] {6, 2, 3, 5, 4, 1};
 
     // A standard die arrangement used to decode die strings
-    private static final int[] INITIAL_ALL = new int[] {1, 2, 3, 5, 4, 6};
-    private static final Map<Integer, Direction> DECODE_MAP = Map.of(
-            2, Direction.EAST,
-            3, Direction.SOUTH,
-            4, Direction.NORTH,
-            5, Direction.WEST,
-            6, Direction.UP
-            );
+    private static final int[] INITIAL_ALL = new int[] {1, 2, 4, 5, 3, 6};
 
     // Construct a die with given player and sides
     Die(Player player, int[] values) {
@@ -55,59 +52,63 @@ class Die {
         if (player == Player.BLACK) {
             this.dice = INITIAL_BLACK;
         }
-        else if (player == Player.WHITE) {
+        else if (player == WHITE) {
             this.dice = INITIAL_WHITE;
         }
         this.owner = player;
     }
 
-    // Constructs a die based on a decoding string - asserts that the encoding is valid
-    public Die(char character) {
+    /**
+     * Constructs a dice object based on a character given. See README.md for
+     * details of this encoding.
+     * @param value the character to be converted into a die
+     */
+    public Die(char value) {
         /*
          * Our die decode function only cares about its permutation
          * state. The position is dealt with at a higher level.
          */
 
-        this(Player.BLACK, INITIAL_ALL);
+        // Start with the initial die coloured white.
+        this(WHITE, INITIAL_ALL);
 
-        assert (isValidCharacter(character));
+        // Make sure the character is valid.
+        assert isValidCharacter(value);
 
-        // TODO @Olivia: I didn't want to mess with the internals of your function,
-        //  but if you agree with this being a char, then there are probably cleaner
-        //  ways to implement this back. For now I've just converted it back to a string.
-        //  I have also made some other changes, so could you please make sure
-        //  you're okay with them?
-        String encoding = Character.toString(character);
+        // Set the owner to black if required, and change the value to be
+        // in the range 0-23.
+        if (value >= 97) {
+            owner = BLACK;
+            value -= 32;
+        }
+        value -= 65;
 
-        int state = (int)encoding.toUpperCase().charAt(0) - 64;
+        // Value of the top of the die.
+        int top = (value / 4) + 1;
 
-        if (encoding.toUpperCase().charAt(0) == encoding.charAt(0)) {
-            this.owner = Player.WHITE;
+        // Rotate the dice so the correct value is facing up
+        switch (top) {
+            case 1: break;
+            case 2: rotate(WEST); break;
+            case 3: rotate(SOUTH); break;
+            case 4: rotate(NORTH); break;
+            case 5: rotate(EAST); break;
+            case 6: rotate(NORTH); rotate(NORTH); break;
         }
 
-        int top = (state / 4) + 1;
+        // Create a list of the die's side values so that it can be sorted and
+        // the one that should be at the front can be determined.
+        ArrayList<Integer> sides = new ArrayList<Integer>();
+        sides.add(dice[1]);
+        sides.add(dice[2]);
+        sides.add(dice[3]);
+        sides.add(dice[4]);
+        Collections.sort(sides);
+        int front = sides.get(value % 4);
 
-        switch (top) {
-            // Rotate the initial die so that the first number is up top
-            case 6:
-                this.rotate(Direction.NORTH);
-                this.rotate(Direction.NORTH);
-            case 2: case 3: case 4: case 5:
-                this.rotate(DECODE_MAP.get(top));
-            default:
-                // Rotate the die so that the second number is facing north
-                // PART 1 - Finding the correct value of the second number
-                int addOn = 2;
-                int cropTop = (top > 3 ? 7 - top: top) - 1;
-                if (state % 4 < cropTop) { addOn = 1; }
-                else if (state % 4 > 4 - cropTop) { addOn = 3; }
-
-                int front = top + (state % 4) + addOn;
-
-                // PART 2 - Rotate the die until the correct face is seen in front
-                while (this.getValueAt(Direction.NORTH) != front) {
-                    this.rotate(Direction.UP);
-                }
+        // Rotate the die until the correct face is seen in front
+        while (getValueAt(Direction.NORTH) != front) {
+            rotate(UP);
         }
     }
 
@@ -155,7 +156,6 @@ class Die {
     }
 
     // Returns a die as an encoding string
-    // TODO @Olivia: Could you check that the changes to this function are also fine
     public char encode() {
         int front = getValueAt(Direction.NORTH); int top = getValueAt(Direction.UP);
 
@@ -166,7 +166,7 @@ class Die {
         if (front > 7-top) { substate++; }
 
         state += front - substate;
-        return (char)(state+64);
+        return (char)(state+65);
     }
 
     /**
