@@ -22,10 +22,10 @@ class Die {
 
     private final int[][] permutation = new int[][] {
             {0, 2, 3, 4, 1, 5}, // UP     Anti-Clockwise Horizontal
-            {1, 5, 2, 0, 4, 3}, // SOUTH  Backward Rotation
-            {2, 1, 5, 3, 0, 4}, // WEST   Left Rotation
-            {3, 0, 2, 5, 4, 1}, // NORTH  Forward Rotation
-            {4, 1, 0, 3, 5, 2}, // EAST   Right Rotation
+            {1, 5, 2, 0, 4, 3}, // NORTH  Forward Rotation
+            {2, 1, 5, 3, 0, 4}, // EAST   Right Rotation
+            {3, 0, 2, 5, 4, 1}, // SOUTH  Backward Rotation
+            {4, 1, 0, 3, 5, 2}, // WEST   Left Rotation
             {0, 4, 1, 2, 3, 5}  // DOWN   Clockwise Horizontal
 
     };
@@ -133,7 +133,7 @@ class Die {
     private void rotate(Direction x) { rotate(x.ordinal()); }
 
     // Rotate given an integer rotation
-    private void rotate(int x) {
+    protected void rotate(int x) {
         int[] temp = new int[6];
         for (int i = 0; i < 6; i ++) {
             temp[permutation[x][i]] = dice[i];

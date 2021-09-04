@@ -9,9 +9,16 @@ import static org.junit.jupiter.api.Assertions.*;
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class DieTest {
 
+    private static final int[] ROTATE_STATES = {1, 4, 5, 2, 3, 1};
+
     @Test
     public void testDieRotations () {
         // Probably not needed - will do later
+        for (int i = 0; i < 6; i++) {
+            Die d = new Die(Player.WHITE, new int[]{1, 2, 3, 4, 5, 6});
+            d.rotate(i);
+            assertEquals(ROTATE_STATES[i], d.getValueAt(Direction.UP));
+        }
     }
 
     private static final int[] FRONT_STATES = {
