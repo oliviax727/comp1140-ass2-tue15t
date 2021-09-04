@@ -78,9 +78,41 @@ public class State {
      */
     public Step[] getLegalSteps() { return null; }
 
+    /**
+     * Determines if a state string is well-formed as per the format
+     * in README.md.
+     *
+     * @param stateString a string representing a game state
+     * @return true if the input state is well formed, otherwise false
+     */
     public static boolean isWellFormed(String stateString) {
-        // TODO (Zack)
-        return false;
+
+        // Basic check
+        if (stateString == null || stateString.length() == 0) return false;
+
+        // Check first character
+        if (!isValidGameType(stateString.charAt(0))) return false;
+
+        // Check correct length
+        if (stateString.length() % 3 != 1) return false;
+
+        // Check each die is well-formed
+        for (int i = 1; i < stateString.length(); i+=3)
+            if (!Board.isDieWellFormed(stateString.substring(i, i+3)))
+                return false;
+
+        return true;
+    }
+
+    /**
+     * Determines if a game type character is valid. To be valid it must be
+     * either 'P', 'C', 'p', or 'c'.
+     *
+     * @param c a character to be checked
+     * @return true if the character is valid, otherwise false
+     */
+    private static boolean isValidGameType(char c) {
+        return (c == 'P' || c == 'C' || c == 'p' || c == 'c');
     }
 
     public static boolean isValid(String stateString) {
