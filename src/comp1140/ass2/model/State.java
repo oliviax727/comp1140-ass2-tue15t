@@ -1,5 +1,8 @@
 package comp1140.ass2.model;
 
+import static comp1140.ass2.model.Player.BLACK;
+import static comp1140.ass2.model.Player.WHITE;
+
 // Represents a game state
 public class State {
 
@@ -25,9 +28,11 @@ public class State {
 
     // Creates a state based on a decoding string
     public State(String encoding) {
-        // Should probably call the method above
         // TODO State Decoding (Olivia)
-        // To stop errors:
+        //  please use `isCharPur`, and the `Board(String die)` constructor.
+        //  These functions will be useful. Also make sure to
+        //  assert `(isValid(encoding));` at the start.
+        // To stop errors (remove this when implementing):
         this(null, null, false, false);
     }
 
@@ -98,7 +103,7 @@ public class State {
 
         // Check each die is well-formed
         for (int i = 1; i < stateString.length(); i+=3)
-            if (!Board.isDieWellFormed(stateString.substring(i, i+3)))
+            if (!isDieWellFormed(stateString.substring(i, i+3)))
                 return false;
 
         return true;
@@ -115,9 +120,95 @@ public class State {
         return (c == 'P' || c == 'C' || c == 'p' || c == 'c');
     }
 
+    private static boolean isCharPur(char c) {
+        assert isValidGameType(c);
+        return (c == 'P' || c == 'p');
+    }
+
+    /**
+     * Determines if a die string is well-formed as per the format
+     * in README.md. Note that this method is placed here because die strings,
+     * when the location is included, only make sense in the context of
+     * a game.
+     *
+     * This function works by inspecting the ASCII values of each of the
+     * characters given.
+     *
+     * @param die a string representing a die orientation and placement
+     * @return true if the die string is well formed, otherwise false
+     */
+    public static boolean isDieWellFormed(String die) {
+        return die != null && die.length() == 3 &&
+                Die.isValidCharacter(die.charAt(0)) &&
+                Location.isValidString(die.substring(1, 3));
+    }
+
+    /**
+     * Determines whether the input state is valid. That is, it satisfies the
+     * conditions below (copied from task specification):
+     *
+     * [Both Variants]
+     * 1. The game state is well formed.
+     * 2. No two dice occupy the same position on the board.
+     *
+     * [Pur]
+     * 3. Each player has exactly seven dice.
+     * 4. Both players do not have all seven of their dice on the opponent's end of the board (as the game would have
+     * already finished before this)
+     *
+     * [Contra]
+     * 5. Each player has no more than seven dice.
+     * 6. No more than one player has a dice on the opponent's end of the board.
+     *
+     * @param stateString a string representing a game state
+     * @return true if the input state is valid, otherwise false
+     */
     public static boolean isValid(String stateString) {
-        // TODO (Zack)
-        return false;
+
+        // Check condition 1.
+        if (!isWellFormed(stateString)) return false;
+
+        // Create a board with the dice on it.
+        Board board = new Board(stateString.substring(1));
+
+        // Count the number of dice (as well as those at the end of the board)
+        // so that the conditions can be checked.
+
+        int blackDice = 0;
+        int blackDiceAtEnd = 0;
+        int whiteDice = 0;
+        int whiteDiceAtEnd = 0;
+
+        for (Location loc : Location.allLocations()) {
+            if (board.getPieceAt(loc) != null) {
+                if (board.getPieceAt(loc).owner == BLACK) {
+                    blackDice++;
+                    if (loc.y == 0) blackDiceAtEnd++;
+                }
+                if (board.getPieceAt(loc).owner == WHITE) {
+                    whiteDice++;
+                    if (loc.y == 6) whiteDiceAtEnd++;
+                }
+            }
+        }
+
+        // Condition #2 (check that no dice were overwritten)
+        if (blackDice + whiteDice != stateString.length() / 3) return false;
+
+        if (isCharPur(stateString.charAt(0))) {
+            // Condition #3
+            if (blackDice != 7 || whiteDice != 7) return false;
+            // Condition #4
+            if (blackDiceAtEnd > 1 && whiteDiceAtEnd > 1) return false;
+        } else {
+            // Condition #5
+            if (blackDice > 7 || whiteDice > 7) return false;
+            //Condition #6
+            if (blackDiceAtEnd == 7 && whiteDiceAtEnd == 7) return false;
+        }
+
+        return true;
+
     }
 
     public static boolean isStepValid(Step step) {

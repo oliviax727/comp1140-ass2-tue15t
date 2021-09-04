@@ -61,6 +61,56 @@ class Die {
         this.owner = player;
     }
 
+    // Constructs a die based on a decoding string - asserts that the encoding is valid
+    public Die(char character) {
+        /*
+         * Our die decode function only cares about its permutation
+         * state. The position is dealt with at a higher level.
+         */
+
+        this(Player.BLACK, INITIAL_ALL);
+
+        assert (isValidCharacter(character));
+
+        // TODO @Olivia: I didn't want to mess with the internals of your function,
+        //  but if you agree with this being a char, then there are probably cleaner
+        //  ways to implement this back. For now I've just converted it back to a string.
+        //  I have also made some other changes, so could you please make sure
+        //  you're okay with them?
+        String encoding = Character.toString(character);
+
+        int state = (int)encoding.toUpperCase().charAt(0) - 64;
+
+        if (encoding.toUpperCase().charAt(0) == encoding.charAt(0)) {
+            this.owner = Player.WHITE;
+        }
+
+        int top = (state / 4) + 1;
+
+        switch (top) {
+            // Rotate the initial die so that the first number is up top
+            case 6:
+                this.rotate(Direction.NORTH);
+                this.rotate(Direction.NORTH);
+            case 2: case 3: case 4: case 5:
+                this.rotate(DECODE_MAP.get(top));
+            default:
+                // Rotate the die so that the second number is facing north
+                // PART 1 - Finding the correct value of the second number
+                int addOn = 2;
+                int cropTop = (top > 3 ? 7 - top: top) - 1;
+                if (state % 4 < cropTop) { addOn = 1; }
+                else if (state % 4 > 4 - cropTop) { addOn = 3; }
+
+                int front = top + (state % 4) + addOn;
+
+                // PART 2 - Rotate the die until the correct face is seen in front
+                while (this.getValueAt(Direction.NORTH) != front) {
+                    this.rotate(Direction.UP);
+                }
+        }
+    }
+
     // Set values of the die
     private void setValues(int[] values) { dice = values; }
 
@@ -104,53 +154,10 @@ class Die {
         dice = temp;
     }
 
-    // Creates a die based on a decoding string - assumes that the encoding is valid
-    // TODO change to other method (Olivia)
-    // TODO @Olivia: When you change this - I suggest making this take in a char rather than a String, as that is all that is used.
-    public static Die decode(String encoding) {
-        /*
-         * Our die decode function only cares about its permutation
-         * state. The position is dealt with at a higher level.
-         */
-        int state = (int)encoding.toUpperCase().charAt(0) - 64;
-
-        Die output = new Die(Player.BLACK, INITIAL_ALL);
-        if (encoding.toUpperCase().charAt(0) == encoding.charAt(0)) {
-            output.owner = Player.WHITE;
-        }
-
-        int top = (state / 4) + 1;
-
-        switch (top) {
-            // Rotate the initial die so that the first number is up top
-            case 6:
-                output.rotate(Direction.NORTH);
-                output.rotate(Direction.NORTH);
-            case 2: case 3: case 4: case 5:
-                output.rotate(DECODE_MAP.get(top));
-            default:
-                // Rotate the die so that the second number is facing north
-                // PART 1 - Finding the correct value of the second number
-                int addOn = 2;
-                int cropTop = (top > 3 ? 7 - top: top) - 1;
-                if (state % 4 < cropTop) { addOn = 1; }
-                else if (state % 4 > 4 - cropTop) { addOn = 3; }
-
-                int front = top + (state % 4) + addOn;
-
-                // PART 2 - Rotate the die until the correct face is seen in front
-                while (output.getValueAt(Direction.NORTH) != front) {
-                    output.rotate(Direction.UP);
-                }
-        }
-
-        return output;
-    }
-
     // Returns a die as an encoding string
-    // TODO change to other method (Olivia)
-    public static String encode(Die die, Location loc) {
-        int front = die.getValueAt(Direction.NORTH); int top = die.getValueAt(Direction.UP);
+    // TODO @Olivia: Could you check that the changes to this function are also fine
+    public char encode() {
+        int front = getValueAt(Direction.NORTH); int top = getValueAt(Direction.UP);
 
         int state = (top - 1) * 4;
         int substate = 1;
@@ -159,6 +166,18 @@ class Die {
         if (front > 7-top) { substate++; }
 
         state += front - substate;
-        return (char)(state+64)+""+(char)(loc.x+97)+""+loc.y;
+        return (char)(state+64);
     }
+
+    /**
+     * Determines if a character is a valid character to construct a die out of.
+     * To be a valid character, it must be either a-x or A-X.
+     * @param character the character to check
+     * @return true if the character is valid, false otherwise
+     */
+    public static boolean isValidCharacter(char character) {
+        return (character >= 65 && character <= 88) || // A-X
+                (character >= 97 && character <= 120); // a-x
+    }
+
 }
