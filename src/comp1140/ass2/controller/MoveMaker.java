@@ -14,5 +14,6 @@ public interface MoveMaker {
     // Zack has ideas for this design.
     // This should (eventually) be changed to
     // void makeStep(State gameState, (void (Step step)) callback)
+    // See https://www.baeldung.com/java-8-functional-interfaces for how we make the callback type
     Step getStep(State gameState, int maxTime);
 }
