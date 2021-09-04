@@ -12,37 +12,31 @@ class Die {
      * Integers on each of the die faces in each direction
      * Indexes:
      * 0 - Top
-     * 1 - Right
-     * 2 - Back
-     * 3 - Left
-     * 4 - Front
+     * 1 - North
+     * 2 - East
+     * 3 - South
+     * 4 - East
      * 5 - Bottom
     */
     private int[] dice;
 
     private final int[][] permutation = new int[][] {
-            {0, 4, 1, 2, 3, 5}, // UP     AntiClockwise Horizontal
-            {0, 2, 3, 4, 1, 5}, // DOWN   Clockwise Horizontal
-            {4, 1, 0, 3, 5, 2}, // NORTH  Forward Rotation
-            {1, 5, 2, 0, 4, 3}, // EAST   Right Rotation
-            {2, 1, 5, 3, 0, 4}, // SOUTH  Backward Rotation
-            {3, 0, 2, 5, 4, 1}  // WEST   Left Rotation
+            {0, 2, 3, 4, 1, 5}, // UP     Anti-Clockwise Horizontal
+            {1, 5, 2, 0, 4, 3}, // SOUTH  Backward Rotation
+            {2, 1, 5, 3, 0, 4}, // WEST   Left Rotation
+            {3, 0, 2, 5, 4, 1}, // NORTH  Forward Rotation
+            {4, 1, 0, 3, 5, 2}, // EAST   Right Rotation
+            {0, 4, 1, 2, 3, 5}  // DOWN   Clockwise Horizontal
+
     };
 
     // Corresponds to each side adding up to 7, in an
     // order equal to what is seen on the Cublino README.
-    private static final int[] INITIAL_BLACK = new int[] {6, 5, 4, 2, 3, 1};
-    private static final int[] INITIAL_WHITE = new int[] {6, 2, 3, 5, 4, 1};
+    private static final int[] INITIAL_BLACK = new int[] {6, 3, 5, 4, 2, 1};
+    private static final int[] INITIAL_WHITE = new int[] {6, 4, 2, 3, 5, 1};
 
     // A standard die arrangement used to decode die strings
-    private static final int[] INITIAL_ALL = new int[] {1, 2, 3, 5, 4, 6};
-    private static final Map<Integer, Direction> DECODE_MAP = Map.of(
-            2, Direction.EAST,
-            3, Direction.SOUTH,
-            4, Direction.NORTH,
-            5, Direction.WEST,
-            6, Direction.UP
-            );
+    private static final int[] INITIAL_ALL = new int[] {1, 2, 4, 5, 3, 6};
 
     // Construct a die with given player and sides
     Die(Player player, int[] values) {
@@ -67,19 +61,11 @@ class Die {
          * Our die decode function only cares about its permutation
          * state. The position is dealt with at a higher level.
          */
-
         this(Player.BLACK, INITIAL_ALL);
-
         assert (isValidCharacter(character));
-
-        // TODO @Olivia: I didn't want to mess with the internals of your function,
-        //  but if you agree with this being a char, then there are probably cleaner
-        //  ways to implement this back. For now I've just converted it back to a string.
-        //  I have also made some other changes, so could you please make sure
-        //  you're okay with them?
         String encoding = Character.toString(character);
 
-        int state = (int)encoding.toUpperCase().charAt(0) - 64;
+        int state = (int)encoding.toUpperCase().charAt(0) - 65;
 
         if (encoding.toUpperCase().charAt(0) == encoding.charAt(0)) {
             this.owner = Player.WHITE;
@@ -88,26 +74,27 @@ class Die {
         int top = (state / 4) + 1;
 
         switch (top) {
-            // Rotate the initial die so that the first number is up top
-            case 6:
-                this.rotate(Direction.NORTH);
-                this.rotate(Direction.NORTH);
-            case 2: case 3: case 4: case 5:
-                this.rotate(DECODE_MAP.get(top));
-            default:
-                // Rotate the die so that the second number is facing north
-                // PART 1 - Finding the correct value of the second number
-                int addOn = 2;
-                int cropTop = (top > 3 ? 7 - top: top) - 1;
-                if (state % 4 < cropTop) { addOn = 1; }
-                else if (state % 4 > 4 - cropTop) { addOn = 3; }
+            case 1: break;
+            case 2: rotate(Direction.SOUTH); break;
+            case 3: rotate(Direction.EAST); break;
+            case 4: rotate(Direction.WEST); break;
+            case 5: rotate(Direction.NORTH); break;
+            case 6: rotate(Direction.NORTH); rotate(Direction.NORTH); break;
+        }
 
-                int front = top + (state % 4) + addOn;
+        // Rotate the die so that the second number is facing north
+        // PART 1 - Finding the correct value of the second number
+        int addOn = 2;
+        int cropTop = (top > 3 ? 7 - top: top) - 1;
+        if (state % 4 < cropTop) { addOn = 1; }
+        else if (state % 4 >= 4 - cropTop) { addOn = 3; }
 
-                // PART 2 - Rotate the die until the correct face is seen in front
-                while (this.getValueAt(Direction.NORTH) != front) {
-                    this.rotate(Direction.UP);
-                }
+        int front = (state % 4) + addOn;
+
+        //System.out.println(cropTop);
+        // PART 2 - Rotate the die until the correct face is seen in front
+        while (this.getValueAt(Direction.NORTH) != front) {
+            this.rotate(Direction.UP);
         }
     }
 
@@ -155,8 +142,7 @@ class Die {
     }
 
     // Returns a die as an encoding string
-    // TODO @Olivia: Could you check that the changes to this function are also fine
-    public char encode() {
+    public char toEncoding() {
         int front = getValueAt(Direction.NORTH); int top = getValueAt(Direction.UP);
 
         int state = (top - 1) * 4;
@@ -166,7 +152,7 @@ class Die {
         if (front > 7-top) { substate++; }
 
         state += front - substate;
-        return (char)(state+64);
+        return (char)(owner == Player.WHITE?state+65:state+97);
     }
 
     /**
