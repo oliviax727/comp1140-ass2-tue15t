@@ -1,11 +1,10 @@
 package comp1140.ass2.model;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class Move {
     // List of steps comprising the move
-    private List<Step> steps = new ArrayList<>();
+    private ArrayList<Step> steps = new ArrayList<>();
 
     // Constructor given a list of steps
     Move(Step[] steps) {}
