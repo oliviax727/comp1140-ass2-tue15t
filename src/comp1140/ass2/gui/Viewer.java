@@ -35,7 +35,7 @@ public class Viewer extends Application {
      * @param placement A valid placement string
      */
     void makePlacement(String placement) {
-        // FIXME Task 4 (CR): implement the simple game state viewer
+        // FIXME Task 4 (CR): implement the simple game state viewer (Andrew)
     }
 
     /**

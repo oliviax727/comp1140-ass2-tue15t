@@ -11,5 +11,8 @@ public interface MoveMaker {
      * @return Step (move) decided by Agent
      */
 
+    // Zack has ideas for this design.
+    // This should (eventually) be changed to
+    // void makeStep(State gameState, (void (Step step)) callback)
     Step getStep(State gameState, int maxTime);
 }

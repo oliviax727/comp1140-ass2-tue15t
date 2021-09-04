@@ -7,10 +7,6 @@ public enum Turn {
     GAMEOVER;
 
     Turn otherTurn() {
-        if (this == WHITE_TURN) {
-            return BLACK_TURN;
-        } else {
-            return WHITE_TURN;
-        }
+        return (this == WHITE_TURN) ? BLACK_TURN : WHITE_TURN;
     }
 }

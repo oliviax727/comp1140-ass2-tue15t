@@ -23,6 +23,14 @@ public class State {
         currentTurn = whiteTurn? Turn.WHITE_TURN: Turn.BLACK_TURN;
     }
 
+    // Creates a state based on a decoding string
+    public State(String encoding) {
+        // Should probably call the method above
+        // TODO State Decoding (Olivia)
+        // To stop errors:
+        this(null, null, false, false);
+    }
+
     /**
      * @return Game board
      */
@@ -70,6 +78,21 @@ public class State {
      */
     public Step[] getLegalSteps() { return null; }
 
+    public static boolean isWellFormed(String stateString) {
+        // TODO (Zack)
+        return false;
+    }
+
+    public static boolean isValid(String stateString) {
+        // TODO (Zack)
+        return false;
+    }
+
+    public static boolean isStepValid(Step step) {
+        // TODO (Zack)
+        return false;
+    }
+
     /**
      * @return Whether the game is over.
      */
@@ -109,20 +132,15 @@ public class State {
         return 0;
     }
 
+    // Returns a state as an encoding string
+    public String toEncoding() {
+        // TODO State Encoding (Olivia)
+        return "";
+    }
+
     @Override
     public String toString() {
         return "";
     }
 
-    // Creates a state based on a decoding string
-    public static State decode(String encoding) {
-        //TODO State Decoding
-        return null;
-    }
-
-    // Returns a state as an encoding string
-    public static String encode(State state) {
-        //TODO State Encoding
-        return "";
-    }
 }

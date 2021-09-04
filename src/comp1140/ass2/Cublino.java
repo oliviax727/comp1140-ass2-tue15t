@@ -1,5 +1,8 @@
 package comp1140.ass2;
 
+import comp1140.ass2.model.State;
+import comp1140.ass2.model.Step;
+
 public class Cublino {
 
     /**
@@ -26,7 +29,7 @@ public class Cublino {
      * @return true if the input state is well formed, otherwise false
      */
     public static Boolean isStateWellFormed(String state) {
-        return null; //FIXME Task 3 (P)
+        return State.isWellFormed(state);
     }
 
     /**
@@ -53,7 +56,7 @@ public class Cublino {
      * @return true if the input state is valid, otherwise false
      */
     public static Boolean isStateValid(String state) {
-        return null; //FIXME Task 4 (P)
+        return State.isValid(state);
     }
 
     /**
@@ -71,7 +74,8 @@ public class Cublino {
      * @return 1 if player one has won, 2 if player two has won, 3 if the result is a draw, otherwise 0.
      */
     public static int isGameOverPur(String state) {
-        return -1; //FIXME Task 6 (D)
+        // TODO work out a way to have this nice (Zack)
+        return 0;
     }
 
     /**
@@ -96,7 +100,7 @@ public class Cublino {
      * @return true if the step is valid for the given state, otherwise false
      */
     public static Boolean isValidStepPur(String state, String step) {
-        return null; //FIXME Task 7 (D)
+        return (new State(state)).isStepValid(new Step(step));
     }
 
     /**

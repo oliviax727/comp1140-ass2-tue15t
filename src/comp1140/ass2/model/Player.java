@@ -5,10 +5,6 @@ public enum Player {
     BLACK,
     WHITE;
     Player otherPlayer() {
-        if (this == Player.BLACK) {
-            return Player.WHITE;
-        } else {
-            return Player.BLACK;
-        }
+        return (this == BLACK) ? WHITE : BLACK;
     }
 }

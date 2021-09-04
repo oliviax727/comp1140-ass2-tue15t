@@ -105,6 +105,7 @@ class Die {
     }
 
     // Creates a die based on a decoding string - assumes that the encoding is valid
+    // TODO change to other method (Olivia)
     public static Die decode(String encoding) {
         /*
          * Our die decode function only cares about its permutation
@@ -146,6 +147,7 @@ class Die {
     }
 
     // Returns a die as an encoding string
+    // TODO change to other method (Olivia)
     public static String encode(Die die, Location loc) {
         int front = die.getValueAt(Direction.NORTH); int top = die.getValueAt(Direction.UP);
 

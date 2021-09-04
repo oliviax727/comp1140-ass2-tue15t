@@ -2,18 +2,16 @@ package comp1140.ass2.model;
 
 // Represents a single step (or the end of a move)
 public class Step {
-    Location diceLoc; // Location of the dice at the dice preceding the step.
-    Direction dir; // The direction the step in made in.
-    // boolean finishMoveAfterStep; // Whether they will finish their move after the current step. (possible field)
 
-    // A tipping step
-    static class TipStep extends Step {}
+    static enum StepType { TIP, JUMP, END }
 
-    // A jumping step
-    static class JumpStep extends Step {}
+    private Location diceLoc; // Location of the dice at the dice preceding the step.
+    private Direction dir; // The direction the step in made in.
+    private StepType type;
 
-    // Ending the current move
-    static class EndMove extends Step {}
+    public Step(String encoding) {
+        // TODO Step Decoding (Olivia)
+    }
 
     /**
      * @return diceLoc; Location of the dice at the dice preceding the step.
@@ -29,21 +27,22 @@ public class Step {
         return null;
     }
 
-    // toString() for debugging
-    @Override
-    public String toString() {
-        return "";
-    }
-
-    // Creates a step based on a decoding string
-    public static Step decode(Step encoding) {
-        //TODO Step Decoding
+    public Location getEndLocation() {
+        // Remember to assert it is actually on the board.
+        // E.G. // assert (newLoc.onBoard());
+        // TODO getEndLocation (whoever needs it first)
         return null;
     }
 
     // Returns a step as an encoding string
-    public static String encode(Step step) {
-        //TODO Step Encoding
+    public String toEncoding() {
+        // TODO Step Encoding (Olivia)
+        return "";
+    }
+
+    // toString() for debugging
+    @Override
+    public String toString() {
         return "";
     }
 }
