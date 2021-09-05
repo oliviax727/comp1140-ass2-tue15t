@@ -2,10 +2,12 @@ package comp1140.ass2.model;
 
 public class Board {
 
-    // Grid of pieces on board, with null for no die.
-    // Note that the first index is the column (x-coordinate)
-    // and the second is the row (y-coordinate).
-    private Die[][] pieces;
+    /**
+     * Grid of pieces on board, with null for no die.
+     * Note that the first index is the column (x-coordinate)
+     * and the second is the row (y-coordinate).
+     */
+    private Die[][] pieces = new Die[7][7];
 
     // Board at the beginning of the game
     public static final Board initialBoard = null;
@@ -21,7 +23,7 @@ public class Board {
         assert dice.length() % 3 == 0;
         for (int i = 0; i < dice.length(); i += 3) {
             assert State.isDieWellFormed(dice.substring(i, i+3));
-            Die die = new Die(dice.charAt(0));
+            Die die = new Die(dice.charAt(i));
             Location loc = new Location(dice.substring(i+1, i+3));
             setPieceAt(loc, die);
         }

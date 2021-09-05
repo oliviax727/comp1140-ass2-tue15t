@@ -25,7 +25,7 @@ public class Location {
     Location(String str) {
         assert (isValidString(str));
         this.x = str.charAt(0) - 97;
-        this.y = str.charAt(0) - 49;
+        this.y = str.charAt(1) - 49;
     }
 
     /**

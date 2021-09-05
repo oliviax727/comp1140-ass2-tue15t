@@ -199,12 +199,12 @@ public class State {
             // Condition #3
             if (blackDice != 7 || whiteDice != 7) return false;
             // Condition #4
-            if (blackDiceAtEnd > 1 && whiteDiceAtEnd > 1) return false;
+            if (blackDiceAtEnd == 7 && whiteDiceAtEnd == 7) return false;
         } else {
             // Condition #5
             if (blackDice > 7 || whiteDice > 7) return false;
             //Condition #6
-            if (blackDiceAtEnd == 7 && whiteDiceAtEnd == 7) return false;
+            if (blackDiceAtEnd > 0 && whiteDiceAtEnd > 0) return false;
         }
 
         return true;

@@ -120,11 +120,19 @@ class Die {
 
     public int getValueAt(Direction dir) { return dice[dir.ordinal()]; }
 
-    public int[] getValues() { return dice; }
-
     @Override
     public String toString() {
-        return "Dice with net: " + Arrays.toString(dice);
+        // TODO @Olivia I rewrote this to include the player name and label the
+        //  sides of the dice for my debugging. Change it to whatever you want
+        //  if you don't like it.
+        String values = "{";
+        for (Direction dir : Direction.values()) {
+            values += dir + ": " + dice[dir.ordinal()] + ", ";
+        }
+        return  owner +
+                " die with values " +
+                values.substring(0, values.length() - 2) +
+                "} (" + toEncoding() + ")";
     }
 
     /**

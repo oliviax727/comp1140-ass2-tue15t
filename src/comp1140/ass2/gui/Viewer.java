@@ -36,6 +36,7 @@ public class Viewer extends Application {
      */
     void makePlacement(String placement) {
         // FIXME Task 4 (CR): implement the simple game state viewer (Andrew)
+        //  To Andrew: public State(String encoding) should be used here.
     }
 
     /**
