@@ -2,6 +2,7 @@ package comp1140.ass2.controller;
 
 import comp1140.ass2.model.Step;
 import comp1140.ass2.model.State;
+import comp1140.ass2.model.Move;
 
 import java.lang.reflect.Method;
 import java.util.Map;
@@ -11,9 +12,9 @@ public class AI implements MoveMaker {
 
     Method aiType;
 
-    AI(String aiType) throws NoSuchMethodException {
+    AI(String aiType) {
         Class[] args = new Class[]{State.class, Integer.class};
-        this.aiType = this.getClass().getMethod("getStep", args);
+        //this.aiType = this.getClass().getMethod("getStep", args);
     }
 
     /**
@@ -34,6 +35,10 @@ public class AI implements MoveMaker {
     }
 
     private Step runAI(State gameState, int generation) {
+        return null;
+    }
+
+    private Step noMove() {
         return null;
     }
 

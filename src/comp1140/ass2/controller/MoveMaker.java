@@ -16,4 +16,7 @@ public interface MoveMaker {
     // void makeStep(State gameState, (void (Step step)) callback)
     // See https://www.baeldung.com/java-8-functional-interfaces for how we make the callback type
     Step getStep(State gameState, int maxTime);
+
+    MoveMaker BASIC_AI = new AI("nomove");
+    MoveMaker DEF_PLAYER = new Person();
 }

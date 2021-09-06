@@ -4,7 +4,8 @@ package comp1140.ass2.model;
 public enum Player {
     BLACK,
     WHITE;
-    Player otherPlayer() {
-        return (this == BLACK) ? WHITE : BLACK;
-    }
+    Player otherPlayer() { return (this == BLACK) ? WHITE : BLACK; }
+
+    @Override
+    public String toString() { return (this == BLACK) ? "WHITE" : "BLACK"; }
 }

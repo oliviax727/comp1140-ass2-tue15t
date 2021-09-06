@@ -50,7 +50,12 @@ public class Agent {
      */
     public Step getStep(State state) { return moveMaker.getStep(state, moveTime); }
 
-    //TODO add the default agent types (Olivia)
-    public static Agent defaultBlackAgent;
-    public static Agent defaultWhiteAgent;
+
+    public static Agent defaultAI(Player player) {
+        return new Agent(player, MoveMaker.BASIC_AI, "AI "+player.toString());
+    }
+
+    public static Agent defaultPlayer(Player player) {
+        return new Agent(player, MoveMaker.DEF_PLAYER, player.toString());
+    }
 }

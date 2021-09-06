@@ -31,15 +31,26 @@ public class State {
      * Creates a state based on a decoding string
      *
      * @param encoding The State encoding string
+     * @param whiteIsCom Is the White player an AI?
+     * @param blackIsCom Is the Black player an AI?
      */
-    public State(String encoding) {
+    public State(String encoding, boolean whiteIsCom, boolean blackIsCom) {
         assert (isValid(encoding));
-        this.blackAgent = Agent.defaultBlackAgent;
-        this.whiteAgent = Agent.defaultWhiteAgent;
+        this.blackAgent = blackIsCom? Agent.defaultAI(BLACK): Agent.defaultPlayer(BLACK);
+        this.whiteAgent = whiteIsCom? Agent.defaultAI(WHITE): Agent.defaultPlayer(WHITE);
         this.isPur = isCharPur('p');
         currentTurn = Character.isUpperCase(encoding.charAt(0))? Turn.WHITE_TURN: Turn.BLACK_TURN;
 
         board = new Board(encoding.substring(1));
+    }
+
+    /**
+     * Creates a state based on a decoding string
+     *
+     * @param encoding The State encoding string
+     */
+    public State(String encoding) {
+        this(encoding, true, false);
     }
 
     /**
