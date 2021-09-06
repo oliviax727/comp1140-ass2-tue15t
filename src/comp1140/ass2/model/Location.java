@@ -69,6 +69,26 @@ public class Location {
         return location.x == x && location.y == y;
     }
 
+    /**
+     * If the value is negative, then the parameterised location is to the east.
+     *
+     * @param location Other location
+     * @param horizontal comparing in the x or y direction
+     * @return Returns the distance between two locations, based on their horizontal or vertical distance
+     */
+    public int distance(Location location, boolean horizontal) {
+        return horizontal? location.x - x: location.y - y;
+    }
+
+    /**
+     * Returns a location as an encoded string.
+     *
+     * @return The location as an encoded string
+     */
+    public String toEncoding() {
+        return (char)(x+97) + "" + (y+1);
+    }
+
     @Override
     public String toString() {
         return "Location at: ("+x+", "+y+")";

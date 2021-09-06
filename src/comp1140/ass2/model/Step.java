@@ -15,8 +15,36 @@ public class Step {
     private Direction dir; // The direction the step in made in.
     private StepType type;
 
+    /**
+     * Creates a step based on a decoding string
+     *
+     * @param encoding The step encoding string
+     */
     public Step(String encoding) {
-        // TODO Step Decoding (Olivia)
+        diceLoc = new Location(encoding.substring(0, 3));
+        Location endLoc = new Location(encoding.substring(2, 4));
+
+        int xdist = diceLoc.distance(endLoc, true);
+        int ydist = diceLoc.distance(endLoc, false);
+
+        switch (xdist) {
+            case 0:
+                switch (ydist) {
+                    case 0 -> type = StepType.END;
+                    case 1 -> { type = StepType.TIP; dir = Direction.WEST; }
+                    case 2 -> { type = StepType.JUMP; dir = Direction.WEST; }
+                    case -1 -> { type = StepType.TIP; dir = Direction.EAST; }
+                    case -2 -> { type = StepType.JUMP; dir = Direction.EAST; }
+                } break;
+            case 1: type = StepType.TIP; dir = Direction.NORTH; break;
+            case 2: type = StepType.JUMP; dir = Direction.NORTH; break;
+            case -1: type = StepType.TIP; dir = Direction.SOUTH; break;
+            case -2: type = StepType.JUMP; dir = Direction.SOUTH; break;
+        }
+    }
+
+    Step() {
+        type = StepType.END;
     }
 
     /**
@@ -63,15 +91,19 @@ public class Step {
         return null;
     }
 
-    // Returns a step as an encoding string
+    /**
+     * Returns a step as an encoding string.
+     *
+     * @return a string that encodes the step
+     */
     public String toEncoding() {
-        // TODO Step Encoding (Olivia)
-        return "";
+        return diceLoc.toEncoding() + getEndLocation().toEncoding();
     }
 
     // toString() for debugging
     @Override
     public String toString() {
-        return "";
+        return "Step ("+diceLoc.toEncoding()+" to "+getEndLocation().toEncoding()
+                +") with type " + type + " and direction " + dir;
     }
 }

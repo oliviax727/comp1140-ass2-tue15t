@@ -290,7 +290,7 @@ public class State {
     /**
      * Returns a state as an encoding string.
      *
-     * @return a character that encodes the Die object
+     * @return a string that encodes the game state
      */
     public String toEncoding() {
         char first = isPur?'P':'C';
