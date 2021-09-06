@@ -51,7 +51,9 @@ public class Board {
      *
      * @param step The step (move).
      */
-    public void makeStep(Step step) {}
+    public void makeStep(Step step) {
+        assert (!step.getType().isEnd());
+    }
 
     // For debugging
     public void printBoard() {}

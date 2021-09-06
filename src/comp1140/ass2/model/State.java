@@ -18,6 +18,7 @@ public class State {
 
     /**
      * Constructor for a new game
+     *
      * @param blackAgent Black player agent
      * @param whiteAgent White player agent
      */
@@ -29,50 +30,54 @@ public class State {
         this.board = INITIAL_BOARD;
     }
 
-    // Creates a state based on a decoding string
+    /**
+     * Creates a state based on a decoding string
+     *
+     * @param encoding The State encoding string
+     */
     public State(String encoding) {
         assert (isValid(encoding));
         this.blackAgent = Agent.defaultBlackAgent;
         this.whiteAgent = Agent.defaultWhiteAgent;
         this.isPur = encoding.charAt(0) == 'p';
-        this.currentTurn = Character.isUpperCase(encoding.charAt(0))? Turn.WHITE_TURN: Turn.BLACK_TURN;
+        currentTurn = Character.isUpperCase(encoding.charAt(0))? Turn.WHITE_TURN: Turn.BLACK_TURN;
 
-        // Board loading here ... incomplete
+        board = new Board(encoding.substring(1));
     }
 
     /**
      * @return Game board
      */
     public Board getBoard() {
-        return null;
+        return board;
     }
 
     /**
      * @return The current turn
      */
     public Turn getCurrentTurn() {
-        return null;
+        return currentTurn;
     }
 
     /**
      * @return The Agent playing for black
      */
     public Agent getBlackAgent() {
-        return null;
+        return blackAgent;
     }
 
     /**
      * @return The Agent playing for white
      */
     public Agent getWhiteAgent() {
-        return null;
+        return whiteAgent;
     }
 
     /**
      * @return The Agent playing for a given colour (black or white)
      */
     public Agent getAgent(Player colour) {
-        return null;
+        return colour == Player.WHITE?whiteAgent:blackAgent;
     }
 
     /**
@@ -80,7 +85,15 @@ public class State {
      *
      * @param step The step (move) that is played.
      */
-    public void applyStep(Step step) {}
+    public void applyStep(Step step) {
+        if (step.getType().isEnd()) {
+            currentTurn = currentTurn.otherTurn();
+            isFirstStep = true;
+        } else {
+            board.makeStep(step);
+            isFirstStep = false;
+        }
+    }
 
     /**
      * @return An array of all legal steps (moves) available.

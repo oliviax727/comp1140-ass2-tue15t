@@ -3,7 +3,10 @@ package comp1140.ass2.model;
 // Represents a single step (or the end of a move)
 public class Step {
 
-    static enum StepType { TIP, JUMP, END }
+    enum StepType {
+        TIP, JUMP, END;
+        public boolean isEnd() { return this == END; }
+    }
 
     private Location diceLoc; // Location of the dice at the dice preceding the step.
     private Direction dir; // The direction the step in made in.
@@ -17,14 +20,21 @@ public class Step {
      * @return diceLoc; Location of the dice at the dice preceding the step.
      */
     public Location getLoc() {
-        return null;
+        return diceLoc;
     }
 
     /**
      * @return dir; The direction the step in made in.
      */
     public Direction getDir() {
-        return null;
+        return dir;
+    }
+
+    /**
+     * @return type; The step type.
+     */
+    public StepType getType() {
+        return type;
     }
 
     public Location getEndLocation() {
