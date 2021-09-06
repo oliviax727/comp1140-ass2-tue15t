@@ -276,8 +276,7 @@ public class State {
      * @return The score calculated based off the current board.
      */
     public int getScore(Player player) {
-
-        return 0;
+        return board.getScore(player);
     }
 
     // Returns a state as an encoding string

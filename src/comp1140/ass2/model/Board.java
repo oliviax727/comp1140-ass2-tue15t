@@ -12,9 +12,7 @@ public class Board {
     // Board at the beginning of the game
     public static final String INITIAL_BOARD = "Wa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7";
 
-    Board() {
-        this(INITIAL_BOARD);
-    }
+    Board() { this(INITIAL_BOARD); }
 
     /**
      * Create a board with the given dice placed on it. Note that this is NOT
@@ -57,6 +55,12 @@ public class Board {
      */
     public void makeStep(Step step) {
         assert (!step.getType().isEnd());
+        //TODO
+    }
+
+    public int getScore(Player player) {
+        //TODO Olivia
+        return 0;
     }
 
     // For debugging
