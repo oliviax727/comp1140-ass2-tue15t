@@ -12,6 +12,7 @@ public class Board {
     // Board at the beginning of the game
     public static final String INITIAL_BOARD = "Wa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7";
 
+    // Create an initial board
     Board() { this(INITIAL_BOARD); }
 
     /**
@@ -58,12 +59,25 @@ public class Board {
         //TODO
     }
 
+    /**
+     * @param player the player that we are tallying the score for
+     * @return The score calculated based off the current board.
+     */
     public int getScore(Player player) {
-        //TODO Olivia
-        return 0;
+        int score = 0;
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                if (player == pieces[i][j].owner) {
+                    score += pieces[i][j].getValueAt(Direction.UP);
+                }
+            }
+        }
+        return score;
     }
 
-    // For debugging
+    /**
+     * Prints the board - for debugging purposes.
+     */
     public void printBoard() {
         System.out.println("_ _  _  _  _  _  _  _ _");
         for (int i = 0; i < 7; i++) {
@@ -78,7 +92,11 @@ public class Board {
         System.out.println("_ _  _  _  _  _  _  _ _");
     }
 
-    // Returns a board as an encoding string
+    /**
+     * Returns a board as an encoding string.
+     *
+     * @return a character that encodes the Die object
+     */
     public String toEncoding() {
         String encoding = "";
         for (int i = 0; i < 7; i++) {

@@ -36,7 +36,7 @@ public class State {
         assert (isValid(encoding));
         this.blackAgent = Agent.defaultBlackAgent;
         this.whiteAgent = Agent.defaultWhiteAgent;
-        this.isPur = encoding.charAt(0) == 'p';
+        this.isPur = isCharPur('p');
         currentTurn = Character.isUpperCase(encoding.charAt(0))? Turn.WHITE_TURN: Turn.BLACK_TURN;
 
         board = new Board(encoding.substring(1));
@@ -136,6 +136,10 @@ public class State {
         return (c == 'P' || c == 'C' || c == 'p' || c == 'c');
     }
 
+    /**
+     * @param c a character to be checked
+     * @return true if the character is for Cublino Pur
+     */
     private static boolean isCharPur(char c) {
         assert isValidGameType(c);
         return (c == 'P' || c == 'p');
@@ -227,6 +231,9 @@ public class State {
 
     }
 
+    /**
+     * @return Whether the step is valid.
+     */
     public static boolean isStepValid(Step step) {
         // TODO (Zack)
         return false;
@@ -273,13 +280,18 @@ public class State {
     }
 
     /**
+     * @param player the player that we are tallying the score for
      * @return The score calculated based off the current board.
      */
     public int getScore(Player player) {
         return board.getScore(player);
     }
 
-    // Returns a state as an encoding string
+    /**
+     * Returns a state as an encoding string.
+     *
+     * @return a character that encodes the Die object
+     */
     public String toEncoding() {
         char first = isPur?'P':'C';
         if (currentTurn == Turn.WHITE_TURN) first = (char)(first + 32);

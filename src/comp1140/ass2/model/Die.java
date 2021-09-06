@@ -186,7 +186,7 @@ class Die {
     }
 
     /**
-     * Returns a die as an encoding charachter.
+     * Returns a die as an encoding character.
      *
      * @return a character that encodes the Die object
      */
