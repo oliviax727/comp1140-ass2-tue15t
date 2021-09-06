@@ -7,14 +7,14 @@ import comp1140.ass2.model.Move;
 import java.lang.reflect.Method;
 import java.util.Map;
 
-//TODO Prepare the AI class for development (Olivia)
+//TODO Prepare the AI class for development (Olivia - may need help)
 public class AI implements MoveMaker {
 
     Method aiType;
 
     AI(String aiType) {
-        Class[] args = new Class[]{State.class, Integer.class};
-        //this.aiType = this.getClass().getMethod("getStep", args);
+        Class<?>[] args = new Class<?>[]{State.class, Integer.class};
+        // this.aiType = this.getClass().getMethod("noMove", args);
     }
 
     /**
