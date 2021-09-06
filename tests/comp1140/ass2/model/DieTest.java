@@ -13,7 +13,6 @@ public class DieTest {
 
     @Test
     public void testDieRotations () {
-        // Probably not needed - will do later
         for (int i = 0; i < 6; i++) {
             Die d = new Die(Player.WHITE, new int[]{1, 2, 3, 4, 5, 6});
             d.rotate(i);

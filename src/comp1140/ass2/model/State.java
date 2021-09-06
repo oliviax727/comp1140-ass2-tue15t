@@ -13,9 +13,6 @@ public class State {
     private final boolean isPur; // Is the game Cublino Pur or Contra?
     private boolean isFirstStep; // Is it the first step?
 
-    // Board at start of the game
-    private final static Board INITIAL_BOARD = null;
-
     /**
      * Constructor for a new game
      *
@@ -27,7 +24,7 @@ public class State {
         this.whiteAgent = whiteAgent;
         this.isPur = isPur;
         currentTurn = whiteTurn? Turn.WHITE_TURN: Turn.BLACK_TURN;
-        this.board = INITIAL_BOARD;
+        this.board = new Board();
     }
 
     /**
@@ -98,7 +95,9 @@ public class State {
     /**
      * @return An array of all legal steps (moves) available.
      */
-    public Step[] getLegalSteps() { return null; }
+    public Step[] getLegalSteps() {
+        return null; //TODO Get Legal Steps
+    }
 
     /**
      * Determines if a state string is well-formed as per the format
@@ -237,6 +236,7 @@ public class State {
      * @return Whether the game is over.
      */
     public boolean isGameOver() {
+        // TODO (Zack)
         if (isPur) {
             return false;
         } else {
@@ -248,6 +248,7 @@ public class State {
      * @return The result of the game if the game has finished.
      */
     public Result getResult() {
+        // TODO (Zack)
         assert isGameOver();
         return null;
     }
@@ -256,6 +257,7 @@ public class State {
      * @return Whether the game result is a draw.
      */
     public boolean isDraw() {
+        // TODO (Zack)
         assert isGameOver();
         return false;
     }
@@ -264,6 +266,7 @@ public class State {
      * @return Returns the winner of the game.
      */
     public Player getWinner() {
+        // TODO (Zack)
         assert isGameOver();
         assert !isDraw();
         return null;
@@ -272,19 +275,22 @@ public class State {
     /**
      * @return The score calculated based off the current board.
      */
-    public int getScore() {
+    public int getScore(Player player) {
+
         return 0;
     }
 
     // Returns a state as an encoding string
     public String toEncoding() {
-        // TODO State Encoding (Olivia)
-        return "";
+        char first = isPur?'P':'C';
+        if (currentTurn == Turn.WHITE_TURN) first = (char)(first + 32);
+        return first + board.toEncoding();
     }
 
     @Override
     public String toString() {
-        return "";
+        return "Game state with current player: " + getCurrentTurn()
+                + ", and scores: WHITE - " + getScore(WHITE) + "; BLACK - " + getScore(BLACK) + ";";
     }
 
 }

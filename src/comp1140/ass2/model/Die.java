@@ -82,9 +82,9 @@ class Die {
 
         if (Character.isUpperCase(character)) {
             this.owner = Player.WHITE;
-            state = (int)character - 65;
+            state = character - 65;
         } else {
-            state = (int)character - 97;
+            state = character - 97;
         }
 
         int top = (state / 4) + 1;

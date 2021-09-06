@@ -10,7 +10,11 @@ public class Board {
     private Die[][] pieces = new Die[7][7];
 
     // Board at the beginning of the game
-    public static final Board initialBoard = null;
+    public static final String INITIAL_BOARD = "Wa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7";
+
+    Board() {
+        this(INITIAL_BOARD);
+    }
 
     /**
      * Create a board with the given dice placed on it. Note that this is NOT
@@ -56,5 +60,30 @@ public class Board {
     }
 
     // For debugging
-    public void printBoard() {}
+    public void printBoard() {
+        System.out.println("_ _  _  _  _  _  _  _ _");
+        for (int i = 0; i < 7; i++) {
+            String printStr = "|";
+            for (int j = 0; j < 7; j++) {
+                if (pieces[i][j] != null) {
+                    printStr += " " + pieces[i][j].toEncoding() + " ";
+                }
+            }
+            System.out.println(printStr);
+        }
+        System.out.println("_ _  _  _  _  _  _  _ _");
+    }
+
+    // Returns a board as an encoding string
+    public String toEncoding() {
+        String encoding = "";
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                if (pieces[i][j] != null) {
+                    encoding += pieces[i][j].toEncoding() + (char)(i+97) + "" + (j+1);
+                }
+            }
+        }
+        return encoding;
+    }
 }
