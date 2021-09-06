@@ -220,7 +220,11 @@ public class State {
      * @return Whether the game is over.
      */
     public boolean isGameOver() {
-        return false;
+        if (isPur) {
+            return false;
+        } else {
+            return false;
+        }
     }
 
     /**

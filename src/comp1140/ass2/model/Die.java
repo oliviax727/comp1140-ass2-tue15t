@@ -20,6 +20,7 @@ class Die {
     */
     private int[] dice;
 
+    // An array of dice-rolling permutations
     private final int[][] permutation = new int[][] {
             {0, 2, 3, 4, 1, 5}, // UP     Anti-Clockwise Horizontal
             {1, 5, 2, 0, 4, 3}, // NORTH  Forward Rotation
@@ -35,16 +36,25 @@ class Die {
     private static final int[] INITIAL_BLACK = new int[] {6, 3, 5, 4, 2, 1};
     private static final int[] INITIAL_WHITE = new int[] {6, 4, 2, 3, 5, 1};
 
-    // A standard die arrangement used to decode die strings
+    // A standard die arrangement used to decode die strings.
     private static final int[] INITIAL_ALL = new int[] {1, 2, 4, 5, 3, 6};
 
-    // Construct a die with given player and sides
+    /**
+     * Construct a die with given player and sides.
+     *
+     * @param player The Die's owner
+     * @param values The initial net of the die
+      */
     Die(Player player, int[] values) {
         this.dice = values;
         this.owner = player;
     }
 
-    //Default Starting Die for a player
+    /**
+     * Construct a default starting die for the player.
+     *
+     * @param player The Die's owner
+     */
     Die(Player player) {
         if (player == Player.BLACK) {
             this.dice = INITIAL_BLACK;
@@ -55,7 +65,11 @@ class Die {
         this.owner = player;
     }
 
-    // Constructs a die based on a decoding string - asserts that the encoding is valid
+    /**
+     * Constructs a die based on a decoding string - asserts that the encoding is valid.
+     *
+     * @param character The Die encoding - contains information about both it's state and owner
+     */
     public Die(char character) {
         /*
          * Our die decode function only cares about its permutation
@@ -63,15 +77,14 @@ class Die {
          */
         this(Player.BLACK, INITIAL_ALL);
         assert (isValidCharacter(character));
-        String encoding = Character.toString(character);
 
-        // TODO @OLivia: Non-urgent, but probably fix this. Right now its got
-        //  my dodgy code of converting to a string and back again. I figured
-        //  you'd want to decide how to make the change.
-        int state = (int)encoding.toUpperCase().charAt(0) - 65;
+        int state;
 
-        if (encoding.toUpperCase().charAt(0) == encoding.charAt(0)) {
+        if (Character.isUpperCase(character)) {
             this.owner = Player.WHITE;
+            state = (int)character - 65;
+        } else {
+            state = (int)character - 97;
         }
 
         int top = (state / 4) + 1;
@@ -101,14 +114,25 @@ class Die {
         }
     }
 
-    // Set values of the die
+    /**
+     * Sets the values of each die face.
+     *
+     * @param values The values of the die faces
+     */
     private void setValues(int[] values) { dice = values; }
 
+    /**
+     * Sets the values of each die face.
+     *
+     * @param dir The specified die face
+     * @param value The new value
+     */
     private void setValueAt(Direction dir, int value) { dice[dir.ordinal()] = value; }
 
     /**
      * Rotate die in direction.
-     * @param dir Direction of tipping the die.
+     *
+     * @param dir Direction of tipping the die
      */
     public void tipTo(Direction dir) {
         if (dir == Direction.UP || dir == Direction.DOWN) {
@@ -118,13 +142,16 @@ class Die {
         }
     }
 
+    /**
+     * Get the value of a die face.
+     *
+     * @param dir Direction of the die face
+     * @return the value of the dice face in the given direction
+     */
     public int getValueAt(Direction dir) { return dice[dir.ordinal()]; }
 
     @Override
     public String toString() {
-        // TODO @Olivia I rewrote this to include the player name and label the
-        //  sides of the dice for my debugging. Change it to whatever you want
-        //  if you don't like it.
         String values = "{";
         for (Direction dir : Direction.values()) {
             values += dir + ": " + dice[dir.ordinal()] + ", ";
@@ -137,13 +164,19 @@ class Die {
 
     /**
      * Rotate given a direction:
-     * Any given the direction the dice will rotate 'into'
-     * Top and bottom rotations follow right-hand rule
-     * e.g. Top = Rotate Anticlockwise
+     * - Any given direction the dice will rotate 'into'
+     * - Top and bottom rotations follow right-hand rule e.g. Top = Rotate Anticlockwise
+     *
+     * @param dir the direction of rotation
     */
-    private void rotate(Direction x) { rotate(x.ordinal()); }
+    private void rotate(Direction dir) { rotate(dir.ordinal()); }
 
-    // Rotate given an integer rotation
+    /**
+     * Rotate given an integer rotation.
+     * Method is protected for testing purposes.
+     *
+     * @param x the direction of rotation as an int
+     */
     protected void rotate(int x) {
         int[] temp = new int[6];
         for (int i = 0; i < 6; i ++) {
@@ -152,7 +185,11 @@ class Die {
         dice = temp;
     }
 
-    // Returns a die as an encoding string
+    /**
+     * Returns a die as an encoding charachter.
+     *
+     * @return a character that encodes the Die object
+     */
     public char toEncoding() {
         int front = getValueAt(Direction.NORTH); int top = getValueAt(Direction.UP);
 
@@ -169,6 +206,7 @@ class Die {
     /**
      * Determines if a character is a valid character to construct a die out of.
      * To be a valid character, it must be either a-x or A-X.
+     *
      * @param character the character to check
      * @return true if the character is valid, false otherwise
      */
