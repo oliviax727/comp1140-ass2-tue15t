@@ -1,39 +1,82 @@
 package comp1140.ass2.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Move {
     // List of steps comprising the move
-    private ArrayList<Step> steps = new ArrayList<>();
+    private ArrayList<Step> steps;
 
-    // Constructor given a list of steps
-    Move(Step[] steps) {}
+    /**
+     * Constructor given a series of steps.
+     *
+     * @param steps a series of steps given in array form
+     */
+    Move(Step[] steps) { this.steps = new ArrayList<>(Arrays.asList(steps)); }
 
-    // Creates a move based on a decoding string
-    Move(String encoding) {
-        // TODO Move Decoding (Olivia)
-        // This should probably call the above constructor
-        // Also, remember to include the end step. This is important for the UI.
+    /**
+     * Constructor given a series of steps.
+     *
+     * @param steps a series of steps given in array-list form
+     */
+    Move(ArrayList<Step> steps) { this.steps = steps; }
+
+    /**
+     * Constructor given a series of steps.
+     *
+     * @param steps a series of steps given in list form
+     */
+    Move(List<Step> steps) { this.steps = new ArrayList<>(steps); }
+
+    /**
+     * Creates a move based on a decoding string.
+     *
+     * @param move the encoded move string
+     */
+    Move(String move) {
+        assert move.length() % 4 == 0;
+
+        ArrayList<Step> steps = new ArrayList<>();
+        for (int i = 0; i < move.length(); i+=4) {
+            steps.add(new Step(move.substring(i, i+4)));
+        }
+        this.steps = steps;
     }
 
     /**
-     * @return List of steps
+     * @return A step at a specified point
      */
     public Step getStep(int index) {
         return steps.get(index);
     }
 
+    /**
+     * @return The size of the move
+     */
     public int getMoveLength() {
         return steps.size();
     }
 
+    /**
+     * Appends a new step to the end.
+     *
+     * @param step the new step to be added
+     */
     public void addStep(Step step) {
         steps.add(step);
     }
 
-    // Returns a move as an encoding string
+    /**
+     * Creates an encoding string based on the move.
+     *
+     * @return encoding; the encoded move string
+     */
     public String toEncoding() {
-        // TODO Move Encoding (Olivia)
-        return "";
+        String encoding = "";
+        for (Step step: steps) {
+            encoding += step.toEncoding();
+        }
+        return encoding;
     }
 }

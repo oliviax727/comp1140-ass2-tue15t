@@ -50,6 +50,7 @@ public class Agent {
      */
     public Step getStep(State state) { return moveMaker.getStep(state, moveTime); }
 
+    //TODO add the default agent types (Olivia)
     public static Agent defaultBlackAgent;
     public static Agent defaultWhiteAgent;
 }

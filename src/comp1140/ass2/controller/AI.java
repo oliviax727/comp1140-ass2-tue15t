@@ -6,6 +6,7 @@ import comp1140.ass2.model.State;
 import java.lang.reflect.Method;
 import java.util.Map;
 
+//TODO Prepare the AI class for development (Olivia)
 public class AI implements MoveMaker {
 
     Method aiType;
