@@ -12,7 +12,9 @@ public class State {
     private final Agent whiteAgent; // Agent playing for white
     private final boolean isPur; // Is the game Cublino Pur or Contra?
     private boolean isFirstStep; // Is it the first step?
-    private static Board initialBoard; // Board at start of the game
+
+    // Board at start of the game
+    private final static Board INITIAL_BOARD = null;
 
     /**
      * Constructor for a new game
@@ -24,16 +26,18 @@ public class State {
         this.whiteAgent = whiteAgent;
         this.isPur = isPur;
         currentTurn = whiteTurn? Turn.WHITE_TURN: Turn.BLACK_TURN;
+        this.board = INITIAL_BOARD;
     }
 
     // Creates a state based on a decoding string
     public State(String encoding) {
-        // TODO State Decoding (Olivia)
-        //  please use `isCharPur`, and the `Board(String die)` constructor.
-        //  These functions will be useful. Also make sure to
-        //  `assert (isValid(encoding));` at the start.
-        // To stop errors (remove this when implementing):
-        this(null, null, false, false);
+        assert (isValid(encoding));
+        this.blackAgent = Agent.defaultBlackAgent;
+        this.whiteAgent = Agent.defaultWhiteAgent;
+        this.isPur = encoding.charAt(0) == 'p';
+        this.currentTurn = Character.isUpperCase(encoding.charAt(0))? Turn.WHITE_TURN: Turn.BLACK_TURN;
+
+        // Board loading here ... incomplete
     }
 
     /**

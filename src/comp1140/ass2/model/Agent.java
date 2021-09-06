@@ -49,4 +49,7 @@ public class Agent {
      * @return Step (move) decided by Agent
      */
     public Step getStep(State state) { return moveMaker.getStep(state, moveTime); }
+
+    public static Agent defaultBlackAgent;
+    public static Agent defaultWhiteAgent;
 }
