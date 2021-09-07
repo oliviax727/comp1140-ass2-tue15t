@@ -21,7 +21,9 @@ public class Step {
      * @param encoding The step encoding string
      */
     public Step(String encoding) {
-        diceLoc = new Location(encoding.substring(0, 3));
+        assert stepStringValid(encoding);
+
+        diceLoc = new Location(encoding.substring(0, 2));
         Location endLoc = new Location(encoding.substring(2, 4));
 
         int xdist = diceLoc.distance(endLoc, true);
@@ -89,6 +91,12 @@ public class Step {
         Location newLoc = new Location(x, y);
         assert (newLoc.onBoard());
         return null;
+    }
+
+    public boolean stepStringValid(String str) {
+        return Location.isValidString(str.substring(0, 2))
+                && Location.isValidString(str.substring(2, 4))
+                && str.length() == 4;
     }
 
     /**
