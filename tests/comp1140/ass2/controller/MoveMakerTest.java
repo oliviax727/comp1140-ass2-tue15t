@@ -18,7 +18,7 @@ public class MoveMakerTest {
     }
 
     @Test
-    // Code will auto input
+    // Code will auto input - TEST
     public void getStepAITest() {
 
     }
