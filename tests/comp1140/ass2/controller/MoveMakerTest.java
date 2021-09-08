@@ -18,6 +18,7 @@ public class MoveMakerTest {
     }
 
     @Test
+
     public void getStepAITest() {
 
     }
