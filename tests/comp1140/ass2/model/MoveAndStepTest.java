@@ -12,12 +12,39 @@ public class MoveAndStepTest {
 
     @Test
     public void isValidTest() {
-
+        // FIXME need to account for the fact than only tip/jump steps exist (Olivia)
+        Location x; Location y;
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                for (int k = 0; k < 7; k++) {
+                    for (int l = 0; l < 7; l++) {
+                        x = new Location(i, j); y = new Location(k, l);
+                        assertTrue(Step.stepStringValid(x.toEncoding() + y.toEncoding()));
+                    }
+                }
+            }
+        }
+        String[] falses = new String[]{null, "", "2", "1212", "a2b3c4", "$1a3"};
+        for (String f:falses) {
+            assertFalse(Location.isValidString(f));
+        }
     }
 
     @Test
     public void stepEncodingTest() {
-
+        // FIXME need to account for the fact than only tip/jump steps exist (Olivia)
+        Location x; Location y; Step stp;
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                for (int k = 0; k < 7; k++) {
+                    for (int l = 0; l < 7; l++) {
+                        x = new Location(i, j); y = new Location(k, l);
+                        stp = new Step(x.toEncoding() + y.toEncoding());
+                        assertEquals(x.toEncoding() + y.toEncoding(), stp.toEncoding());
+                    }
+                }
+            }
+        }
     }
 
     @Test

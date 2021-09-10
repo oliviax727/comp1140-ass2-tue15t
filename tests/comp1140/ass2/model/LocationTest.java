@@ -12,21 +12,49 @@ public class LocationTest {
 
     @Test
     public void isValidTest() {
-
+        for (int i = 0; i < 7; i++) {
+            for (int j = 1; j < 8; j++) {
+                assertTrue(Location.isValidString((char) (i + 97) + "" + j));
+            }
+        }
+        String[] falses = new String[]{"e!", "%2", "aa", "1a", "11", "a11", "a", "", null};
+        for (String f:falses) {
+            assertFalse(Location.isValidString(f));
+        }
     }
 
     @Test
     public void offBoardTest() {
-
+        for (int i = 0; i < 7; i++) {
+            for (int j = 1; j < 8; j++) {
+                assertTrue(new Location((char) (i + 97) + "" + j).onBoard());
+            }
+        }
+        Location[] falses =
+                new Location[]{ new Location(4, 8), new Location(9, 1), new Location(-1, -2) };
+        for (Location f:falses) {
+            assertFalse(f.onBoard());
+        }
     }
 
     @Test
     public void distanceTest() {
-
+        Location base = new Location(3, 3);
+        for (int i = -7; i < 8; i++) {
+            Location currX = new Location(base.x + i, base.y);
+            Location currY = new Location(base.x, base.y + i);
+            assertEquals(i, base.distance(currX, true));
+            assertEquals(i, base.distance(currY, false));
+        }
     }
 
     @Test
     public void encodingTest() {
-
+        for (int i = 0; i < 7; i++) {
+            for (int j = 1; j < 8; j++) {
+                String exp = (char) (i + 97) + "" + j;
+                assertEquals(exp, new Location(exp).toEncoding());
+            }
+        }
     }
 }
