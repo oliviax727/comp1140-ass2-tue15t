@@ -8,6 +8,8 @@ import java.lang.reflect.Method;
 import java.util.Map;
 
 //TODO Prepare the AI class for development (Olivia - may need help)
+// Yeah, Olivia, I (Zack) would like to design the interface between the AI/game
+// and the rest of the program. See notes in MoveMaker about callbacks.
 
 // Not sure what you're trying to do here Olivia, but I think different types
 // should be subclasses, not different methods within this class. That

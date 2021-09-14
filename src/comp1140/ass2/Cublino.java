@@ -56,6 +56,7 @@ public class Cublino {
      * @return true if the input state is valid, otherwise false
      */
     public static Boolean isStateValid(String state) {
+        // This state still has errors: see @1076 on Piazza.
         return State.isValid(state);
     }
 
