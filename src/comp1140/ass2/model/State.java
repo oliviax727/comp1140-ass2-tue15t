@@ -2,6 +2,7 @@ package comp1140.ass2.model;
 
 import static comp1140.ass2.model.Player.BLACK;
 import static comp1140.ass2.model.Player.WHITE;
+import static comp1140.ass2.model.Turn.WHITE_TURN;
 
 // Represents a game state
 public class State {
@@ -14,16 +15,18 @@ public class State {
     private boolean isFirstStep; // Is it the first step?
 
     /**
-     * Constructor for a new game
+     * Constructor for a new game. This sets the starting player as white,
+     * which has been confirmed in Piazza post @1051.
      *
      * @param blackAgent Black player agent
      * @param whiteAgent White player agent
+     * @param isPur a boolean indicating if the game is of the Pur variant
      */
-    State(Agent blackAgent, Agent whiteAgent, boolean isPur, boolean whiteTurn) {
+    State(Agent blackAgent, Agent whiteAgent, boolean isPur) {
         this.blackAgent = blackAgent;
         this.whiteAgent = whiteAgent;
         this.isPur = isPur;
-        currentTurn = whiteTurn? Turn.WHITE_TURN: Turn.BLACK_TURN;
+        currentTurn = WHITE_TURN;
         this.board = new Board();
     }
 
@@ -39,7 +42,7 @@ public class State {
         this.blackAgent = blackIsCom? Agent.defaultAI(BLACK): Agent.defaultPlayer(BLACK);
         this.whiteAgent = whiteIsCom? Agent.defaultAI(WHITE): Agent.defaultPlayer(WHITE);
         this.isPur = isCharPur(encoding.charAt(0));
-        currentTurn = Character.isUpperCase(encoding.charAt(0)) ? Turn.WHITE_TURN : Turn.BLACK_TURN;
+        currentTurn = Character.isUpperCase(encoding.charAt(0)) ? WHITE_TURN : Turn.BLACK_TURN;
 
         board = new Board(encoding.substring(1));
     }
@@ -305,7 +308,7 @@ public class State {
      */
     public String toEncoding() {
         char first = isPur?'P':'C';
-        if (currentTurn == Turn.WHITE_TURN) first = (char)(first + 32);
+        if (currentTurn == WHITE_TURN) first = (char)(first + 32);
         return first + board.toEncoding();
     }
 
