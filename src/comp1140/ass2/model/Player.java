@@ -7,5 +7,5 @@ public enum Player {
     Player otherPlayer() { return (this == BLACK) ? WHITE : BLACK; }
 
     @Override
-    public String toString() { return (this == BLACK) ? "WHITE" : "BLACK"; }
+    public String toString() { return (this == BLACK) ? "BLACK" : "WHITE"; }
 }

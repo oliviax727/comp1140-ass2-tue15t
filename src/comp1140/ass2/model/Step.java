@@ -7,6 +7,8 @@ public class Step {
 
     enum StepType {
         TIP, JUMP, END;
+        // TODO Note to @Olivia: I think this should be removed.
+        //  imo, it is clearer to directly use the "==" where required.
         public boolean isEnd() { return this == END; }
         public boolean isTip() { return this == TIP; }
     }
@@ -16,9 +18,9 @@ public class Step {
     private StepType type; // The type of step involved
 
     /**
-     * Creates a step based on a decoding string
+     * Creates a step based on a string
      *
-     * @param encoding The step encoding string
+     * @param encoding The string representing the step
      */
     public Step(String encoding) {
         assert stepStringValid(encoding);

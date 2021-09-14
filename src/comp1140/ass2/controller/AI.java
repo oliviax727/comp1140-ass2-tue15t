@@ -8,6 +8,10 @@ import java.lang.reflect.Method;
 import java.util.Map;
 
 //TODO Prepare the AI class for development (Olivia - may need help)
+
+// Not sure what you're trying to do here Olivia, but I think different types
+// should be subclasses, not different methods within this class. That
+// goes against what an "object" is, I guess.
 public class AI implements MoveMaker {
 
     Method aiType;

@@ -38,8 +38,8 @@ public class State {
         assert (isValid(encoding));
         this.blackAgent = blackIsCom? Agent.defaultAI(BLACK): Agent.defaultPlayer(BLACK);
         this.whiteAgent = whiteIsCom? Agent.defaultAI(WHITE): Agent.defaultPlayer(WHITE);
-        this.isPur = isCharPur('p');
-        currentTurn = Character.isUpperCase(encoding.charAt(0))? Turn.WHITE_TURN: Turn.BLACK_TURN;
+        this.isPur = isCharPur(encoding.charAt(0));
+        currentTurn = Character.isUpperCase(encoding.charAt(0)) ? Turn.WHITE_TURN : Turn.BLACK_TURN;
 
         board = new Board(encoding.substring(1));
     }
@@ -85,7 +85,7 @@ public class State {
      * @return The Agent playing for a given colour (black or white)
      */
     public Agent getAgent(Player colour) {
-        return colour == Player.WHITE?whiteAgent:blackAgent;
+        return colour == Player.WHITE ? whiteAgent : blackAgent;
     }
 
     /**
@@ -149,7 +149,7 @@ public class State {
 
     /**
      * @param c a character to be checked
-     * @return true if the character is for Cublino Pur
+     * @return true if the character is for the Pur variant, false otherwise
      */
     private static boolean isCharPur(char c) {
         assert isValidGameType(c);
