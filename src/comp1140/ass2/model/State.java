@@ -27,7 +27,7 @@ public class State {
         this.whiteAgent = whiteAgent;
         this.isPur = isPur;
         currentTurn = WHITE_TURN;
-        this.board = new Board();
+        this.board = Board.initialBoard();
     }
 
     /**

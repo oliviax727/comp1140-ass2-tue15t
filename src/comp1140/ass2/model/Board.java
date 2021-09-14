@@ -9,11 +9,12 @@ public class Board {
      */
     private Die[][] pieces = new Die[7][7];
 
-    // Board at the beginning of the game
-    public static final String INITIAL_BOARD = "Wa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7";
-
-    // Create an initial board
-    Board() { this(INITIAL_BOARD); }
+    /**
+     * Constructor that creates an empty board.
+     * This used to create an initial board, but was this functionality was
+     * moved to the static method initialBoard below for clarity.
+     */
+    Board() {}
 
     /**
      * Create a board with the given dice placed on it. Note that this is NOT
@@ -30,6 +31,21 @@ public class Board {
             Location loc = new Location(dice.substring(i+1, i+3));
             setPieceAt(loc, die);
         }
+    }
+
+    /**
+     * Creates the initial board. This generates the board programmatically,
+     * rather than relying on an encoding string so that we minimise use of
+     * the encoding string in our program.
+     * @return a board corresponding to the initial setup of the game
+     */
+    public static final Board initialBoard () {
+        Board board = new Board();
+        for (int col = 0; col < 7; col++) {
+            board.setPieceAt(new Location(col, 0), new Die(Player.WHITE));
+            board.setPieceAt(new Location(col, 6), new Die(Player.BLACK));
+        }
+        return board;
     }
 
     /**
