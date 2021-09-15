@@ -89,7 +89,7 @@ public class Step {
 
         switch (dir) {
             case UP, DOWN -> throw new InvalidParameterException(
-                    "The tip step class does not allow Direction.UP and Direction.DOWN as directions"
+                    "The Step class does not allow Direction.UP and Direction.DOWN as directions"
             );
             case NORTH -> x -= move;
             case SOUTH -> x += move;
