@@ -88,9 +88,28 @@ public class Board {
      */
     public int getScore(Player player) {
         int score = 0;
-        for (Die die : getEndDice(player))
+        for (Die die : getEndDiceFor(player))
             score += die.getValueAt(Direction.UP);
         return score;
+    }
+
+    /**
+     * Gets a list of the dice for a particular player.
+     * @param player the player to get the dice for
+     * @return an ArrayList of the dice that the player has
+     */
+    public ArrayList<Die> getDiceFor(Player player) {
+
+        ArrayList<Die> dice = new ArrayList<>();
+
+        for (int col = 0; col < 7; col++) {
+            for (int row = 0; row < 7; row++) {
+                Die piece = getPieceAt(new Location(col, row));
+                if (piece != null && piece.owner == player) dice.add(piece);
+            }
+        }
+
+        return dice;
     }
 
     /**
@@ -99,14 +118,14 @@ public class Board {
      * @param player the player to get the end dice for
      * @return an ArrayList of the dice that the player has at the end
      */
-    public ArrayList<Die> getEndDice(Player player) {
+    public ArrayList<Die> getEndDiceFor(Player player) {
 
         ArrayList<Die> dice = new ArrayList<>();
 
         for (int col = 0; col < 7; col++) {
             Location loc = new Location(col, player == WHITE ? 6 : 0);
             Die piece = getPieceAt(loc);
-            if (piece != null) dice.add(piece);
+            if (piece != null && piece.owner == player) dice.add(piece);
         }
 
         return dice;
