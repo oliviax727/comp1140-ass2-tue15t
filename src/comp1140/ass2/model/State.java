@@ -260,21 +260,16 @@ public class State {
         assert isGameOver();
 
         if (isPur) {
-            if (getScore(WHITE) > getScore(BLACK)) return Result.WHITE_WIN;
-            else if (getScore(BLACK) > getScore(WHITE)) return Result.BLACK_WIN;
-            else return Result.DRAW;
+            if (board.getScore(WHITE) > board.getScore(BLACK))
+                return Result.WHITE_WIN;
+            else if (board.getScore(BLACK) > board.getScore(WHITE))
+                return Result.BLACK_WIN;
+            else
+                return Result.DRAW;
         } else
             throw new UnsupportedOperationException(
                     "The getResult does not yet support the Cublino variant."
             );
-    }
-
-    /**
-     * @param player the player that we are tallying the score for
-     * @return The score calculated based off the current board.
-     */
-    public int getScore(Player player) {
-        return board.getScore(player);
     }
 
     /**
@@ -291,7 +286,7 @@ public class State {
     @Override
     public String toString() {
         return "Game state with current player: " + getCurrentTurn()
-                + ", and scores: WHITE - " + getScore(WHITE) + "; BLACK - " + getScore(BLACK) + ";";
+                + ", and scores: WHITE - " + board.getScore(WHITE) + "; BLACK - " + board.getScore(BLACK) + ";";
     }
 
 }
