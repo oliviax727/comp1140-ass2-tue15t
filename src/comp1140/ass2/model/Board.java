@@ -2,6 +2,7 @@ package comp1140.ass2.model;
 
 import java.util.ArrayList;
 
+import static comp1140.ass2.model.Player.BLACK;
 import static comp1140.ass2.model.Player.WHITE;
 
 public class Board {
@@ -47,7 +48,7 @@ public class Board {
         Board board = new Board();
         for (int col = 0; col < 7; col++) {
             board.setPieceAt(new Location(col, 0), new Die(WHITE));
-            board.setPieceAt(new Location(col, 6), new Die(Player.BLACK));
+            board.setPieceAt(new Location(col, 6), new Die(BLACK));
         }
         return board;
     }
