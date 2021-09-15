@@ -19,9 +19,9 @@ public class Step {
 
     /**
      * Creates a step based on a string. This constructor assumes that the step
-     * is valid in the context of the wider board (i.e. jump steps actually
+     * is valid in the context of the wider board (e.g. jump steps actually
      * jump over something), and asserts that it is valid in its own right
-     * (i.e. the locations are the right distance apart, and the string is
+     * (e.g. the locations are the right distance apart, and the string is
      * well-formed).
      *
      * @param encoding The string representing the step
