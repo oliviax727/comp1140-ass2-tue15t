@@ -18,12 +18,17 @@ public class Step {
     private StepType type; // The type of step involved
 
     /**
-     * Creates a step based on a string
+     * Creates a step based on a string. This constructor assumes that the step
+     * is valid in the context of the wider board (i.e. jump steps actually
+     * jump over something), and asserts that it is valid in its own right
+     * (i.e. the locations are the right distance apart, and the string is
+     * well-formed).
      *
      * @param encoding The string representing the step
      */
     public Step(String encoding) {
-        assert stepStringValid(encoding);
+
+        assert isStepWellFormed(encoding);
 
         diceLoc = new Location(encoding.substring(0, 2));
         Location endLoc = new Location(encoding.substring(2, 4));
@@ -39,11 +44,13 @@ public class Step {
                     case 2 -> { type = StepType.JUMP; dir = Direction.WEST; }
                     case -1 -> { type = StepType.TIP; dir = Direction.EAST; }
                     case -2 -> { type = StepType.JUMP; dir = Direction.EAST; }
+                    default -> throw new InvalidParameterException("Encoding is invalid");
                 } break;
             case 1: type = StepType.TIP; dir = Direction.NORTH; break;
             case 2: type = StepType.JUMP; dir = Direction.NORTH; break;
             case -1: type = StepType.TIP; dir = Direction.SOUTH; break;
             case -2: type = StepType.JUMP; dir = Direction.SOUTH; break;
+            default: throw new InvalidParameterException("Encoding is invalid");
         }
     }
 
@@ -95,12 +102,24 @@ public class Step {
         return null;
     }
 
-    public static boolean stepStringValid(String str) {
-        // FIXME need to account for the fact than only tip/jump steps exist (Olivia)
-        return  str != null && str.length() == 4
-                && Location.isWellFormed(str.substring(0, 2))
-                && Location.isWellFormed(str.substring(2, 4));
+    /**
+     * Determines whether a step is well formed. This means it is of the form
+     * [position][position], where the [position] substring is a two character
+     * string encoding a position on the board.
+     * @param str the String to check
+     * @return true if the String is valid, false otherwise
+     */
+    public static boolean isStepWellFormed(String str) {
+        return  str != null &&
+                str.length() == 4 &&
+                Location.isLocationWellFormed(str.substring(0, 2)) &&
+                Location.isLocationWellFormed(str.substring(2, 4));
     }
+
+    // TODO @Olivia: You had assigned isStepValid
+    //  to yourself but I've now done it in a different class.
+    //  It also had to be done in the State class as steps are only valid
+    //  in the context of the board.
 
     /**
      * Returns a step as an encoding string.

@@ -19,14 +19,14 @@ public class MoveAndStepTest {
                 for (int k = 0; k < 7; k++) {
                     for (int l = 0; l < 7; l++) {
                         x = new Location(i, j); y = new Location(k, l);
-                        assertTrue(Step.stepStringValid(x.toEncoding() + y.toEncoding()));
+                        assertTrue(Step.isStepValid(x.toEncoding() + y.toEncoding()));
                     }
                 }
             }
         }
         String[] falses = new String[]{null, "", "2", "1212", "a2b3c4", "$1a3"};
         for (String f:falses) {
-            assertFalse(Location.isWellFormed(f));
+            assertFalse(Location.isLocationWellFormed(f));
         }
     }
 

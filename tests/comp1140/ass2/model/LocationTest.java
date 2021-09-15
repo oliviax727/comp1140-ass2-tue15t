@@ -14,12 +14,12 @@ public class LocationTest {
     public void isValidTest() {
         for (int i = 0; i < 7; i++) {
             for (int j = 1; j < 8; j++) {
-                assertTrue(Location.isWellFormed((char) (i + 97) + "" + j));
+                assertTrue(Location.isLocationWellFormed((char) (i + 97) + "" + j));
             }
         }
         String[] falses = new String[]{"e!", "%2", "aa", "1a", "11", "a11", "a", "", null};
         for (String f:falses) {
-            assertFalse(Location.isWellFormed(f));
+            assertFalse(Location.isLocationWellFormed(f));
         }
     }
 
