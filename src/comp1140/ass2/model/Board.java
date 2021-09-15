@@ -133,16 +133,24 @@ public class Board {
 
     /**
      * Prints the board - for debugging purposes.
+     * @param showValues true if the top-facing values of the dice should be
+     *                   displayed, false if the char encoding should be
+     *                   displayed
      */
-    public void printBoard() {
+    public void printBoard(boolean showValues) {
         System.out.println("_ _  _  _  _  _  _  _ _");
         for (int i = 0; i < 7; i++) {
             String printStr = "|";
             for (int j = 0; j < 7; j++) {
                 if (pieces[i][j] != null) {
-                    printStr += " " + pieces[i][j].toEncoding() + " ";
-                }
+                    Die die = pieces[i][j];
+                    if (showValues)
+                        printStr += " " + (char)(pieces[i][j].getValueAt(Direction.NORTH) + 48) + " ";
+                    else
+                        printStr += " " + (char)(pieces[i][j].toEncoding()) + " ";
+                } else printStr += "   ";
             }
+            printStr += "|";
             System.out.println(printStr);
         }
         System.out.println("_ _  _  _  _  _  _  _ _");
