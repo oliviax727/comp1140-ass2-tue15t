@@ -208,41 +208,23 @@ public class State {
         // Count the number of dice (as well as those at the end of the board)
         // so that the conditions can be checked.
 
-        int blackDice = 0;
-        int blackDiceAtEnd = 0;
-        int whiteDice = 0;
-        int whiteDiceAtEnd = 0;
-
-        for (Location loc : Location.allLocations()) {
-            if (board.getPieceAt(loc) != null) {
-                if (board.getPieceAt(loc).owner == BLACK) {
-                    blackDice++;
-                    if (loc.y == 0) blackDiceAtEnd++;
-                }
-                if (board.getPieceAt(loc).owner == WHITE) {
-                    whiteDice++;
-                    if (loc.y == 6) whiteDiceAtEnd++;
-                }
-            }
-        }
+        int blackDice = board.getDiceFor(BLACK).size();
+        int blackDiceAtEnd = board.getEndDiceFor(BLACK).size();
+        int whiteDice = board.getDiceFor(WHITE).size();
+        int whiteDiceAtEnd = board.getEndDiceFor(WHITE).size();
 
         // Condition #2 (check that no dice were overwritten)
         if (blackDice + whiteDice != stateString.length() / 3) return false;
 
         if (isCharPur(stateString.charAt(0))) {
-            // Condition #3
-            if (blackDice != 7 || whiteDice != 7) return false;
-            // Condition #4
-            if (blackDiceAtEnd == 7 && whiteDiceAtEnd == 7) return false;
+            if (blackDice != 7 || whiteDice != 7) return false; // Condition #3
+            if (blackDiceAtEnd == 7 && whiteDiceAtEnd == 7) return false; // Condition #4
         } else {
-            // Condition #5
-            if (blackDice > 7 || whiteDice > 7) return false;
-            //Condition #6
-            if (blackDiceAtEnd > 0 && whiteDiceAtEnd > 0) return false;
+            if (blackDice > 7 || whiteDice > 7) return false; // Condition #5
+            if (blackDiceAtEnd > 0 && whiteDiceAtEnd > 0) return false; // Condition #6
         }
 
         return true;
-
     }
 
     /**
