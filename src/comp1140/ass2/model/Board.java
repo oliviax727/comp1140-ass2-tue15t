@@ -81,22 +81,15 @@ public class Board {
     }
 
     /**
+     * Calculates the score for a given player (tally of values facing up that
+     * have reached the end of the board).
      * @param player the player that we are tallying the score for
      * @return The score calculated based off the current board.
      */
     public int getScore(Player player) {
-        // TODO @Olivia: I think this method is incorrect. Depending on
-        //  what you intended this for, I think it should only count
-        //  pieces that have reached the end of the board.
-        //  I (Zack) will reimplement this using getEndDice.
         int score = 0;
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                if (player == pieces[i][j].owner) {
-                    score += pieces[i][j].getValueAt(Direction.UP);
-                }
-            }
-        }
+        for (Die die : getEndDice(player))
+            score += die.getValueAt(Direction.UP);
         return score;
     }
 
