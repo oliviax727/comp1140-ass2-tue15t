@@ -176,7 +176,7 @@ public class State {
     public static boolean isDieWellFormed(String die) {
         return die != null && die.length() == 3 &&
                 Die.isValidCharacter(die.charAt(0)) &&
-                Location.isValidString(die.substring(1, 3));
+                Location.isWellFormed(die.substring(1, 3));
     }
 
     /**

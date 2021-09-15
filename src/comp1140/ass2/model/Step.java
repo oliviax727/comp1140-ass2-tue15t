@@ -98,8 +98,8 @@ public class Step {
     public static boolean stepStringValid(String str) {
         // FIXME need to account for the fact than only tip/jump steps exist (Olivia)
         return  str != null && str.length() == 4
-                && Location.isValidString(str.substring(0, 2))
-                && Location.isValidString(str.substring(2, 4));
+                && Location.isWellFormed(str.substring(0, 2))
+                && Location.isWellFormed(str.substring(2, 4));
     }
 
     /**

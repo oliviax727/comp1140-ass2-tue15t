@@ -26,7 +26,7 @@ public class MoveAndStepTest {
         }
         String[] falses = new String[]{null, "", "2", "1212", "a2b3c4", "$1a3"};
         for (String f:falses) {
-            assertFalse(Location.isValidString(f));
+            assertFalse(Location.isWellFormed(f));
         }
     }
 

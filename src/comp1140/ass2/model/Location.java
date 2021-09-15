@@ -1,7 +1,5 @@
 package comp1140.ass2.model;
 
-import java.util.Objects;
-
 public class Location {
     // Coordinate on Board (Values between 0 and 6 are on-board)
     public int x;
@@ -23,7 +21,7 @@ public class Location {
      *            described in README.md.
      */
     Location(String str) {
-        assert (isValidString(str));
+        assert (isWellFormed(str));
         this.x = str.charAt(0) - 97;
         this.y = str.charAt(1) - 49;
     }
@@ -35,7 +33,7 @@ public class Location {
      * @param str a string to test
      * @return true if the string is valid, false otherwise
      */
-    public static boolean isValidString(String str) {
+    public static boolean isWellFormed(String str) {
         return str != null && str.length() == 2 &&
                 str.charAt(0) >= 97 && str.charAt(0) <= 103 &&
                 str.charAt(1) >= 49 && str.charAt(1) <= 55;
