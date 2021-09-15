@@ -145,9 +145,9 @@ public class Board {
                 if (pieces[col][row] != null) {
                     Die die = pieces[col][row];
                     if (showValues)
-                        printStr += " " + (char)(pieces[col][row].getValueAt(Direction.UP) + 48) + " ";
+                        printStr += " " + (char)(die.getValueAt(Direction.UP) + 48) + " ";
                     else
-                        printStr += " " + pieces[col][row].toEncoding() + " ";
+                        printStr += " " + die.toEncoding() + " ";
                 } else printStr += "   ";
             }
             printStr += "|";
