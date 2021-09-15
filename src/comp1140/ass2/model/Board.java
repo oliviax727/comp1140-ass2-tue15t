@@ -139,15 +139,15 @@ public class Board {
      */
     public void printBoard(boolean showValues) {
         System.out.println("_ _  _  _  _  _  _  _ _");
-        for (int i = 0; i < 7; i++) {
+        for (int row = 6; row >= 0; row--) {
             String printStr = "|";
-            for (int j = 0; j < 7; j++) {
-                if (pieces[i][j] != null) {
-                    Die die = pieces[i][j];
+            for (int col = 0; col < 7; col++) {
+                if (pieces[col][row] != null) {
+                    Die die = pieces[col][row];
                     if (showValues)
-                        printStr += " " + (char)(pieces[i][j].getValueAt(Direction.NORTH) + 48) + " ";
+                        printStr += " " + (char)(pieces[col][row].getValueAt(Direction.NORTH) + 48) + " ";
                     else
-                        printStr += " " + (char)(pieces[i][j].toEncoding()) + " ";
+                        printStr += " " + (char)(pieces[col][row].toEncoding()) + " ";
                 } else printStr += "   ";
             }
             printStr += "|";
