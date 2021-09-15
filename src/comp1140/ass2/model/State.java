@@ -249,7 +249,7 @@ public class State {
             return whiteEndDice.size() == 7 || blackEndDice.size() == 7;
         else
             throw new UnsupportedOperationException(
-                    "The isGameOver does not yet support the Cublino variant."
+                    "The isGameOver does not yet support the Contra variant."
             );
     }
 
@@ -268,7 +268,7 @@ public class State {
                 return Result.DRAW;
         } else
             throw new UnsupportedOperationException(
-                    "The getResult does not yet support the Cublino variant."
+                    "The getResult does not yet support the Contra variant."
             );
     }
 
