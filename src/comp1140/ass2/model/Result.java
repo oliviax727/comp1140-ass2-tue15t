@@ -2,7 +2,14 @@ package comp1140.ass2.model;
 
 // Represents a game result.
 public enum Result {
-    BLACK_WIN,
-    WHITE_WIN,
-    DRAW
+    WHITE_WIN(1),
+    BLACK_WIN(2),
+    DRAW(3);
+
+    // The number that corresponds to this Result, based on the specifications
+    public int number;
+
+    Result(int number) {
+        this.number = number;
+    }
 }
