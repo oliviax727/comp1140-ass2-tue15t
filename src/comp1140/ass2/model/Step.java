@@ -27,6 +27,10 @@ public class Step {
      * (e.g. the locations are the right distance apart, and the string is
      * well-formed).
      *
+     * Note that this also does not check whether that the end location is on
+     * the board (the start one is, as this is part of asserting
+     * isStepWellFormed).
+     *
      * TODO eventually this will need to be changed. We will have a Step
      *  constructor that takes in a start and end location, and then this
      *  current one (where the String is used) can call that one.
@@ -43,20 +47,23 @@ public class Step {
         int xdist = diceLoc.distance(endLoc, true);
         int ydist = diceLoc.distance(endLoc, false);
 
+        if (xdist != 0 && ydist != 0)
+            throw new InvalidParameterException("Encoding is invalid");
+
         switch (xdist) {
             case 0:
                 switch (ydist) {
                     case 0 -> type = END;
-                    case 1 -> { type = StepType.TIP; dir = Direction.WEST; }
-                    case 2 -> { type = StepType.JUMP; dir = Direction.WEST; }
-                    case -1 -> { type = StepType.TIP; dir = Direction.EAST; }
-                    case -2 -> { type = StepType.JUMP; dir = Direction.EAST; }
+                    case 1 -> { type = StepType.TIP; dir = Direction.NORTH; }
+                    case 2 -> { type = StepType.JUMP; dir = Direction.NORTH; }
+                    case -1 -> { type = StepType.TIP; dir = Direction.SOUTH; }
+                    case -2 -> { type = StepType.JUMP; dir = Direction.SOUTH; }
                     default -> throw new InvalidParameterException("Encoding is invalid");
                 } break;
-            case 1: type = StepType.TIP; dir = Direction.NORTH; break;
-            case 2: type = StepType.JUMP; dir = Direction.NORTH; break;
-            case -1: type = StepType.TIP; dir = Direction.SOUTH; break;
-            case -2: type = StepType.JUMP; dir = Direction.SOUTH; break;
+            case 1: type = StepType.TIP; dir = Direction.EAST; break;
+            case 2: type = StepType.JUMP; dir = Direction.EAST; break;
+            case -1: type = StepType.TIP; dir = Direction.WEST; break;
+            case -2: type = StepType.JUMP; dir = Direction.WEST; break;
             default: throw new InvalidParameterException("Encoding is invalid");
         }
     }
@@ -101,15 +108,13 @@ public class Step {
             case UP, DOWN -> throw new InvalidParameterException(
                     "The Step class does not allow Direction.UP and Direction.DOWN as directions"
             );
-            case NORTH -> x -= move;
-            case SOUTH -> x += move;
-            case EAST -> y += move;
-            case WEST -> y -= move;
+            case WEST -> x -= move;
+            case EAST -> x += move;
+            case NORTH -> y += move;
+            case SOUTH -> y -= move;
         }
 
         Location newLoc = new Location(x, y);
-
-        assert newLoc.onBoard();
 
         return newLoc;
     }
@@ -127,10 +132,10 @@ public class Step {
         int y = diceLoc.y;
 
         switch (dir) {
-            case NORTH -> x -= 1;
-            case SOUTH -> x += 1;
-            case EAST -> y += 1;
-            case WEST -> y -= 1;
+            case WEST -> x -= 1;
+            case EAST -> x += 1;
+            case NORTH -> y += 1;
+            case SOUTH -> y -= 1;
         }
 
         return new Location(x, y);

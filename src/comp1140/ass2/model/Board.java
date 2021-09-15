@@ -58,6 +58,7 @@ public class Board {
      * @return Piece at that location
      */
     public Die getPieceAt(Location location) {
+        assert location.onBoard();
         return pieces[location.x][location.y];
     }
 

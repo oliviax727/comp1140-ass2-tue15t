@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 import static comp1140.ass2.model.Player.BLACK;
 import static comp1140.ass2.model.Player.WHITE;
-import static comp1140.ass2.model.Turn.WHITE_TURN;
+import static comp1140.ass2.model.Turn.*;
 
 // Represents a game state
 public class State {
@@ -46,8 +46,8 @@ public class State {
         this.whiteAgent = whiteIsCom? Agent.defaultAI(WHITE): Agent.defaultPlayer(WHITE);
         this.isPur = isCharPur(encoding.charAt(0));
         currentTurn = Character.isUpperCase(encoding.charAt(0)) ? WHITE_TURN : Turn.BLACK_TURN;
-
         board = new Board(encoding.substring(1));
+        if (isGameOver()) currentTurn = GAMEOVER;
     }
 
     /**
@@ -242,6 +242,9 @@ public class State {
      *  Note that this doesn't check whether the correct player is making the
      *  move.
      *
+     *  It also doesn't check whether a die is in the location to be moved from
+     *  (see @1008)
+     *
      * @param str the string to check validity for
      * @return true if the step is valid, false otherwise
      */
@@ -259,15 +262,17 @@ public class State {
             } catch (InvalidParameterException e) {
                 return false;
             }
-            if (board.getPieceAt(step.getStartLoc()) == null) return false;
+
+            // Condition #1a (the end is on the board)
+            if (!step.getEndLoc().onBoard()) return false;
 
             // Condition #2
             if (board.getPieceAt(step.getEndLoc()) != null) return false;
 
-            // Condition #3
-            Player player = board.getPieceAt(step.getStartLoc()).owner;
-            if ((step.getDir() == Direction.NORTH && player == BLACK)) return false;
-            if ((step.getDir() == Direction.SOUTH && player == WHITE)) return false;
+            // Condition #3 (plus checking that it isn't game over)
+            if (currentTurn == GAMEOVER) return false;
+            if ((step.getDir() == Direction.NORTH && currentTurn == BLACK_TURN)) return false;
+            if ((step.getDir() == Direction.SOUTH && currentTurn == WHITE_TURN)) return false;
 
             // Condition #4
             if (step.getType() == Step.StepType.JUMP &&
