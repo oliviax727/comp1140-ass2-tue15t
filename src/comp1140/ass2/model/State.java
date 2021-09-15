@@ -257,9 +257,16 @@ public class State {
      * @return The result of the game if the game has finished.
      */
     public Result getResult() {
-        // TODO (Zack)
         assert isGameOver();
-        return null;
+
+        if (isPur) {
+            if (getScore(WHITE) > getScore(BLACK)) return Result.WHITE_WIN;
+            else if (getScore(BLACK) > getScore(WHITE)) return Result.BLACK_WIN;
+            else return Result.DRAW;
+        } else
+            throw new UnsupportedOperationException(
+                    "The getResult does not yet support the Cublino variant."
+            );
     }
 
     /**
