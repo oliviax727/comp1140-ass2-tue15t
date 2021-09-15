@@ -91,7 +91,7 @@ public class Cublino {
      * 1. It represents either a tilt or a jump of a dice.
      * 2. The ending position of the step is not occupied.
      * 3. The step moves towards the opponent's end of the board or horizontally (along its current row).
-     * 3. If it is a jump step, there is a dice in the position which is jumped over.
+     * 4. If it is a jump step, there is a dice in the position which is jumped over.
      *
      * You may assume that all states input into this method will be of the Pur variant and that the state will be
      * valid.
@@ -101,7 +101,7 @@ public class Cublino {
      * @return true if the step is valid for the given state, otherwise false
      */
     public static Boolean isValidStepPur(String state, String step) {
-        return (new State(state)).isStepValid(new Step(step));
+        return (new State(state)).isStepValid(step);
     }
 
     /**

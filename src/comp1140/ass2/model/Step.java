@@ -2,6 +2,9 @@ package comp1140.ass2.model;
 
 import java.security.InvalidParameterException;
 
+import static comp1140.ass2.model.Step.StepType.END;
+import static comp1140.ass2.model.Step.StepType.JUMP;
+
 // Represents a single step (or the end of a move)
 public class Step {
 
@@ -24,6 +27,10 @@ public class Step {
      * (e.g. the locations are the right distance apart, and the string is
      * well-formed).
      *
+     * TODO eventually this will need to be changed. We will have a Step
+     *  constructor that takes in a start and end location, and then this
+     *  current one (where the String is used) can call that one.
+     *
      * @param encoding The string representing the step
      */
     public Step(String encoding) {
@@ -39,7 +46,7 @@ public class Step {
         switch (xdist) {
             case 0:
                 switch (ydist) {
-                    case 0 -> type = StepType.END;
+                    case 0 -> type = END;
                     case 1 -> { type = StepType.TIP; dir = Direction.WEST; }
                     case 2 -> { type = StepType.JUMP; dir = Direction.WEST; }
                     case -1 -> { type = StepType.TIP; dir = Direction.EAST; }
@@ -55,13 +62,13 @@ public class Step {
     }
 
     Step() {
-        type = StepType.END;
+        type = END;
     }
 
     /**
      * @return diceLoc; Location of the dice at the dice preceding the step.
      */
-    public Location getLoc() {
+    public Location getStartLoc() {
         return diceLoc;
     }
 
@@ -82,7 +89,10 @@ public class Step {
     /**
      * @return end location of the dice after the step is applied.
      */
-    public Location getEndLocation() {
+    public Location getEndLoc() {
+
+        assert type != END;
+
         int x = diceLoc.x;
         int y = diceLoc.y;
         int move = type.isTip()?1:2;
@@ -98,8 +108,32 @@ public class Step {
         }
 
         Location newLoc = new Location(x, y);
-        assert (newLoc.onBoard());
-        return null;
+
+        assert newLoc.onBoard();
+
+        return newLoc;
+    }
+
+    /**
+     * Get the 'middle' location of a JUMP step. This is the location on the
+     * board that the move jumps over.
+     * @return the middle location
+     */
+    public Location getMidLoc() {
+
+        assert type == JUMP;
+
+        int x = diceLoc.x;
+        int y = diceLoc.y;
+
+        switch (dir) {
+            case NORTH -> x -= 1;
+            case SOUTH -> x += 1;
+            case EAST -> y += 1;
+            case WEST -> y -= 1;
+        }
+
+        return new Location(x, y);
     }
 
     /**
@@ -127,12 +161,12 @@ public class Step {
      * @return a string that encodes the step
      */
     public String toEncoding() {
-        return diceLoc.toEncoding() + getEndLocation().toEncoding();
+        return diceLoc.toEncoding() + getEndLoc().toEncoding();
     }
 
     @Override
     public String toString() {
-        return "Step ("+diceLoc.toEncoding()+" to "+getEndLocation().toEncoding()
+        return "Step ("+diceLoc.toEncoding()+" to "+ getEndLoc().toEncoding()
                 +") with type " + type + " and direction " + dir;
     }
 }

@@ -1,5 +1,6 @@
 package comp1140.ass2.model;
 
+import java.security.InvalidParameterException;
 import java.util.ArrayList;
 
 import static comp1140.ass2.model.Player.BLACK;
@@ -230,11 +231,54 @@ public class State {
     }
 
     /**
-     * @return Whether the step is valid.
+     *
+     * Determines if a step is valid and asserts that the step is well-formed.
+     * For the Pur variant, a step is valid if all of the following are true:
+     *  1. It represents either a tilt or a jump of a dice.
+     *  2. The ending position of the step is not occupied.
+     *  3. The step moves towards the opponent's end of the board or horizontally (along its current row).
+     *  4. If it is a jump step, there is a dice in the position which is jumped over.
+     *
+     *  Note that this doesn't check whether the correct player is making the
+     *  move.
+     *
+     * @param str the string to check validity for
+     * @return true if the step is valid, false otherwise
      */
-    public static boolean isStepValid(Step step) {
-        // TODO (Zack)
-        return false;
+    public boolean isStepValid(String str) {
+
+        assert Step.isStepWellFormed(str);
+
+        if (isPur) {
+
+            Step step;
+
+            // Condition #1
+            try {
+                step = new Step(str);
+            } catch (InvalidParameterException e) {
+                return false;
+            }
+            if (board.getPieceAt(step.getStartLoc()) == null) return false;
+
+            // Condition #2
+            if (board.getPieceAt(step.getEndLoc()) != null) return false;
+
+            // Condition #3
+            Player player = board.getPieceAt(step.getStartLoc()).owner;
+            if ((step.getDir() == Direction.NORTH && player == BLACK)) return false;
+            if ((step.getDir() == Direction.SOUTH && player == WHITE)) return false;
+
+            // Condition #4
+            if (step.getType() == Step.StepType.JUMP &&
+                    board.getPieceAt(step.getMidLoc()) == null)
+                return false;
+
+            return true;
+        } else
+            throw new UnsupportedOperationException(
+                    "The isGameOver does not yet support the Contra variant."
+            );
     }
 
     /**

@@ -19,7 +19,9 @@ public class MoveAndStepTest {
                 for (int k = 0; k < 7; k++) {
                     for (int l = 0; l < 7; l++) {
                         x = new Location(i, j); y = new Location(k, l);
-                        assertTrue(Step.isStepValid(x.toEncoding() + y.toEncoding()));
+                        // TODO @Olivia: This needs to be changed since we
+                        //  actually need a State to test the step on.
+                        // assertTrue(Step.isStepValid(x.toEncoding() + y.toEncoding()));
                     }
                 }
             }
