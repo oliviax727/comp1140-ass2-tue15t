@@ -261,7 +261,9 @@ public class State {
         if (isPur) {
             return false;
         } else {
-            return false;
+            throw new UnsupportedOperationException(
+                    "The isGameOver does not yet support the Cublino variant."
+            );
         }
     }
 
@@ -271,25 +273,6 @@ public class State {
     public Result getResult() {
         // TODO (Zack)
         assert isGameOver();
-        return null;
-    }
-
-    /**
-     * @return Whether the game result is a draw.
-     */
-    public boolean isDraw() {
-        // TODO (Zack)
-        assert isGameOver();
-        return false;
-    }
-
-    /**
-     * @return Returns the winner of the game.
-     */
-    public Player getWinner() {
-        // TODO (Zack)
-        assert isGameOver();
-        assert !isDraw();
         return null;
     }
 

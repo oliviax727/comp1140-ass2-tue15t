@@ -75,8 +75,8 @@ public class Cublino {
      * @return 1 if player one has won, 2 if player two has won, 3 if the result is a draw, otherwise 0.
      */
     public static int isGameOverPur(String state) {
-        // TODO work out a way to have this nice (Zack)
-        return 0;
+        State objState = new State(state);
+        return objState.isGameOver() ? objState.getResult().number : 0;
     }
 
     /**
