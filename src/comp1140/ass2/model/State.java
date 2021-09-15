@@ -1,5 +1,7 @@
 package comp1140.ass2.model;
 
+import java.util.ArrayList;
+
 import static comp1140.ass2.model.Player.BLACK;
 import static comp1140.ass2.model.Player.WHITE;
 import static comp1140.ass2.model.Turn.WHITE_TURN;
@@ -236,17 +238,19 @@ public class State {
     }
 
     /**
-     * @return Whether the game is over.
+     * @return true if the game is over, false otherwise
      */
     public boolean isGameOver() {
-        // TODO (Zack)
-        if (isPur) {
-            return false;
-        } else {
+
+        ArrayList<Die> whiteEndDice = board.getEndDiceFor(WHITE);
+        ArrayList<Die> blackEndDice = board.getEndDiceFor(WHITE);
+
+        if (isPur)
+            return whiteEndDice.size() == 7 || blackEndDice.size() == 7;
+        else
             throw new UnsupportedOperationException(
                     "The isGameOver does not yet support the Cublino variant."
             );
-        }
     }
 
     /**
