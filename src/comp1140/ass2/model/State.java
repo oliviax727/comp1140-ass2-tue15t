@@ -243,7 +243,7 @@ public class State {
     public boolean isGameOver() {
 
         ArrayList<Die> whiteEndDice = board.getEndDiceFor(WHITE);
-        ArrayList<Die> blackEndDice = board.getEndDiceFor(WHITE);
+        ArrayList<Die> blackEndDice = board.getEndDiceFor(BLACK);
 
         if (isPur)
             return whiteEndDice.size() == 7 || blackEndDice.size() == 7;
