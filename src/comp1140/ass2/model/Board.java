@@ -1,5 +1,9 @@
 package comp1140.ass2.model;
 
+import java.util.ArrayList;
+
+import static comp1140.ass2.model.Player.WHITE;
+
 public class Board {
 
     /**
@@ -42,7 +46,7 @@ public class Board {
     public static final Board initialBoard () {
         Board board = new Board();
         for (int col = 0; col < 7; col++) {
-            board.setPieceAt(new Location(col, 0), new Die(Player.WHITE));
+            board.setPieceAt(new Location(col, 0), new Die(WHITE));
             board.setPieceAt(new Location(col, 6), new Die(Player.BLACK));
         }
         return board;
@@ -80,6 +84,10 @@ public class Board {
      * @return The score calculated based off the current board.
      */
     public int getScore(Player player) {
+        // TODO @Olivia: I think this method is incorrect. Depending on
+        //  what you intended this for, I think it should only count
+        //  pieces that have reached the end of the board.
+        //  I (Zack) will reimplement this using getEndDice.
         int score = 0;
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
@@ -89,6 +97,25 @@ public class Board {
             }
         }
         return score;
+    }
+
+    /**
+     * Gets the dice which have reached the edge of the board for a specified
+     * player.
+     * @param player the player to get the end dice for
+     * @return an ArrayList of the dice that the player has at the end
+     */
+    public ArrayList<Die> getEndDice(Player player) {
+
+        ArrayList<Die> dice = new ArrayList<>();
+
+        for (int col = 0; col < 7; col++) {
+            Location loc = new Location(col, player == WHITE ? 6 : 0);
+            Die piece = getPieceAt(loc);
+            if (piece != null) dice.add(piece);
+        }
+
+        return dice;
     }
 
     /**
