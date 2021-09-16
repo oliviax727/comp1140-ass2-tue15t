@@ -4,9 +4,12 @@ import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
@@ -29,7 +32,12 @@ public class Viewer extends Application {
     private final Group root = new Group();
     private final Group controls = new Group();
     private final Group dice = new Group();
+    private final Group setting = new Group();
     private TextField textField;
+
+
+    private Image background;
+
 
     /**
      * Draw a placement in the window, removing any previously drawn one
@@ -41,29 +49,45 @@ public class Viewer extends Application {
         //  To Andrew: public State(String encoding) should be used here.
     }
 
+
+    private void makeSetting() {
+        ImageView backgroundIV = new ImageView(background);
+        backgroundIV.setFitWidth(933.0);
+        backgroundIV.setFitHeight(700.0);
+        backgroundIV.setSmooth(true);
+        setting.getChildren().add(backgroundIV);
+    }
     /**
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
-        Label label1 = new Label("Placement");
-        label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 20;"); //-fx-font-size: 16;
+//        Label label1 = new Label("Placement");
+//        label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 28;"); //-fx-font-size: 16;
         textField = new TextField();
-        textField.setPrefWidth(400);
-        textField.setStyle("-fx-font-family: Nunito; "); //-fx-font-size: 16;
+        textField.setPrefWidth(420);
+        textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
+        textField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                makePlacement(textField.getText());
+                textField.clear();
+            }
+        } );
         Button refresh = new Button("Refresh");
-        refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 14;"); //-fx-font-size: 16;
+        refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-font-weight: 700; -fx-background-color: white;"); //-fx-font-size: 16;
         refresh.setOnAction(actionEvent -> {
                 makePlacement(textField.getText());
-                //textField.clear();
+                textField.clear();
         });
         HBox hb = new HBox();
-        hb.getChildren().addAll(label1, textField, refresh);
-        hb.setSpacing(30);
-        hb.setLayoutX(170);
-        hb.setLayoutY(VIEWER_HEIGHT - 50);
+        hb.getChildren().addAll(/*label1, */textField, refresh);
+        hb.setSpacing(40);
+        hb.setLayoutX(290);
+        hb.setLayoutY(VIEWER_HEIGHT - 90);
         hb.setAlignment(Pos.CENTER);
         controls.getChildren().add(hb);
     }
+
+
 
     @Override
     public void start(Stage primaryStage) throws Exception {
@@ -71,13 +95,19 @@ public class Viewer extends Application {
         primaryStage.setResizable(false);
 
         Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
-        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito");
 
+        //Load assets
+        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900");
+        background = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
+        // TODO declare assets and wood texture
+
+
+        root.getChildren().add(setting);
         root.getChildren().add(controls);
-//        root.getChildren().add(board);
         root.getChildren().add(dice);
 
         makeControls();
+        makeSetting();
 
         primaryStage.setScene(scene);
         primaryStage.show();
