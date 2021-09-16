@@ -1,6 +1,7 @@
 package comp1140.ass2.gui;
 
 import javafx.application.Application;
+import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -27,6 +28,7 @@ public class Viewer extends Application {
 
     private final Group root = new Group();
     private final Group controls = new Group();
+    private final Group dice = new Group();
     private TextField textField;
 
     /**
@@ -43,28 +45,37 @@ public class Viewer extends Application {
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
-        Label label1 = new Label("Placement:");
+        Label label1 = new Label("Placement");
+        label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 20;"); //-fx-font-size: 16;
         textField = new TextField();
-        textField.setPrefWidth(300);
+        textField.setPrefWidth(400);
+        textField.setStyle("-fx-font-family: Nunito; "); //-fx-font-size: 16;
         Button refresh = new Button("Refresh");
+        refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 14;"); //-fx-font-size: 16;
         refresh.setOnAction(actionEvent -> {
                 makePlacement(textField.getText());
-                textField.clear();
+                //textField.clear();
         });
         HBox hb = new HBox();
         hb.getChildren().addAll(label1, textField, refresh);
-        hb.setSpacing(10);
-        hb.setLayoutX(230);
+        hb.setSpacing(30);
+        hb.setLayoutX(170);
         hb.setLayoutY(VIEWER_HEIGHT - 50);
+        hb.setAlignment(Pos.CENTER);
         controls.getChildren().add(hb);
     }
 
     @Override
     public void start(Stage primaryStage) throws Exception {
         primaryStage.setTitle("Cublino Viewer");
+        primaryStage.setResizable(false);
+
         Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
+        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito");
 
         root.getChildren().add(controls);
+//        root.getChildren().add(board);
+        root.getChildren().add(dice);
 
         makeControls();
 
