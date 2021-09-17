@@ -8,6 +8,5 @@ import javafx.scene.image.ImageView;
 public class DieUI extends ImageView {
     DieUI (Die die) {
         super(DieUI.class.getResource("assets/dice/"+die.getAssetName()+".png").toString());
-        this.
     }
 }
