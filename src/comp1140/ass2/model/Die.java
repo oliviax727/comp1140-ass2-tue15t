@@ -2,7 +2,7 @@ package comp1140.ass2.model;
 
 import java.security.InvalidParameterException;
 
-class Die {
+public class Die {
     // Black or White Die?
     public Player owner;
 
@@ -13,7 +13,7 @@ class Die {
      * 1 - North
      * 2 - East
      * 3 - South
-     * 4 - East
+     * 4 - West
      * 5 - Bottom
     */
     private int[] values;
@@ -138,6 +138,8 @@ class Die {
      */
     public int getValueAt(Direction dir) { return values[dir.ordinal()]; }
 
+
+
     @Override
     public String toString() {
         String valueString = "{";
@@ -189,6 +191,23 @@ class Die {
 
         state += front - substate;
         return (char)(owner == Player.WHITE?state+65:state+97);
+    }
+
+    /**
+     * Returns asset name of the die. E.g. "black2B"
+     * An image of each dice asset can be found in gui.assets.dice. under their respective asset name.
+     *
+     * @return Asset name giving the colour, top digit, and orientation type
+     */
+    public String getAssetName() {
+        String player = this.owner == Player.BLACK ? "black" : "white";
+        int top = this.getValueAt(Direction.UP);
+        int north = this.getValueAt(Direction.NORTH);
+        String orientation = "";
+        if (top == 2) orientation = (north == 3 || north == 4) ? "A" : "B";
+        if (top == 3) orientation = (north == 1 || north == 6) ? "A" : "B";
+        if (top == 6) orientation = (north == 3 || north == 4) ? "A" : "B";
+        return  player + Integer.toString(top) + orientation;
     }
 
     /**
