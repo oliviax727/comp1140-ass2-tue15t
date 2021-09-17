@@ -1,4 +1,4 @@
-package comp1140.ass2.gui;
+package comp1140.ass2.view;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -7,7 +7,6 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;

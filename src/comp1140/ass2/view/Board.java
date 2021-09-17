@@ -1,4 +1,4 @@
-package comp1140.ass2.gui;
+package comp1140.ass2.view;
 
 import comp1140.ass2.controller.MoveMaker;
 import comp1140.ass2.model.Step;
