@@ -44,7 +44,7 @@ public class Board {
      * the encoding string in our program.
      * @return a board corresponding to the initial setup of the game
      */
-    public static final Board initialBoard () {
+    public static Board initialBoard () {
         Board board = new Board();
         for (int col = 0; col < 7; col++) {
             board.setPieceAt(new Location(col, 0), new Die(WHITE));

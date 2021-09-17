@@ -1,5 +1,6 @@
 package comp1140.ass2.gui;
 
+import comp1140.ass2.model.Player;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -12,6 +13,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import comp1140.ass2.model.Die;
+import comp1140.ass2.model.Player;
 
 
 /**
@@ -26,6 +29,11 @@ public class Viewer extends Application {
     /* board layout */
     private static final int VIEWER_WIDTH = 933;
     private static final int VIEWER_HEIGHT = 700;
+    private static final int DIE_SIZE = 50;
+    private static final int HOLE_SIZE = 58;
+    private static final int BOARD_EDGE = 17;
+    private static final int BOARD_X = 60;
+    private static final int BOARD_Y = 40;
 
     private static final String URI_BASE = "assets/";
 
@@ -60,8 +68,8 @@ public class Viewer extends Application {
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
-//        Label label1 = new Label("Placement");
-//        label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 28;"); //-fx-font-size: 16;
+        // Label label1 = new Label("Placement");
+        // label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 28;"); //-fx-font-size: 16;
         textField = new TextField();
         textField.setPrefWidth(420);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
@@ -95,10 +103,9 @@ public class Viewer extends Application {
         Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
 
         //Load assets
-        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900");
+        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,400;1,700;");
         background = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
         // TODO declare assets and wood texture
-
 
         root.getChildren().add(setting);
         root.getChildren().add(controls);
@@ -106,6 +113,10 @@ public class Viewer extends Application {
 
         makeControls();
         makeSetting();
+        DieUI die = new DieUI(new Die(Player.BLACK), true);
+        dice.getChildren().add(die);
+        die.setTranslateX(BOARD_X+BOARD_EDGE+HOLE_SIZE/2.0);
+        die.setTranslateY(BOARD_Y+BOARD_EDGE+HOLE_SIZE/2.0);
 
         primaryStage.setScene(scene);
         primaryStage.show();

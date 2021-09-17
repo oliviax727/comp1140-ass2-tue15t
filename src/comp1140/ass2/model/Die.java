@@ -45,10 +45,11 @@ public class Die {
      * @param owner The owner of the die
      * @param values The initial net of the die
       */
-    Die(Player owner, int[] values) {
+    Die (Player owner, int[] values) {
         this.values = values.clone();
         this.owner = owner;
     }
+
 
     /**
      * @return a deep copy of the die object
@@ -63,7 +64,7 @@ public class Die {
      *
      * @param owner The Die's owner
      */
-    Die(Player owner) {
+    public Die (Player owner) {
         this.values = owner == Player.BLACK ? INITIAL_BLACK : INITIAL_WHITE;
         this.owner = owner;
     }
