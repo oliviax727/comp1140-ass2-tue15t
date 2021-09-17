@@ -140,13 +140,13 @@ class Die {
 
     @Override
     public String toString() {
-        String values = "{";
+        String valueString = "{";
         for (Direction dir : Direction.values()) {
-            values += dir + ": " + this.values[dir.ordinal()] + ", ";
+            valueString += dir + ": " + values[dir.ordinal()] + ", ";
         }
         return  owner +
                 " die with values " +
-                values.substring(0, values.length() - 2) +
+                valueString.substring(0, valueString.length() - 2) +
                 "} (" + toEncoding() + ")";
     }
 
