@@ -52,18 +52,18 @@ public class Viewer extends Application {
         boolean valid = State.isValid(placement);
         if (valid) {
             state = new State(placement);
-            root.getChildren().remove(boardUI);
-            boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y);
-            root.getChildren().add(boardUI);
+            updateBoard(new BoardUI(state.getBoard(), BOARD_X, BOARD_Y));
             return true;
-        } else {
-            //TODO default state?
-            root.getChildren().remove(boardUI);
-            boardUI = new BoardUI();
-            root.getChildren().add(boardUI);
-
         }
+        //TODO default state?        state = ????
+        updateBoard(new BoardUI());
         return false;
+    }
+
+    void updateBoard(BoardUI newBoardUI) {
+        root.getChildren().remove(boardUI);
+        boardUI = newBoardUI;
+        root.getChildren().add(boardUI);
     }
 
 
@@ -117,6 +117,8 @@ public class Viewer extends Application {
         scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,400;1,700;");
         background = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
         // TODO declare assets and wood texture
+
+        //TODO FIX THE THREE BUG FOR Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6
 
         //boardUI = new BoardUI(Board.initialBoard(), BOARD_X, BOARD_Y);
 

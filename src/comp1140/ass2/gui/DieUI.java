@@ -8,12 +8,12 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 
 public class DieUI extends ImageView {
-    DieUI (Die die, boolean shadow) {
+    DieUI (Die die, boolean shadow, double size) {
         super(DieUI.class.getResource("assets/dice/" + die.getAssetName() + ".png").toString());
-        this.setFitWidth(100.0);
-        this.setFitHeight(100.0);
-        this.setX(-50.0);
-        this.setY(-50.0);
+        this.setFitWidth(size*2.0);
+        this.setFitHeight(size*2.0);
+        this.setX(-size);
+        this.setY(-size);
         this.setSmooth(true);
         if (shadow) {
             DropShadow dropShadow = new DropShadow();
