@@ -42,12 +42,24 @@ class Die {
     /**
      * Construct a die with given player and sides.
      *
-     * @param player The Die's owner
+     * @param player The player of the die
      * @param values The initial net of the die
       */
     Die(Player player, int[] values) {
-        this.dice = values;
+        this.dice = new int[6];
+        System.arraycopy(values, 0, this.dice, 0, 6);
         this.owner = player;
+    }
+
+    /**
+     * Construct a die by cloning a die
+     *
+     * @param die The other die
+     */
+    Die (Die die) {
+        this.dice = new int[6];
+        System.arraycopy(die.getDice(), 0, this.dice, 0, 6);
+        this.owner = die.owner;
     }
 
     /**
@@ -128,6 +140,13 @@ class Die {
      * @param value The new value
      */
     private void setValueAt(Direction dir, int value) { dice[dir.ordinal()] = value; }
+
+    /**
+     * Get the array of values of the die faces.
+     */
+    public int[] getDice() {
+        return dice;
+    }
 
     /**
      * Rotate die in direction.

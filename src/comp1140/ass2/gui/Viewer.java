@@ -38,7 +38,6 @@ public class Viewer extends Application {
 
     private Image background;
 
-
     /**
      * Draw a placement in the window, removing any previously drawn one
      *
@@ -71,12 +70,12 @@ public class Viewer extends Application {
                 makePlacement(textField.getText());
                 textField.clear();
             }
-        } );
+        });
         Button refresh = new Button("Refresh");
         refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-font-weight: 700; -fx-background-color: white;"); //-fx-font-size: 16;
         refresh.setOnAction(actionEvent -> {
-                makePlacement(textField.getText());
-                textField.clear();
+            makePlacement(textField.getText());
+            textField.clear();
         });
         HBox hb = new HBox();
         hb.getChildren().addAll(/*label1, */textField, refresh);
@@ -86,7 +85,6 @@ public class Viewer extends Application {
         hb.setAlignment(Pos.CENTER);
         controls.getChildren().add(hb);
     }
-
 
 
     @Override
