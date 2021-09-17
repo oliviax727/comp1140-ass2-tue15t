@@ -1,8 +1,6 @@
 package comp1140.ass2.model;
 
 import java.security.InvalidParameterException;
-import java.util.Arrays;
-import java.util.Map;
 
 class Die {
     // Black or White Die?
@@ -18,10 +16,10 @@ class Die {
      * 4 - East
      * 5 - Bottom
     */
-    private int[] dice;
+    private int[] values;
 
     // An array of dice-rolling permutations
-    private final int[][] permutation = new int[][] {
+    private static final int[][] permutations = new int[][] {
             {0, 2, 3, 4, 1, 5}, // UP     Anti-Clockwise Horizontal
             {1, 5, 2, 0, 4, 3}, // NORTH  Forward Rotation
             {2, 1, 5, 3, 0, 4}, // EAST   Right Rotation
@@ -40,16 +38,16 @@ class Die {
     private static final int[] INITIAL_ALL = new int[] {1, 2, 4, 5, 3, 6};
 
     /**
-     * Construct a die with given player and sides. This also makes sure that
+     * Construct a die with given owner and sides. This also makes sure that
      * a new array is created, so the existing array can be reused without
      * issues.
      *
-     * @param player The player of the die
+     * @param owner The owner of the die
      * @param values The initial net of the die
       */
-    Die(Player player, int[] values) {
-        this.dice = values.clone();
-        this.owner = player;
+    Die(Player owner, int[] values) {
+        this.values = values.clone();
+        this.owner = owner;
     }
 
     /**
@@ -57,22 +55,17 @@ class Die {
      */
     public Die deepCopy() {
         // Note that this array is deep copied by the constructor above
-        return new Die(owner, dice);
+        return new Die(owner, values);
     }
 
     /**
-     * Construct a default starting die for the player.
+     * Construct a default starting die for the owner given.
      *
-     * @param player The Die's owner
+     * @param owner The Die's owner
      */
-    Die(Player player) {
-        if (player == Player.BLACK) {
-            this.dice = INITIAL_BLACK;
-        }
-        else if (player == Player.WHITE) {
-            this.dice = INITIAL_WHITE;
-        }
-        this.owner = player;
+    Die(Player owner) {
+        this.values = owner == Player.BLACK ? INITIAL_BLACK : INITIAL_WHITE;
+        this.owner = owner;
     }
 
     /**
@@ -125,14 +118,6 @@ class Die {
     }
 
     /**
-     * Sets the values of each die face.
-     *
-     * @param dir The specified die face
-     * @param value The new value
-     */
-    private void setValueAt(Direction dir, int value) { dice[dir.ordinal()] = value; }
-
-    /**
      * Rotate die in direction.
      *
      * @param dir Direction of tipping the die
@@ -151,13 +136,13 @@ class Die {
      * @param dir Direction of the die face
      * @return the value of the dice face in the given direction
      */
-    public int getValueAt(Direction dir) { return dice[dir.ordinal()]; }
+    public int getValueAt(Direction dir) { return values[dir.ordinal()]; }
 
     @Override
     public String toString() {
         String values = "{";
         for (Direction dir : Direction.values()) {
-            values += dir + ": " + dice[dir.ordinal()] + ", ";
+            values += dir + ": " + this.values[dir.ordinal()] + ", ";
         }
         return  owner +
                 " die with values " +
@@ -183,9 +168,9 @@ class Die {
     protected void rotate(int x) {
         int[] temp = new int[6];
         for (int i = 0; i < 6; i ++) {
-            temp[permutation[x][i]] = dice[i];
+            temp[permutations[x][i]] = values[i];
         }
-        dice = temp;
+        values = temp;
     }
 
     /**
