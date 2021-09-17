@@ -41,7 +41,6 @@ public class Move {
         for (int i = 0; i < move.length(); i+=4) {
             steps.add(new Step(move.substring(i, i+4)));
         }
-        steps.add(new Step());
         this.steps = steps;
     }
 
