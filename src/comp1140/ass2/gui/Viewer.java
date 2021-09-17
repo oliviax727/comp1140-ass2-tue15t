@@ -52,11 +52,16 @@ public class Viewer extends Application {
         boolean valid = State.isValid(placement);
         if (valid) {
             state = new State(placement);
+            root.getChildren().remove(boardUI);
             boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y);
+            root.getChildren().add(boardUI);
             return true;
         } else {
             //TODO default state?
+            root.getChildren().remove(boardUI);
             boardUI = new BoardUI();
+            root.getChildren().add(boardUI);
+
         }
         return false;
     }
@@ -77,7 +82,7 @@ public class Viewer extends Application {
         // Label label1 = new Label("Placement");
         // label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 28;"); //-fx-font-size: 16;
         textField = new TextField(state.toEncoding());
-        textField.setPrefWidth(420);
+        textField.setPrefWidth(470);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
         textField.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
@@ -93,8 +98,8 @@ public class Viewer extends Application {
         });
         HBox hb = new HBox();
         hb.getChildren().addAll(/*label1, */textField, refresh);
-        hb.setSpacing(40);
-        hb.setLayoutX(290);
+        hb.setSpacing(30);
+        hb.setLayoutX(260);
         hb.setLayoutY(VIEWER_HEIGHT - 90);
         hb.setAlignment(Pos.CENTER);
         controls.getChildren().add(hb);
@@ -128,7 +133,7 @@ public class Viewer extends Application {
 //        die.setTranslateY(BOARD_Y+BOARD_EDGE+HOLE_SIZE/2.0);
 
         // boardUI.getChildren().clear();
-        boardUI = new BoardUI();
+        // boardUI = new BoardUI();
 
         primaryStage.setScene(scene);
         primaryStage.show();
