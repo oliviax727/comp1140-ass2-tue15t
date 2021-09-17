@@ -40,26 +40,24 @@ class Die {
     private static final int[] INITIAL_ALL = new int[] {1, 2, 4, 5, 3, 6};
 
     /**
-     * Construct a die with given player and sides.
+     * Construct a die with given player and sides. This also makes sure that
+     * a new array is created, so the existing array can be reused without
+     * issues.
      *
      * @param player The player of the die
      * @param values The initial net of the die
       */
     Die(Player player, int[] values) {
-        this.dice = new int[6];
-        System.arraycopy(values, 0, this.dice, 0, 6);
+        this.dice = values.clone();
         this.owner = player;
     }
 
     /**
-     * Construct a die by cloning a die
-     *
-     * @param die The other die
+     * @return a deep copy of the die object
      */
-    Die (Die die) {
-        this.dice = new int[6];
-        System.arraycopy(die.getDice(), 0, this.dice, 0, 6);
-        this.owner = die.owner;
+    public Die deepCopy() {
+        // Note that this array is deep copied by the constructor above
+        return new Die(owner, dice);
     }
 
     /**
@@ -129,24 +127,10 @@ class Die {
     /**
      * Sets the values of each die face.
      *
-     * @param values The values of the die faces
-     */
-    private void setValues(int[] values) { dice = values; }
-
-    /**
-     * Sets the values of each die face.
-     *
      * @param dir The specified die face
      * @param value The new value
      */
     private void setValueAt(Direction dir, int value) { dice[dir.ordinal()] = value; }
-
-    /**
-     * Get the array of values of the die faces.
-     */
-    public int[] getDice() {
-        return dice;
-    }
 
     /**
      * Rotate die in direction.
