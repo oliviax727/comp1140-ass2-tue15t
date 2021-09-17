@@ -12,8 +12,6 @@ public class State {
 
     private Board board; // Game board
     private Turn currentTurn; // Current turn
-    private final Agent blackAgent; // Agent playing for black
-    private final Agent whiteAgent; // Agent playing for white
     private final boolean isPur; // Is the game Cublino Pur or Contra?
     private boolean isFirstStep; // Is it the first step?
 
@@ -21,42 +19,30 @@ public class State {
      * Constructor for a new game. This sets the starting player as white,
      * which has been confirmed in Piazza post @1051.
      *
-     * @param blackAgent Black player agent
-     * @param whiteAgent White player agent
      * @param isPur a boolean indicating if the game is of the Pur variant
      */
-    State(Agent blackAgent, Agent whiteAgent, boolean isPur) {
-        this.blackAgent = blackAgent;
-        this.whiteAgent = whiteAgent;
+    State(boolean isPur) {
         this.isPur = isPur;
         currentTurn = WHITE_TURN;
         this.board = Board.initialBoard();
     }
 
     /**
-     * Creates a state based on a decoding string
+     * Constructs a state based on a placement string.
      *
-     * @param encoding The State encoding string
-     * @param whiteIsCom Is the White player an AI?
-     * @param blackIsCom Is the Black player an AI?
-     */
-    public State(String encoding, boolean whiteIsCom, boolean blackIsCom) {
-        assert (isValid(encoding));
-        this.blackAgent = blackIsCom? Agent.defaultAI(BLACK): Agent.defaultPlayer(BLACK);
-        this.whiteAgent = whiteIsCom? Agent.defaultAI(WHITE): Agent.defaultPlayer(WHITE);
-        this.isPur = isCharPur(encoding.charAt(0));
-        currentTurn = Character.isUpperCase(encoding.charAt(0)) ? WHITE_TURN : Turn.BLACK_TURN;
-        board = new Board(encoding.substring(1));
-        if (isGameOver()) currentTurn = GAMEOVER;
-    }
-
-    /**
-     * Creates a state based on a decoding string
-     *
-     * @param encoding The State encoding string
+     * @param encoding The State placement string
      */
     public State(String encoding) {
-        this(encoding, true, false);
+        assert (isValid(encoding));
+
+        this.isPur = isCharPur(encoding.charAt(0));
+        board = new Board(encoding.substring(1));
+
+        // Set the current turn. Note that it should be changed to GAMEOVER in
+        //  in some cases, regardless of the capitalisation of the first
+        //  character.
+        currentTurn = Character.isUpperCase(encoding.charAt(0)) ? WHITE_TURN : Turn.BLACK_TURN;
+        if (isGameOver()) currentTurn = GAMEOVER;
     }
 
     /**
@@ -71,27 +57,6 @@ public class State {
      */
     public Turn getCurrentTurn() {
         return currentTurn;
-    }
-
-    /**
-     * @return The Agent playing for black
-     */
-    public Agent getBlackAgent() {
-        return blackAgent;
-    }
-
-    /**
-     * @return The Agent playing for white
-     */
-    public Agent getWhiteAgent() {
-        return whiteAgent;
-    }
-
-    /**
-     * @return The Agent playing for a given colour (black or white)
-     */
-    public Agent getAgent(Player colour) {
-        return colour == Player.WHITE ? whiteAgent : blackAgent;
     }
 
     /**
@@ -239,11 +204,10 @@ public class State {
      *  3. The step moves towards the opponent's end of the board or horizontally (along its current row).
      *  4. If it is a jump step, there is a dice in the position which is jumped over.
      *
-     *  Note that this doesn't check whether the correct player is making the
-     *  move.
-     *
      *  It also doesn't check whether a die is in the location to be moved from
-     *  (see @1008)
+     *  (see Piazza @1008). As a consequence, it also doesn't check whether the
+     *  correct player is making the move (because there might not even be a
+     *  die there).
      *
      * @param str the string to check validity for
      * @return true if the step is valid, false otherwise
@@ -322,7 +286,7 @@ public class State {
     }
 
     /**
-     * Returns a state as an encoding string.
+     * Returns a state as an placement string.
      *
      * @return a string that encodes the game state
      */
