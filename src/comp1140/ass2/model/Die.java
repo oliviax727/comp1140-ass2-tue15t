@@ -45,7 +45,7 @@ class Die {
      * @param player The Die's owner
      * @param values The initial net of the die
       */
-    Die(Player player, int[] values) {
+    protected Die(Player player, int[] values) {
         this.dice = values;
         this.owner = player;
     }
