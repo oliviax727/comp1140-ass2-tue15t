@@ -18,7 +18,7 @@ public class Step {
 
     private Location diceLoc; // Location of the dice at the dice preceding the step.
     private Direction dir; // The direction the step in made in.
-    private StepType type; // The type of step involved
+    private final StepType type; // The type of step involved
 
     /**
      * Creates a step based on a string. This constructor assumes that the step
