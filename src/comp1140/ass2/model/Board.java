@@ -19,7 +19,7 @@ public class Board {
      * This used to create an initial board, but was this functionality was
      * moved to the static method initialBoard below for clarity.
      */
-    Board() {}
+    public Board() {}
 
     /**
      * Create a board with the given dice placed on it. Note that this is NOT
@@ -167,10 +167,14 @@ public class Board {
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 if (pieces[i][j] != null) {
-                    encoding += pieces[i][j].toEncoding() + (char)(i+97) + "" + (j+1);
+                    encoding += Character.toString(pieces[i][j].toEncoding()) + (char)(i+97) + "" + (j+1);
                 }
             }
         }
         return encoding;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(initialBoard().toEncoding());
     }
 }

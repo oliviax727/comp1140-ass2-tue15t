@@ -208,7 +208,7 @@ public class Die {
         if (top == 2) orientation = (north == 3 || north == 4) ? "A" : "B";
         if (top == 3) orientation = (north == 1 || north == 6) ? "A" : "B";
         if (top == 6) orientation = (north == 3 || north == 4) ? "A" : "B";
-        return  player + Integer.toString(top) + orientation;
+        return  player + top + orientation;
     }
 
     /**

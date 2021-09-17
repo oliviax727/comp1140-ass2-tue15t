@@ -1,6 +1,7 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.model.Player;
+import comp1140.ass2.model.*;
+import comp1140.ass2.model.Board;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -13,9 +14,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import comp1140.ass2.model.Die;
 import comp1140.ass2.model.Player;
-
 
 /**
  * A very simple viewer for piece placements in the Cublino game.
@@ -29,9 +28,6 @@ public class Viewer extends Application {
     /* board layout */
     private static final int VIEWER_WIDTH = 933;
     private static final int VIEWER_HEIGHT = 700;
-    private static final int DIE_SIZE = 50;
-    private static final int HOLE_SIZE = 58;
-    private static final int BOARD_EDGE = 17;
     private static final int BOARD_X = 60;
     private static final int BOARD_Y = 40;
 
@@ -39,10 +35,10 @@ public class Viewer extends Application {
 
     private final Group root = new Group();
     private final Group controls = new Group();
-    private final Group dice = new Group();
     private final Group setting = new Group();
     private TextField textField;
-
+    private State state = new State(true);
+    private BoardUI boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y);
 
     private Image background;
 
@@ -50,10 +46,19 @@ public class Viewer extends Application {
      * Draw a placement in the window, removing any previously drawn one
      *
      * @param placement A valid placement string
+     * @return Whether placement is valid.
      */
-    void makePlacement(String placement) {
-        // FIXME Task 4 (CR): implement the simple game state viewer (Andrew)
-        //  To Andrew: public State(String encoding) should be used here.
+    boolean makePlacement(String placement) {
+        boolean valid = State.isValid(placement);
+        if (valid) {
+            state = new State(placement);
+            boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y);
+            return true;
+        } else {
+            //TODO default state?
+            boardUI = new BoardUI();
+        }
+        return false;
     }
 
 
@@ -64,13 +69,14 @@ public class Viewer extends Application {
         backgroundIV.setSmooth(true);
         setting.getChildren().add(backgroundIV);
     }
+
     /**
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
         // Label label1 = new Label("Placement");
         // label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 28;"); //-fx-font-size: 16;
-        textField = new TextField();
+        textField = new TextField(state.toEncoding());
         textField.setPrefWidth(420);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
         textField.setOnKeyPressed(event -> {
@@ -107,16 +113,22 @@ public class Viewer extends Application {
         background = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
         // TODO declare assets and wood texture
 
+        //boardUI = new BoardUI(Board.initialBoard(), BOARD_X, BOARD_Y);
+
         root.getChildren().add(setting);
         root.getChildren().add(controls);
-        root.getChildren().add(dice);
+        root.getChildren().add(boardUI);
 
         makeControls();
         makeSetting();
-        DieUI die = new DieUI(new Die(Player.BLACK), true);
-        dice.getChildren().add(die);
-        die.setTranslateX(BOARD_X+BOARD_EDGE+HOLE_SIZE/2.0);
-        die.setTranslateY(BOARD_Y+BOARD_EDGE+HOLE_SIZE/2.0);
+
+//        DieUI die = new DieUI(new Die(Player.BLACK), true);
+//        dice.getChildren().add(die);
+//        die.setTranslateX(BOARD_X+BOARD_EDGE+HOLE_SIZE/2.0);
+//        die.setTranslateY(BOARD_Y+BOARD_EDGE+HOLE_SIZE/2.0);
+
+        // boardUI.getChildren().clear();
+        boardUI = new BoardUI();
 
         primaryStage.setScene(scene);
         primaryStage.show();

@@ -21,7 +21,7 @@ public class State {
      *
      * @param isPur a boolean indicating if the game is of the Pur variant
      */
-    State(boolean isPur) {
+    public State(boolean isPur) {
         this.isPur = isPur;
         currentTurn = WHITE_TURN;
         this.board = Board.initialBoard();
