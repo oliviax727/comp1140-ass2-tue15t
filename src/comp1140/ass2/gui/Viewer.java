@@ -28,10 +28,10 @@ public class Viewer extends Application {
     private final Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
-    private BoardUI boardUI = new BoardUI(); //
-    private DieNetUI dieNetUI = new DieNetUI();
-    private StateTextUI stateTextUI = new StateTextUI();
-    private final ViewModeButton viewModeButton = new ViewModeButton(true, this);
+    private BoardUI boardUI = new BoardUI(); // Contains dice on board
+    private DieNetUI dieNetUI = new DieNetUI(); // Dice net on panel
+    private StateTextUI stateTextUI = new StateTextUI(); // Group of text that is state-sensitive.
+    private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     /* Viewer state */
     protected State state = new State("CGb1La2Jd2Te2Lf2pg4Uc5ie6va7bd7vf7"); // Example placement
