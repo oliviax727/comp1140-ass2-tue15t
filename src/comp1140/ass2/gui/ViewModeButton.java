@@ -13,7 +13,7 @@ public class ViewModeButton extends Button {
         setLayoutY(138);
         setStyle("-fx-alignment: center-right;" +
                 "-fx-font-family: Nunito; " +
-                "-fx-font-size: 19; -fx-font-weight: 400; " +
+                "-fx-font-size: 19;" +
                 "-fx-background-color: transparent; " +
                 "-fx-text-fill: white;"
         );

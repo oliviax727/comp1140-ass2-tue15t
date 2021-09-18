@@ -9,8 +9,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.Label;
 
-import java.awt.*;
-
 public class DieNetUI extends Group {
     public boolean empty;
     private static final int DIE_SIZE = 55;
@@ -22,7 +20,7 @@ public class DieNetUI extends Group {
     private final PanelHeadingUI heading = new PanelHeadingUI("Dice Net", 220);
 
 
-    class Outline extends Group {
+    private static class Outline extends Group {
         Outline(String faceName) {
             super();
             double size = DIE_SIZE-OUTLINE_WEIGHT;
@@ -46,7 +44,6 @@ public class DieNetUI extends Group {
 
             this.getChildren().addAll(outline, faceText);
         }
-
     }
 
 

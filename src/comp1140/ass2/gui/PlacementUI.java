@@ -1,6 +1,5 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.gui.Viewer;
 import comp1140.ass2.model.State;
 import javafx.css.PseudoClass;
 import javafx.geometry.Pos;
@@ -30,9 +29,7 @@ public class PlacementUI extends HBox {
 
         Button refresh = new Button("Refresh");
         refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
-        refresh.setOnAction(actionEvent -> {
-            viewer.makePlacement(textField.getText());
-        });
+        refresh.setOnAction(actionEvent -> viewer.makePlacement(textField.getText()));
 
         getChildren().addAll(textField, refresh);
         setSpacing(30);

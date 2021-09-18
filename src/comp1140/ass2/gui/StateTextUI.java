@@ -1,7 +1,6 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.State;
-import comp1140.ass2.model.Turn;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;

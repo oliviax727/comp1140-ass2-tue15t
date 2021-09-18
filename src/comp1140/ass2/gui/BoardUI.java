@@ -2,11 +2,9 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Board;
 import comp1140.ass2.model.Die;
-import comp1140.ass2.gui.DieUI;
 import comp1140.ass2.model.Location;
 import javafx.scene.Group;
 import javafx.scene.Node;
-import javafx.scene.shape.Rectangle;
 
 
 public class BoardUI extends Group {
@@ -35,13 +33,6 @@ public class BoardUI extends Group {
                 double yPos = BOARD_EDGE + HOLE_SIZE/2.0 + (6-y)*(HOLE_SIZE+HOLE_SPACING)+BOARD_Y;
                 dieUI.setTranslateX(xPos);
                 dieUI.setTranslateY(yPos);
-//                dieUI.setOnMouseEntered(mouseEvent -> {
-//                    updateNet(new DieNetUI(die));
-//                    //System.out.println(loc+" ("+mouseEvent.getX()+", "+mouseEvent.getY()+")");
-//                });
-//                dieUI.setOnMouseExited(mouseEvent -> {
-//                    updateNet(new DieNetUI());
-//                });
                 this.getChildren().add(dieUI);
             }
         }

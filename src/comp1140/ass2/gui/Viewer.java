@@ -109,9 +109,7 @@ public class Viewer extends Application {
         });
 
         // Deselects placement textfield when clicking elsewhere
-        scene.setOnMousePressed(mouseEvent -> {
-            root.requestFocus();
-        });
+        scene.setOnMousePressed(mouseEvent -> root.requestFocus());
 
         primaryStage.setScene(scene);
         primaryStage.show();

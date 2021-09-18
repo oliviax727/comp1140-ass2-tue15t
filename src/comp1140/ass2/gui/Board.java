@@ -17,7 +17,7 @@ public class Board extends Application implements MoveMaker {
 
     //  FIXME Task 9 (CR): Implement a basic playable Cublino game in JavaFX that only allows valid moves to be played
 
-    // TODO Add undo/redo buttons for move so you only have to commit to a move at the endmove
+    // TODO Add undo/redo buttons for move so you only have to commit to a move at the end move
 
     @Override
     public void start(Stage primaryStage) {

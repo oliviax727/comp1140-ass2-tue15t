@@ -9,16 +9,9 @@ import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontPosture;
-import javafx.scene.text.FontWeight;
-
-import java.util.ArrayList;
 
 public class DieUI extends Group {
     private final Die die;
-    private final double DIGIT_SPACING = 17;
 
     DieUI (Die die, boolean shadow, double size, boolean isViewClassic) {
         super();
@@ -44,8 +37,9 @@ public class DieUI extends Group {
 
 
         if (!isViewClassic) {
-            double[] dy = new double[]{0.0, -DIGIT_SPACING, 0.0, DIGIT_SPACING, 0.0};
-            double[] dx = new double[]{0.0, 0.0, DIGIT_SPACING, 0.0, -DIGIT_SPACING};
+            double spacing = 17;
+            double[] dy = new double[]{0.0, -spacing, 0.0, spacing, 0.0};
+            double[] dx = new double[]{0.0, 0.0, spacing, 0.0, -spacing};
 
             for (int j = 0; j < 5; j++) {
                 Direction face = Direction.values()[j];
@@ -55,8 +49,8 @@ public class DieUI extends Group {
                 digit.setAlignment(Pos.CENTER);
                 digit.setTranslateX(-size/2.0+dx[j]);
                 digit.setTranslateY(-size/2.0+dy[j]);
-                if (j==0) digit.setStyle("-fx-font-family: Nunito; -fx-font-weight: 700; -fx-font-size: 20");
-                else digit.setStyle("-fx-font-family: Nunito; -fx-font-weight: 700; -fx-font-size: 12");
+                if (j==0) digit.setStyle("-fx-font-family: Nunito; -fx-font-weight: bold; -fx-font-size: 20");
+                else digit.setStyle("-fx-font-family: Nunito; -fx-font-weight: bold; -fx-font-size: 12");
                 digit.setTextFill(die.owner == Player.BLACK ? Color.WHITE : Color.BLACK);
                 this.getChildren().add(digit);
             }

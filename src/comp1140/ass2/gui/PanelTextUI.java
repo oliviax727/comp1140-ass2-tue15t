@@ -7,7 +7,7 @@ import javafx.scene.paint.Color;
 public class PanelTextUI extends Label {
     PanelTextUI(String text, double yPosition) {
         super(text);
-        setStyle("-fx-font-family: Nunito; -fx-font-size: 18; -fx-font-weight: 300; -fx-font-style: italic;");
+        setStyle("-fx-font-family: Nunito; -fx-font-size: 18; -fx-font-style: italic;");
         setPrefWidth(215);
         setPrefHeight(50);
         setTextFill(Color.WHITE);

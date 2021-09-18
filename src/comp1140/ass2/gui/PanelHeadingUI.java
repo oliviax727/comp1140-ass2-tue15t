@@ -7,7 +7,7 @@ import javafx.scene.paint.Color;
 public class PanelHeadingUI extends Label {
     PanelHeadingUI(String text, double yPosition) {
         super(text);
-        setStyle("-fx-font-family: Nunito; -fx-font-size: 24; -fx-font-weight: 700;");
+        setStyle("-fx-font-family: Nunito; -fx-font-size: 24; -fx-font-weight: bold;");
         setPrefWidth(130);
         setPrefHeight(50);
         setTextFill(Color.WHITE);
