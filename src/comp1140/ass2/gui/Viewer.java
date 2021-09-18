@@ -36,7 +36,7 @@ public class Viewer extends Application {
     private final Group controls = new Group();
     private final Group setting = new Group();
     private TextField textField;
-    private State state = new State("pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6");
+    private State state = new State("Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6");
     private BoardUI boardUI = new BoardUI();
     private DieNetUI dieNetUI = new DieNetUI();
     private StateTextUI stateTextUI = new StateTextUI();
@@ -89,9 +89,7 @@ public class Viewer extends Application {
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
-        String encoding = state.toEncoding();
-        textField = new TextField(encoding);
-        textField.positionCaret(encoding.length());
+        textField = new TextField(state.toEncoding());
         textField.setPrefWidth(470);
         textField.setPrefHeight(38);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
@@ -143,21 +141,24 @@ public class Viewer extends Application {
         makeSetting();
         updateBoard();
         updateStateText();
+        makeControls();
 
         scene.setOnMouseMoved(mouseEvent -> {
             Die dieUnderMouse = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
             updateDieNet(dieUnderMouse);
         });
-        scene.setOnMouseClicked(mouseEvent -> {
 
+        scene.setOnMouseClicked(mouseEvent -> {
+            root.requestFocus();
         });
+
 
         //makePlacement();
 
 
         primaryStage.setScene(scene);
         primaryStage.show();
-        makeControls();
+        root.requestFocus();
     }
 
 
