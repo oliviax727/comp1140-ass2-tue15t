@@ -43,6 +43,7 @@ public class Viewer extends Application {
     private DieNetUI dieNetUI = new DieNetUI();
     private StateTextUI stateTextUI = new StateTextUI();
     private Image backgroundImage;
+    private boolean isViewModeClassic = true;
 
     /**
      * Draw a placement in the window, removing any previously drawn one
@@ -60,7 +61,7 @@ public class Viewer extends Application {
 
     void updateBoard() {
         root.getChildren().remove(boardUI);
-        boardUI = state == null ? new BoardUI() : new BoardUI(state.getBoard(), BOARD_X, BOARD_Y);
+        boardUI = state == null ? new BoardUI() : new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, isViewModeClassic);
         root.getChildren().add(boardUI);
     }
 
@@ -100,12 +101,14 @@ public class Viewer extends Application {
                 textField.clear();
             }
         });
+
         Button refresh = new Button("Refresh");
-        refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-font-weight: 700; -fx-background-color: white;"); //-fx-font-size: 16;
+        refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; /*-fx-font-weight: 700;*/ -fx-background-color: white;"); //-fx-font-size: 16;
         refresh.setOnAction(actionEvent -> {
             makePlacement(textField.getText());
             textField.clear();
         });
+
         HBox hb = new HBox();
         hb.getChildren().addAll(/*label1, */textField, refresh);
         hb.setSpacing(30);
@@ -113,6 +116,26 @@ public class Viewer extends Application {
         hb.setLayoutY(VIEWER_HEIGHT - 90);
         hb.setAlignment(Pos.CENTER);
         controls.getChildren().add(hb);
+
+        Button viewModeButton = new Button(isViewModeClassic ? "Classic" : "123");
+        viewModeButton.setPrefWidth(100);
+        viewModeButton.setLayoutX(765);
+        viewModeButton.setPrefHeight(20);
+        viewModeButton.setLayoutY(138);
+        //viewMode.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
+        viewModeButton.setStyle(
+                "-fx-alignment: center-right;" +
+                "-fx-font-family: Nunito; " +
+                "-fx-font-size: 19; -fx-font-weight: 400; " +
+                "-fx-background-color: transparent; " +
+                "-fx-text-fill: white;" + ""
+        );
+        viewModeButton.setOnAction(actionEvent -> {
+            isViewModeClassic = !isViewModeClassic;
+            viewModeButton.setText(isViewModeClassic ? "Classic" : "123");
+            updateBoard();
+        });
+        controls.getChildren().add(viewModeButton);
     }
 
 
@@ -125,6 +148,7 @@ public class Viewer extends Application {
 
         //Load assets
         scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;");
+        scene.getStylesheets().add(getClass().getResource("assets/button.css").toExternalForm());
         backgroundImage = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
         // TODO declare assets and wood texture
 
@@ -134,25 +158,36 @@ public class Viewer extends Application {
 
 
         root.getChildren().addAll(setting, controls, boardUI, dieNetUI, stateTextUI);
-        root.getChildren().add(new PanelHeadingUI("View", 120));
+
+
+
+//        viewMode.setStyle(
+//                "-fx-alignment: center-right;" +
+//                "-fx-font-family: Nunito; " +
+//                "-fx-font-size: 19; -fx-font-weight: 400; " +
+//                "-fx-background-color: blue; " +
+//                "-fx-text-fill: white;"
+//        );
+        //viewMode
+
+
+        root.getChildren().addAll(new PanelHeadingUI("View Mode", 125));
 
         makeControls();
         makeSetting();
 
-        scene.setOnMouseMoved(mouseEvent -> {
-            // System.out.println("hey "+mouseEvent.getSceneX()+" "+mouseEvent.getSceneY());
-            Die die = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
-            updateDieNet(die);
 
+
+
+
+
+        scene.setOnMouseMoved(mouseEvent -> {
+            Die dieUnderMouse = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
+            updateDieNet(dieUnderMouse);
         });
 
-//        DieUI die = new DieUI(new Die(Player.BLACK), true);
-//        dice.getChildren().add(die);
-//        die.setTranslateX(BOARD_X+BOARD_EDGE+HOLE_SIZE/2.0);
-//        die.setTranslateY(BOARD_Y+BOARD_EDGE+HOLE_SIZE/2.0);
+        makePlacement("Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6");
 
-        // boardUI.getChildren().clear();
-        // boardUI = new BoardUI();
 
         primaryStage.setScene(scene);
         primaryStage.show();

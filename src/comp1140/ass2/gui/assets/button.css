@@ -1,0 +1,7 @@
+.button {
+    -fx-font-style: italic;
+}
+
+.button:hover {
+    -fx-font-style: normal;
+}

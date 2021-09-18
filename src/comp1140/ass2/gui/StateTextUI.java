@@ -8,7 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
 public class StateTextUI extends Group {
-    private final int TURN_Y_POSITION = 170;
+    private final int TURN_Y_POSITION = 172;
 
     private final PanelHeadingUI turnHeading = new PanelHeadingUI("Turn", TURN_Y_POSITION);
     private final PanelTextUI turnText;
@@ -16,7 +16,7 @@ public class StateTextUI extends Group {
     StateTextUI() {
         super();
 
-        turnText = new PanelTextUI("none", TURN_Y_POSITION-2);
+        turnText = new PanelTextUI("None ", TURN_Y_POSITION-2);
         getChildren().addAll(turnHeading, turnText);
     }
 
