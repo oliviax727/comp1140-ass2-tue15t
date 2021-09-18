@@ -17,12 +17,13 @@ import javafx.stage.Stage;
  */
 public class Viewer extends Application {
 
-    /* board layout */
+    /* viewer size */
     private static final int VIEWER_WIDTH = 933;
     private static final int VIEWER_HEIGHT = 700;
     private static final int BOARD_X = 60;
     private static final int BOARD_Y = 40;
 
+    /* */
     private final Group root = new Group();
     private final Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
     private final Group controls = new Group();
