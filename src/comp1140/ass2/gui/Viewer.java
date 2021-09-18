@@ -125,6 +125,7 @@ public class Viewer extends Application {
         root.getChildren().add(setting);
         root.getChildren().add(controls);
         root.getChildren().add(boardUI);
+        root.getChildren().add(new DieNetUI());
 
         makeControls();
         makeSetting();

@@ -3,6 +3,12 @@ package comp1140.ass2.gui;
 import comp1140.ass2.model.Die;
 import comp1140.ass2.model.Direction;
 import javafx.scene.Group;
+import javafx.scene.Node;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.control.Label;
+
+import java.awt.*;
 
 public class DieNetUI extends Group {
     public boolean empty;
@@ -10,11 +16,46 @@ public class DieNetUI extends Group {
     private static final int CENTRE_X = 750;
     private static final int CENTRE_Y = 362;
     private static final int SPACING = 5;
+    private static final int OUTLINE_WEIGHT = 3;
+
+
+    class Outline extends Group {
+        Outline(String faceName) {
+            super();
+            double size = DIE_SIZE-OUTLINE_WEIGHT;
+            Rectangle outline = new Rectangle(size, size);
+            outline.setArcHeight(OUTLINE_WEIGHT*3.0);
+            outline.setArcWidth(OUTLINE_WEIGHT*3.0);
+            outline.setFill(Color.TRANSPARENT);
+            outline.setStroke(Color.WHITE);
+            outline.setStrokeWidth(OUTLINE_WEIGHT);
+            outline.setX(-size/2.0);
+            outline.setY(-size/2.0);
+
+            Label faceText = new Label(faceName);
+            faceText.setStyle("-fx-alignment: center; -fx-font-size: 12; -fx-font-family: Nunito;");
+
+            this.getChildren().addAll(outline, faceText);
+        }
+
+    }
+
 
     DieNetUI() {
         super();
         empty = true;
+
+        this.placeDie(
+                new Outline("Top"),
+                new Outline("North"),
+                new Outline("South"),
+                new Outline("East"),
+                new Outline("West"),
+                new Outline("Bottom")
+        );
     }
+
+    // TODO, rewrite with loops
 
     DieNetUI(Die die) {
         super();
@@ -33,21 +74,26 @@ public class DieNetUI extends Group {
 
         // DieUI objects for each face
         DieUI topUI   = new DieUI(die,    false, 60.0);
+        DieUI northUI = new DieUI(north,  false, 60.0);
+        DieUI southUI = new DieUI(south,  false, 60.0);
+        DieUI westUI  = new DieUI(west,   false, 60.0);
+        DieUI eastUI  = new DieUI(east,   false, 60.0);
+        DieUI bottomUI = new DieUI(bottom, false, 60.0);
+
+        placeDie(topUI,northUI, southUI, westUI, eastUI, bottomUI);
+    }
+
+    private void placeDie(Node topUI, Node northUI, Node southUI, Node westUI, Node eastUI, Node bottomUI) {
         topUI.setTranslateX(CENTRE_X);
         topUI.setTranslateY(CENTRE_Y);
-        DieUI northUI = new DieUI(north,  false, 60.0);
         northUI.setTranslateX(CENTRE_X);
         northUI.setTranslateY(CENTRE_Y - SPACING - DIE_SIZE);
-        DieUI southUI = new DieUI(south,  false, 60.0);
         southUI.setTranslateX(CENTRE_X);
         southUI.setTranslateY(CENTRE_Y + SPACING + DIE_SIZE);
-        DieUI westUI  = new DieUI(west,   false, 60.0);
         westUI.setTranslateX(CENTRE_X - SPACING - DIE_SIZE);
         westUI.setTranslateY(CENTRE_Y);
-        DieUI eastUI  = new DieUI(east,   false, 60.0);
         eastUI.setTranslateX(CENTRE_X + SPACING + DIE_SIZE);
         eastUI.setTranslateY(CENTRE_Y);
-        DieUI bottomUI = new DieUI(bottom, false, 60.0);
         bottomUI.setTranslateX(CENTRE_X);
         bottomUI.setTranslateY(CENTRE_Y + (SPACING + DIE_SIZE)*2.0);
 

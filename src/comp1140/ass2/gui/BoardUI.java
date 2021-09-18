@@ -5,6 +5,7 @@ import comp1140.ass2.model.Die;
 import comp1140.ass2.gui.DieUI;
 import comp1140.ass2.model.Location;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.shape.Rectangle;
 
 
@@ -15,7 +16,6 @@ public class BoardUI extends Group {
     private static final int DIE_SIZE = 50;
     private final int BOARD_X;
     private final int BOARD_Y;
-    private DieNetUI dieNetUI = new DieNetUI();
 
     // Empty board
     BoardUI () {
@@ -27,12 +27,11 @@ public class BoardUI extends Group {
     // Includes all dice and viewed dice
     BoardUI (Board board, int BOARD_X, int BOARD_Y) {
         super();
-        Rectangle hitbox = new Rectangle(0,0,580, 550);
+        //Rectangle hitbox = new Rectangle(0,0,580, 550);
         //hitbox.setOpacity(0);
-        this.getChildren().add(hitbox);
+        //this.getChildren().add(hitbox);
         this.BOARD_X = BOARD_X;
         this.BOARD_Y = BOARD_Y;
-        this.getChildren().add(dieNetUI);
         for (int x = 0; x < 7; x++) {
             for (int y = 0; y < 7; y++) {
                 Location loc = new Location(x, y);
@@ -79,6 +78,17 @@ public class BoardUI extends Group {
 
     double convertY(int y) {
         return BOARD_EDGE + HOLE_SIZE/2.0 + (6-y)*(HOLE_SIZE+HOLE_SPACING)+BOARD_Y;
+    }
+
+    Die getDieAt(double x, double y) {
+        for (Node dieUI: this.getChildren()) {
+            double dieX = dieUI.getTranslateX();
+            double dieY = dieUI.getTranslateY();
+            if (Math.max(Math.abs(dieX-x), Math.abs(dieY-y)) < DIE_SIZE/2.0) {
+                return ((DieUI) dieUI).getDie();
+            }
+        }
+        return null;
     }
 
     void updateNet(DieNetUI newDieNetUI) {
