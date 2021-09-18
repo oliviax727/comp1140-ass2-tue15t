@@ -62,6 +62,9 @@ public class DieNetUI extends Group {
     }
 
 
+    /**
+     * Constructor for DieNetUI for when no die is selected
+     */
     DieNetUI() {
         super();
         empty = true;
@@ -77,12 +80,16 @@ public class DieNetUI extends Group {
         });
     }
 
+    /**
+     * Constructor for DieNetUI given a selected die
+     * @param die The dice which the mouse is hovering over
+     */
     DieNetUI(Die die) {
         super();
         empty = false;
         getChildren().add(heading);
 
-        // Die for each face
+        // Die representing for each face of the net
         Die north = die.deepCopy();
         north.tipTo(Direction.SOUTH);
         Die east = die.deepCopy();
@@ -94,8 +101,10 @@ public class DieNetUI extends Group {
         Die bottom = south.deepCopy();
         bottom.tipTo(Direction.NORTH);
 
+        // List of die in canonical order (see Direction Enum)
         Die[] dice = new Die[]{die, north, east, south, west, bottom};
 
+        // Convert to Die objects to DieUI
         DieUI[] diceUI = new DieUI[6];
         for (int i = 0; i < 6; i++) {
             diceUI[i] = new DieUI(dice[i], false, DIE_SIZE, true);
@@ -104,7 +113,13 @@ public class DieNetUI extends Group {
         placeDie(diceUI);
     }
 
+    /**
+     * Render net given a list of centred die node objects.
+     *
+     * @param diceNodes list of die in canonical order (see Direction Enum)
+     */
     private void placeDie(Node[] diceNodes) {
+        // Position offsets
         int[] dx = {0, 0, SPACING + DIE_SIZE, 0, - SPACING - DIE_SIZE, 0};
         int[] dy = {0, - SPACING - DIE_SIZE, 0, SPACING + DIE_SIZE, 0, (SPACING + DIE_SIZE)*2};
 

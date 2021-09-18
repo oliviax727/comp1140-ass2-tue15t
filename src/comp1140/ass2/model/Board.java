@@ -173,8 +173,4 @@ public class Board {
         }
         return encoding;
     }
-
-    public static void main(String[] args) {
-        System.out.println(initialBoard().toEncoding());
-    }
 }
