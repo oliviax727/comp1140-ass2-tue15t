@@ -2,6 +2,7 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Die;
 import comp1140.ass2.model.Direction;
+import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
@@ -16,7 +17,7 @@ public class DieNetUI extends Group {
     private static final int CENTRE_X = 750;
     private static final int CENTRE_Y = 362;
     private static final int SPACING = 5;
-    private static final int OUTLINE_WEIGHT = 3;
+    private static final int OUTLINE_WEIGHT = 5;
 
 
     class Outline extends Group {
@@ -33,7 +34,13 @@ public class DieNetUI extends Group {
             outline.setY(-size/2.0);
 
             Label faceText = new Label(faceName);
-            faceText.setStyle("-fx-alignment: center; -fx-font-size: 12; -fx-font-family: Nunito;");
+            faceText.setStyle("-fx-font-size: 16; -fx-font-style: italic; -fx-font-family: Nunito;");
+            faceText.setTextFill(Color.WHITE);
+            faceText.setAlignment(Pos.CENTER);
+            faceText.setPrefWidth(DIE_SIZE);
+            faceText.setTranslateX(-DIE_SIZE/2.0);
+            faceText.setPrefHeight(DIE_SIZE);
+            faceText.setTranslateY(-DIE_SIZE/2.0);
 
             this.getChildren().addAll(outline, faceText);
         }
@@ -51,7 +58,7 @@ public class DieNetUI extends Group {
                 new Outline("South"),
                 new Outline("East"),
                 new Outline("West"),
-                new Outline("Bottom")
+                new Outline("Under")
         );
     }
 

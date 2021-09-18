@@ -37,10 +37,10 @@ public class Viewer extends Application {
     private final Group controls = new Group();
     private final Group setting = new Group();
     private TextField textField;
-    private State state = new State(true);
-    private BoardUI boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y);
-
-    private Image background;
+    private State state = null;
+    private BoardUI boardUI = new BoardUI();
+    private DieNetUI dieNetUI = new DieNetUI();
+    private Image backgroundImage;
 
     /**
      * Draw a placement in the window, removing any previously drawn one
@@ -66,9 +66,15 @@ public class Viewer extends Application {
         root.getChildren().add(boardUI);
     }
 
+    private void updateDieNet(Die die) {
+        root.getChildren().remove(dieNetUI);
+        dieNetUI = (die == null) ? new DieNetUI() : new DieNetUI(die);
+        root.getChildren().add(dieNetUI);
+    }
+
 
     private void makeSetting() {
-        ImageView backgroundIV = new ImageView(background);
+        ImageView backgroundIV = new ImageView(backgroundImage);
         backgroundIV.setFitWidth(933.0);
         backgroundIV.setFitHeight(700.0);
         backgroundIV.setSmooth(true);
@@ -81,7 +87,7 @@ public class Viewer extends Application {
     private void makeControls() {
         // Label label1 = new Label("Placement");
         // label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 28;"); //-fx-font-size: 16;
-        textField = new TextField(state.toEncoding());
+        textField = new TextField();
         textField.setPrefWidth(470);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
         textField.setOnKeyPressed(event -> {
@@ -115,20 +121,27 @@ public class Viewer extends Application {
 
         //Load assets
         scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,400;1,700;");
-        background = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
+        backgroundImage = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
         // TODO declare assets and wood texture
 
-        //TODO FIX THE THREE BUG FOR Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6
+        // pWa1va7Wb1vb7Wc1vc7Wd1vd7We1ve7Wf1vf7Wg1vg7
+        // Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6
 
         //boardUI = new BoardUI(Board.initialBoard(), BOARD_X, BOARD_Y);
 
         root.getChildren().add(setting);
         root.getChildren().add(controls);
         root.getChildren().add(boardUI);
-        root.getChildren().add(new DieNetUI());
+        root.getChildren().add(dieNetUI);
 
         makeControls();
         makeSetting();
+
+        scene.setOnMouseMoved(mouseEvent -> {
+            //System.out.println("hey "+mouseEvent.getSceneX()+" "+mouseEvent.getSceneY());
+            Die die = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
+            updateDieNet(die);
+        });
 
 //        DieUI die = new DieUI(new Die(Player.BLACK), true);
 //        dice.getChildren().add(die);
@@ -141,5 +154,7 @@ public class Viewer extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+
+
 
 }
