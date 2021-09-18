@@ -55,14 +55,14 @@ public class DieNetUI extends Group {
         empty = true;
         getChildren().add(heading);
 
-        this.placeDie(
+        this.placeDie(new Node[]{
                 new Outline("Top"),
                 new Outline("North"),
                 new Outline("South"),
                 new Outline("East"),
                 new Outline("West"),
                 new Outline("Under")
-        );
+        });
     }
 
     // TODO, rewrite with loops
@@ -84,31 +84,24 @@ public class DieNetUI extends Group {
         Die bottom = south.deepCopy();
         bottom.tipTo(Direction.NORTH);
 
-        // DieUI objects for each face
-        DieUI topUI   = new DieUI(die,    false, DIE_SIZE, true);
-        DieUI northUI = new DieUI(north,  false, DIE_SIZE, true);
-        DieUI southUI = new DieUI(south,  false, DIE_SIZE, true);
-        DieUI westUI  = new DieUI(west,   false, DIE_SIZE, true);
-        DieUI eastUI  = new DieUI(east,   false, DIE_SIZE, true);
-        DieUI bottomUI = new DieUI(bottom, false, DIE_SIZE, true);
+        Die[] dice = new Die[]{die, north, south, east, west, bottom};
 
-        placeDie(topUI,northUI, southUI, westUI, eastUI, bottomUI);
+        DieUI[] diceUI = new DieUI[6];
+        for (int i = 0; i < 6; i++) {
+            diceUI[i] = new DieUI(dice[i], false, DIE_SIZE, true);
+        }
+
+        placeDie(diceUI);
     }
 
-    private void placeDie(Node topUI, Node northUI, Node southUI, Node westUI, Node eastUI, Node bottomUI) {
-        topUI.setTranslateX(CENTRE_X);
-        topUI.setTranslateY(CENTRE_Y);
-        northUI.setTranslateX(CENTRE_X);
-        northUI.setTranslateY(CENTRE_Y - SPACING - DIE_SIZE);
-        southUI.setTranslateX(CENTRE_X);
-        southUI.setTranslateY(CENTRE_Y + SPACING + DIE_SIZE);
-        westUI.setTranslateX(CENTRE_X - SPACING - DIE_SIZE);
-        westUI.setTranslateY(CENTRE_Y);
-        eastUI.setTranslateX(CENTRE_X + SPACING + DIE_SIZE);
-        eastUI.setTranslateY(CENTRE_Y);
-        bottomUI.setTranslateX(CENTRE_X);
-        bottomUI.setTranslateY(CENTRE_Y + (SPACING + DIE_SIZE)*2.0);
+    private void placeDie(Node[] diceNodes) {
+        int[] dx = {0, 0, 0, - SPACING - DIE_SIZE, SPACING + DIE_SIZE, 0};
+        int[] dy = {0, - SPACING - DIE_SIZE, SPACING + DIE_SIZE, 0, 0, (SPACING + DIE_SIZE)*2};
 
-        this.getChildren().addAll(topUI, northUI, southUI, eastUI, westUI, bottomUI);
+        for (int i = 0; i < 6; i++) {
+            diceNodes[i].setTranslateX(CENTRE_X + dx[i]);
+            diceNodes[i].setTranslateY(CENTRE_Y + dy[i]);
+            getChildren().add(diceNodes[i]);
+        }
     }
 }

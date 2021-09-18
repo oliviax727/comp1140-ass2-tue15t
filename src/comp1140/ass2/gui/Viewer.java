@@ -34,7 +34,7 @@ public class Viewer extends Application {
     private final Group controls = new Group();
     private final Group setting = new Group();
     private TextField textField;
-    private State state = null;
+    private State state = new State("Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6");
     private BoardUI boardUI = new BoardUI();
     private DieNetUI dieNetUI = new DieNetUI();
     private StateTextUI stateTextUI = new StateTextUI();
@@ -87,9 +87,8 @@ public class Viewer extends Application {
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
-        // Label label1 = new Label("Placement");
-        // label1.setStyle("-fx-font-family: Nunito; -fx-font-size: 28;"); //-fx-font-size: 16;
-        textField = new TextField();
+        textField = new TextField(state.toEncoding());
+        textField.deselect();
         textField.setPrefWidth(470);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
         textField.setOnKeyPressed(event -> {
@@ -115,6 +114,7 @@ public class Viewer extends Application {
         controls.getChildren().add(hb);
 
         controls.getChildren().add(viewModeButton);
+        controls.getChildren().add(new PanelHeadingUI("View Mode", 125));
     }
 
 
@@ -152,22 +152,17 @@ public class Viewer extends Application {
         //viewMode
 
 
-        root.getChildren().addAll(new PanelHeadingUI("View Mode", 125));
-
         makeControls();
         makeSetting();
-
-
-
-
-
+        updateBoard();
+        updateStateText();
 
         scene.setOnMouseMoved(mouseEvent -> {
             Die dieUnderMouse = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
             updateDieNet(dieUnderMouse);
         });
 
-        makePlacement("Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6");
+        //makePlacement();
 
 
         primaryStage.setScene(scene);
