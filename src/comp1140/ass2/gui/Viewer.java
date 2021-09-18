@@ -1,7 +1,6 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
-import comp1140.ass2.model.Board;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -9,13 +8,10 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import comp1140.ass2.model.Player;
 
 /**
  * A very simple viewer for piece placements in the Cublino game.
@@ -42,8 +38,9 @@ public class Viewer extends Application {
     private BoardUI boardUI = new BoardUI();
     private DieNetUI dieNetUI = new DieNetUI();
     private StateTextUI stateTextUI = new StateTextUI();
+    private final ViewModeButton viewModeButton = new ViewModeButton(true, this);
     private Image backgroundImage;
-    private boolean isViewModeClassic = true;
+    //private boolean isViewClassic = true;
 
     /**
      * Draw a placement in the window, removing any previously drawn one
@@ -61,7 +58,7 @@ public class Viewer extends Application {
 
     void updateBoard() {
         root.getChildren().remove(boardUI);
-        boardUI = state == null ? new BoardUI() : new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, isViewModeClassic);
+        boardUI = state == null ? new BoardUI() : new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic());
         root.getChildren().add(boardUI);
     }
 
@@ -103,38 +100,20 @@ public class Viewer extends Application {
         });
 
         Button refresh = new Button("Refresh");
-        refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; /*-fx-font-weight: 700;*/ -fx-background-color: white;"); //-fx-font-size: 16;
+        refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
         refresh.setOnAction(actionEvent -> {
             makePlacement(textField.getText());
             textField.clear();
         });
 
         HBox hb = new HBox();
-        hb.getChildren().addAll(/*label1, */textField, refresh);
+        hb.getChildren().addAll(textField, refresh);
         hb.setSpacing(30);
         hb.setLayoutX(260);
         hb.setLayoutY(VIEWER_HEIGHT - 90);
         hb.setAlignment(Pos.CENTER);
         controls.getChildren().add(hb);
 
-        Button viewModeButton = new Button(isViewModeClassic ? "Classic" : "123");
-        viewModeButton.setPrefWidth(100);
-        viewModeButton.setLayoutX(765);
-        viewModeButton.setPrefHeight(20);
-        viewModeButton.setLayoutY(138);
-        //viewMode.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
-        viewModeButton.setStyle(
-                "-fx-alignment: center-right;" +
-                "-fx-font-family: Nunito; " +
-                "-fx-font-size: 19; -fx-font-weight: 400; " +
-                "-fx-background-color: transparent; " +
-                "-fx-text-fill: white;" + ""
-        );
-        viewModeButton.setOnAction(actionEvent -> {
-            isViewModeClassic = !isViewModeClassic;
-            viewModeButton.setText(isViewModeClassic ? "Classic" : "123");
-            updateBoard();
-        });
         controls.getChildren().add(viewModeButton);
     }
 
@@ -147,10 +126,12 @@ public class Viewer extends Application {
         Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
 
         //Load assets
-        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;");
+        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;0:900;");
         scene.getStylesheets().add(getClass().getResource("assets/button.css").toExternalForm());
-        backgroundImage = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
+        backgroundImage = new Image(getClass().getResource(URI_BASE+"/background.png").toString());
         // TODO declare assets and wood texture
+        // TODO If fontts don't load make it say, please connect to internet.
+        // or fix local font loading!
 
         // pWa1va7Wb1vb7Wc1vc7Wd1vd7We1ve7Wf1vf7Wg1vg7
         // Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6

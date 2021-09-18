@@ -195,23 +195,6 @@ public class Die {
     }
 
     /**
-     * Returns asset name of the die. E.g. "black2B"
-     * An image of each dice asset can be found in gui.assets.dice. under their respective asset name.
-     *
-     * @return Asset name giving the colour, top digit, and orientation type
-     */
-    public String getAssetName() {
-        String player = this.owner == Player.BLACK ? "black" : "white";
-        int top = this.getValueAt(Direction.UP);
-        int north = this.getValueAt(Direction.NORTH);
-        String orientation = "";
-        if (top == 2) orientation = (north == 3 || north == 4) ? "A" : "B";
-        if (top == 3) orientation = (north == 1 || north == 6) ? "A" : "B";
-        if (top == 6) orientation = (north == 3 || north == 4) ? "A" : "B";
-        return  player + top + orientation;
-    }
-
-    /**
      * Determines if a character is a valid character to construct a die out of.
      * To be a valid character, it must be either a-x or A-X.
      *

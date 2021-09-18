@@ -85,12 +85,12 @@ public class DieNetUI extends Group {
         bottom.tipTo(Direction.NORTH);
 
         // DieUI objects for each face
-        DieUI topUI   = new DieUI(die,    false, 60.0);
-        DieUI northUI = new DieUI(north,  false, 60.0);
-        DieUI southUI = new DieUI(south,  false, 60.0);
-        DieUI westUI  = new DieUI(west,   false, 60.0);
-        DieUI eastUI  = new DieUI(east,   false, 60.0);
-        DieUI bottomUI = new DieUI(bottom, false, 60.0);
+        DieUI topUI   = new DieUI(die,    false, DIE_SIZE, true);
+        DieUI northUI = new DieUI(north,  false, DIE_SIZE, true);
+        DieUI southUI = new DieUI(south,  false, DIE_SIZE, true);
+        DieUI westUI  = new DieUI(west,   false, DIE_SIZE, true);
+        DieUI eastUI  = new DieUI(east,   false, DIE_SIZE, true);
+        DieUI bottomUI = new DieUI(bottom, false, DIE_SIZE, true);
 
         placeDie(topUI,northUI, southUI, westUI, eastUI, bottomUI);
     }

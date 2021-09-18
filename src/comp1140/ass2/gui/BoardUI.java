@@ -21,18 +21,16 @@ public class BoardUI extends Group {
     }
 
     // Includes all dice and viewed dice
-    BoardUI (Board board, int BOARD_X, int BOARD_Y) {
+    BoardUI (Board board, int BOARD_X, int BOARD_Y, boolean isViewClassic) {
         super();
         if (board == null) return;
-        //Rectangle hitbox = new Rectangle(0,0,580, 550);
-        //hitbox.setOpacity(0);
-        //this.getChildren().add(hitbox);
+
         for (int x = 0; x < 7; x++) {
             for (int y = 0; y < 7; y++) {
                 Location loc = new Location(x, y);
                 Die die = board.getPieceAt(loc);
                 if (die == null) continue;
-                DieUI dieUI = new DieUI(die, true, DIE_SIZE);
+                DieUI dieUI = new DieUI(die, true, DIE_SIZE, isViewClassic);
                 double xPos = BOARD_EDGE + HOLE_SIZE/2.0 + x*(HOLE_SIZE+HOLE_SPACING)+BOARD_X;
                 double yPos = BOARD_EDGE + HOLE_SIZE/2.0 + (6-y)*(HOLE_SIZE+HOLE_SPACING)+BOARD_Y;
                 dieUI.setTranslateX(xPos);
@@ -47,26 +45,6 @@ public class BoardUI extends Group {
                 this.getChildren().add(dieUI);
             }
         }
-        // TODO Move this to a seen wide thing?
-        // Bugging up when i load in a new placement
-//        this.setOnMouseMoved(mouseEvent -> {
-//            // THEORY FOR BUG, Still on old event listener! using old board!
-//            System.out.println("hello "+mouseEvent.getSceneX()+" "+mouseEvent.getSceneY());
-//            for (int x = 0; x < 7; x++) {
-//                for (int y = 0; y < 7; y++) {
-//                    Location loc = new Location(x, y);
-//                    Die die = board.getPieceAt(loc);
-//                    if (die == null) continue;
-//                    if (Math.abs(convertX(x)-mouseEvent.getSceneX()) < DIE_SIZE/2.0
-//                            && Math.abs(convertY(y)-mouseEvent.getSceneY()) < DIE_SIZE/2.0)
-//                    {
-//                        updateNet(new DieNetUI(die));
-//                        return;
-//                    }
-//                }
-//            }
-//            if (!dieNetUI.empty) updateNet(new DieNetUI());
-//        });
     }
 
 
