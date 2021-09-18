@@ -4,9 +4,19 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
+/**
+ * Generic label for left-aligned headings on right panel. (e.g. View Mode, Dice Net, Turn).
+ */
 public class PanelHeadingUI extends Label {
+    /**
+     * Constructs new PanelHeadingUI
+     * @param text text in the heading
+     * @param yPosition y-position of the heading
+     */
     PanelHeadingUI(String text, double yPosition) {
         super(text);
+
+        // Set styling
         setStyle("-fx-font-family: Nunito; -fx-font-size: 24; -fx-font-weight: bold;");
         setPrefWidth(130);
         setPrefHeight(50);

@@ -6,12 +6,19 @@ import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
+/**
+ * Group for the text on a viewer that is state-sensitive. ie.
+ * - The current turn text (with heading)
+ * - The game mode text (i.e. Pur/Contra)
+ */
 public class StateTextUI extends Group {
-    private final int TURN_Y_POSITION = 172;
-
+    private final int TURN_Y_POSITION = 172; // y-position of the Turn heading & text
     private final PanelHeadingUI turnHeading = new PanelHeadingUI("Turn", TURN_Y_POSITION);
     private final PanelTextUI turnText;
 
+    /**
+     * Default constructor for when state is invalid or not given.
+     */
     StateTextUI() {
         super();
 
@@ -22,6 +29,7 @@ public class StateTextUI extends Group {
     StateTextUI(State state) {
         super();
 
+        // The game mode text (i.e. Pur/Contra)
         Label gameModeText = new Label(state.isPur?"Pur":"Contra");
         gameModeText.setPrefWidth(100);
         gameModeText.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200; -fx-font-style: italic;");
@@ -30,13 +38,13 @@ public class StateTextUI extends Group {
         gameModeText.setLayoutY(90);
         gameModeText.setAlignment(Pos.CENTER);
 
+        // The current turn text
         String curTurn = "";
         switch (state.getCurrentTurn()) {
             case WHITE_TURN -> curTurn = "White (Player 1)";
             case BLACK_TURN -> curTurn = "Black (Player 2)";
             case GAMEOVER   -> curTurn = "Game Over";
         }
-
         turnText = new PanelTextUI(curTurn, TURN_Y_POSITION-2);
 
         getChildren().addAll(gameModeText, turnHeading, turnText);

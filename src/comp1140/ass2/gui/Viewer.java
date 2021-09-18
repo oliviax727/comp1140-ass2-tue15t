@@ -99,7 +99,11 @@ public class Viewer extends Application {
     }
 
 
-
+    /**
+     * Start method for this Viewer application.
+     *
+     * @param primaryStage Stage (window)
+     */
     @Override
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Cublino Viewer");

@@ -4,9 +4,19 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
+/**
+ * Generic label for right-aligned text on right panel. (e.g. for the current turn).
+ */
 public class PanelTextUI extends Label {
+    /**
+     * Constructs new PanelTextUI
+     * @param text text in the label
+     * @param yPosition y-position of the text
+     */
     PanelTextUI(String text, double yPosition) {
         super(text);
+
+        // Set styling
         setStyle("-fx-font-family: Nunito; -fx-font-size: 18; -fx-font-style: italic;");
         setPrefWidth(215);
         setPrefHeight(50);
