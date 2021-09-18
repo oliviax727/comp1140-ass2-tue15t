@@ -10,19 +10,37 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 
+/**
+ * UI object for dice.
+ *
+ * Style can be either:
+ * - Classic, looks like a real dice
+ * - 123456, has numbers for each face
+ */
 public class DieUI extends Group {
     private final Die die;
 
+    /**
+     * Constructs new DieUI node
+     *
+     * @param die Die that the DieUI is based upon
+     * @param shadow Whether the DieUI should have a drop-shadow
+     * @param size Side-length of the die
+     * @param isViewClassic Whether the style should be classic (opposed to 123456)
+     */
     DieUI (Die die, boolean shadow, double size, boolean isViewClassic) {
         super();
         this.die = die;
 
+        // Dice image
         ImageView baseIV = new ImageView(getAsset(die, isViewClassic));
         baseIV.setFitWidth(size*2.0);
         baseIV.setFitHeight(size*2.0);
         baseIV.setX(-size);
         baseIV.setY(-size);
         baseIV.setSmooth(true);
+
+        // Create drop-shadow
         if (shadow) {
             DropShadow dropShadow = new DropShadow();
             dropShadow.setRadius(15);
@@ -34,16 +52,21 @@ public class DieUI extends Group {
         }
         this.getChildren().add(baseIV);
 
-
-
+        // Draw digits onto die
         if (!isViewClassic) {
-            double spacing = 17;
-            double[] dy = new double[]{0.0, -spacing, 0.0, spacing, 0.0};
-            double[] dx = new double[]{0.0, 0.0, spacing, 0.0, -spacing};
+            // Note, the faces below are indexed by the canonical ordering of the Direction Enum.
+            // That is, UP, NORTH, EAST, SOUTH, WEST, DOWN
 
+            double spacing = 17; //Spacing between digits
+            double[] dy = new double[]{0.0, -spacing, 0.0, spacing, 0.0}; // y-position of faces
+            double[] dx = new double[]{0.0, 0.0, spacing, 0.0, -spacing}; // x-position of faces
+
+            // Loop through faces
             for (int j = 0; j < 5; j++) {
                 Direction face = Direction.values()[j];
                 Label digit = new Label(""+die.getValueAt(face));
+
+                // Set styling
                 digit.setPrefHeight(size);
                 digit.setPrefWidth(size);
                 digit.setAlignment(Pos.CENTER);
@@ -58,14 +81,17 @@ public class DieUI extends Group {
         }
     }
 
+    /**
+     * @return Associated die
+     */
     public Die getDie() {
         return die;
     }
 
     /**
-     * Returns path url of a die.
+     * Returns associated image URL of a die.
      *
-     * @return Asset url from the colour, top digit, and orientation type
+     * @return Asset URL from the colour, top digit, and orientation type
      */
     private String getAsset(Die die, boolean isViewClassic) {
         String player = die.owner == Player.BLACK ? "black" : "white";

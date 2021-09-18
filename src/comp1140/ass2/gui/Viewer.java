@@ -78,7 +78,7 @@ public class Viewer extends Application {
     }
 
     /**
-     * Create background image and add to
+     * Creates the setting for the scene by placing background.
      */
     private void makeSetting() {
         Image backgroundImage = new Image(getClass().getResource("assets/background.png").toString());

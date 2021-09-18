@@ -9,18 +9,33 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.Label;
 
+/**
+ * Group for the dice net. This group renders
+ * - the default net skeleton outline (for when no dice is selected)
+ * - the DieUI objects of the net
+ * - the heading for the dice net
+ */
 public class DieNetUI extends Group {
-    public boolean empty;
+    public boolean empty; // Is the net empty, i.e. no dice is being displayed
+
+    /* Dimensions */
     private static final int DIE_SIZE = 55;
     private static final int CENTRE_X = 750;
     private static final int CENTRE_Y = 370;
     private static final int SPACING = 8;
     private static final int OUTLINE_WEIGHT = 3;
 
+    // Heading for the Dice Net
     private final PanelHeadingUI heading = new PanelHeadingUI("Dice Net", 220);
 
-
+    /**
+     * Class for the default net skeleton outlines
+     */
     private static class Outline extends Group {
+        /**
+         * Constructor for Outline
+         * @param faceName The text of the face of the outline
+         */
         Outline(String faceName) {
             super();
             double size = DIE_SIZE-OUTLINE_WEIGHT;
@@ -55,8 +70,8 @@ public class DieNetUI extends Group {
         this.placeDie(new Node[]{
                 new Outline("Top"),
                 new Outline("North"),
-                new Outline("South"),
                 new Outline("East"),
+                new Outline("South"),
                 new Outline("West"),
                 new Outline("Under")
         });
