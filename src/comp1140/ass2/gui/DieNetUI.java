@@ -25,8 +25,8 @@ public class DieNetUI extends Group {
             super();
             double size = DIE_SIZE-OUTLINE_WEIGHT;
             Rectangle outline = new Rectangle(size, size);
-            outline.setArcHeight(OUTLINE_WEIGHT*3.0);
-            outline.setArcWidth(OUTLINE_WEIGHT*3.0);
+            outline.setArcHeight(OUTLINE_WEIGHT*6.0);
+            outline.setArcWidth(OUTLINE_WEIGHT*6.0);
             outline.setFill(Color.TRANSPARENT);
             outline.setStroke(Color.WHITE);
             outline.setStrokeWidth(OUTLINE_WEIGHT);
@@ -70,16 +70,16 @@ public class DieNetUI extends Group {
         // Die for each face
         Die north = die.deepCopy();
         north.tipTo(Direction.SOUTH);
-        Die south = die.deepCopy();
-        south.tipTo(Direction.NORTH);
         Die east = die.deepCopy();
         east.tipTo(Direction.WEST);
+        Die south = die.deepCopy();
+        south.tipTo(Direction.NORTH);
         Die west = die.deepCopy();
         west.tipTo(Direction.EAST);
         Die bottom = south.deepCopy();
         bottom.tipTo(Direction.NORTH);
 
-        Die[] dice = new Die[]{die, north, south, east, west, bottom};
+        Die[] dice = new Die[]{die, north, east, south, west, bottom};
 
         DieUI[] diceUI = new DieUI[6];
         for (int i = 0; i < 6; i++) {
@@ -90,8 +90,8 @@ public class DieNetUI extends Group {
     }
 
     private void placeDie(Node[] diceNodes) {
-        int[] dx = {0, 0, 0, - SPACING - DIE_SIZE, SPACING + DIE_SIZE, 0};
-        int[] dy = {0, - SPACING - DIE_SIZE, SPACING + DIE_SIZE, 0, 0, (SPACING + DIE_SIZE)*2};
+        int[] dx = {0, 0, SPACING + DIE_SIZE, 0, - SPACING - DIE_SIZE, 0};
+        int[] dy = {0, - SPACING - DIE_SIZE, 0, SPACING + DIE_SIZE, 0, (SPACING + DIE_SIZE)*2};
 
         for (int i = 0; i < 6; i++) {
             diceNodes[i].setTranslateX(CENTRE_X + dx[i]);

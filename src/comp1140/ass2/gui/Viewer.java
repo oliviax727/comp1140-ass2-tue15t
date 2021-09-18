@@ -33,10 +33,9 @@ public class Viewer extends Application {
     private DieNetUI dieNetUI = new DieNetUI();
     private StateTextUI stateTextUI = new StateTextUI();
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this);
-    private Image backgroundImage;
 
     /**
-     * Draw a placement in the window, removing any previously drawn one
+     * Draw a placement in the window, removing any previously drawn one.
      *
      * @param placement A valid placement string
      */
@@ -46,26 +45,41 @@ public class Viewer extends Application {
         updateStateText();
     }
 
+    /**
+     * Refreshes the dice on the board (boardUI) using the Viewer's current state.
+     */
     protected void updateBoard() {
         root.getChildren().remove(boardUI);
-        boardUI = state == null ? new BoardUI() : new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic());
+        if (state == null) boardUI = new BoardUI();
+        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic());
         root.getChildren().add(boardUI);
     }
 
+    /**
+     * Refreshes the state-sensitive text (stateTextUI) on the board using the Viewer's current state.
+     */
     private void updateStateText() {
         root.getChildren().remove(stateTextUI);
         stateTextUI = state == null ? new StateTextUI() : new StateTextUI(state);
         root.getChildren().add(stateTextUI);
     }
 
+    /**
+     * Refreshes dice net base on the current die under the mouse.
+     *
+     * @param die die under the mouse
+     */
     private void updateDieNet(Die die) {
         root.getChildren().remove(dieNetUI);
         dieNetUI = (die == null) ? new DieNetUI() : new DieNetUI(die);
         root.getChildren().add(dieNetUI);
     }
 
-
+    /**
+     * Create background image and add to
+     */
     private void makeSetting() {
+        Image backgroundImage = new Image(getClass().getResource("assets/background.png").toString());
         ImageView backgroundIV = new ImageView(backgroundImage);
         backgroundIV.setFitWidth(933.0);
         backgroundIV.setFitHeight(700.0);
@@ -88,11 +102,10 @@ public class Viewer extends Application {
         primaryStage.setTitle("Cublino Viewer");
         primaryStage.setResizable(false);
 
-        //Load Background, Fonts and CSS
+        //Pre-load fonts and CSS
         String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
         scene.getStylesheets().add(fontURL);
         scene.getStylesheets().add(getClass().getResource("css/viewer.css").toString());
-        backgroundImage = new Image(getClass().getResource("assets/background.png").toString());
 
         // Add elements
         root.getChildren().addAll(setting, controls, boardUI, dieNetUI, stateTextUI);
