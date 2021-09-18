@@ -65,8 +65,6 @@ public class DieNetUI extends Group {
         });
     }
 
-    // TODO, rewrite with loops
-
     DieNetUI(Die die) {
         super();
         empty = false;

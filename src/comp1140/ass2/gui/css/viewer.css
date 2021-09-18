@@ -5,3 +5,8 @@
 .button:hover {
     -fx-font-style: normal;
 }
+
+.text-input:error {
+    -fx-border-color: red;
+    -fx-border-radius: 2;
+}

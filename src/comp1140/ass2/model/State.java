@@ -290,10 +290,10 @@ public class State {
      */
     public String toEncoding() {
         char first = isPur?'P':'C';
-        if (currentTurn == WHITE_TURN) first = (char)(first + 32);
+        System.out.println(currentTurn);
+        if (currentTurn == BLACK_TURN) first = (char)(first + 32);
         return first + board.toEncoding();
     }
-
 
     @Override
     public String toString() {

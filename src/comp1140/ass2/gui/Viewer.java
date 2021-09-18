@@ -2,6 +2,7 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
 import javafx.application.Application;
+import javafx.css.PseudoClass;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -31,10 +32,11 @@ public class Viewer extends Application {
     private static final String URI_BASE = "assets/";
 
     private final Group root = new Group();
+    private final Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
     private final Group controls = new Group();
     private final Group setting = new Group();
     private TextField textField;
-    private State state = new State("Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6");
+    private State state = new State("pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6");
     private BoardUI boardUI = new BoardUI();
     private DieNetUI dieNetUI = new DieNetUI();
     private StateTextUI stateTextUI = new StateTextUI();
@@ -87,22 +89,27 @@ public class Viewer extends Application {
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
-        textField = new TextField(state.toEncoding());
-        textField.deselect();
+        String encoding = state.toEncoding();
+        textField = new TextField(encoding);
+        textField.positionCaret(encoding.length());
         textField.setPrefWidth(470);
+        textField.setPrefHeight(38);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
         textField.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
                 makePlacement(textField.getText());
-                textField.clear();
             }
+        });
+        textField.textProperty().addListener(event -> {
+            String placement = textField.getText();
+            boolean bad = !State.isValid(placement) && !placement.equals("");
+            textField.pseudoClassStateChanged(PseudoClass.getPseudoClass("error"), bad);
         });
 
         Button refresh = new Button("Refresh");
         refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
         refresh.setOnAction(actionEvent -> {
             makePlacement(textField.getText());
-            textField.clear();
         });
 
         HBox hb = new HBox();
@@ -123,24 +130,16 @@ public class Viewer extends Application {
         primaryStage.setTitle("Cublino Viewer");
         primaryStage.setResizable(false);
 
-        Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
-
-        //Load assets
+        //Load Background, Fonts and CSS
         scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;0:900;");
-        scene.getStylesheets().add(getClass().getResource("assets/button.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("css/viewer.css").toExternalForm());
         backgroundImage = new Image(getClass().getResource(URI_BASE+"/background.png").toString());
-        // TODO declare assets and wood texture
+
         // TODO If fontts don't load make it say, please connect to internet.
         // or fix local font loading!
 
-        // pWa1va7Wb1vb7Wc1vc7Wd1vd7We1ve7Wf1vf7Wg1vg7
-        // Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6
-        // TODO invalid states, error message
-
-
         root.getChildren().addAll(setting, controls, boardUI, dieNetUI, stateTextUI);
 
-        makeControls();
         makeSetting();
         updateBoard();
         updateStateText();
@@ -149,12 +148,16 @@ public class Viewer extends Application {
             Die dieUnderMouse = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
             updateDieNet(dieUnderMouse);
         });
+        scene.setOnMouseClicked(mouseEvent -> {
+
+        });
 
         //makePlacement();
 
 
         primaryStage.setScene(scene);
         primaryStage.show();
+        makeControls();
     }
 
 
