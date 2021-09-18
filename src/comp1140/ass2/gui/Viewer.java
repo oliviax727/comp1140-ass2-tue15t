@@ -34,7 +34,7 @@ public class Viewer extends Application {
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     /* Viewer state */
-    protected State state = new State("CGb1La2Jd2Te2Lf2pg4Uc5ie6va7bd7vf7"); // Example placement
+    protected State state = new State("CGb1Sg1La2Ac2Te2Dc3Jg3gc5cg5qb6bc7bd7ve7vf7"); // Example placement
 
     /**
      * Draw a placement in the window, removing any previously drawn one.
