@@ -8,18 +8,18 @@ declaration: >-
 # be 100 or 99 (33/33/33 is fine).  (Remove entries if you have fewer than three
 # members).  
 contributions:
-  - uid: 
-    contribution: 
-  - uid:
-    contribution:
-  - uid:
-    contribution:
+  - uid: u7286774
+    contribution: 33
+  - uid: u7280249
+    contribution: 33
+  - uid: u6867384
+    contribution: 33
 
 # Sign *your* name and uids here. (Remove entries if you have fewer
 # than three members)
 signatures:
-  - name:
-    uid:
+  - name: Andrew Kerr
+    uid: u7286772
   - name:
     uid:
   - name:

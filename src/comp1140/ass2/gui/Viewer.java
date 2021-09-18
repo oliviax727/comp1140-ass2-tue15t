@@ -140,18 +140,6 @@ public class Viewer extends Application {
 
         root.getChildren().addAll(setting, controls, boardUI, dieNetUI, stateTextUI);
 
-
-
-//        viewMode.setStyle(
-//                "-fx-alignment: center-right;" +
-//                "-fx-font-family: Nunito; " +
-//                "-fx-font-size: 19; -fx-font-weight: 400; " +
-//                "-fx-background-color: blue; " +
-//                "-fx-text-fill: white;"
-//        );
-        //viewMode
-
-
         makeControls();
         makeSetting();
         updateBoard();
