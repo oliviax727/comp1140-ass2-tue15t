@@ -56,6 +56,7 @@ public class Viewer extends Application {
             return true;
         }
         //TODO default state?        state = ????
+        state = null;
         updateBoard(new BoardUI());
         return false;
     }
@@ -126,6 +127,7 @@ public class Viewer extends Application {
 
         // pWa1va7Wb1vb7Wc1vc7Wd1vd7We1ve7Wf1vf7Wg1vg7
         // Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6
+        // TODO, why is Pva1sd1 invalid?
 
         //boardUI = new BoardUI(Board.initialBoard(), BOARD_X, BOARD_Y);
 
