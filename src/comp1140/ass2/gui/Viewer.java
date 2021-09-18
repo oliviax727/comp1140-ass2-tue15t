@@ -13,6 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import comp1140.ass2.model.Player;
 
@@ -40,6 +41,7 @@ public class Viewer extends Application {
     private State state = null;
     private BoardUI boardUI = new BoardUI();
     private DieNetUI dieNetUI = new DieNetUI();
+    private StateTextUI stateTextUI = new StateTextUI();
     private Image backgroundImage;
 
     /**
@@ -50,21 +52,22 @@ public class Viewer extends Application {
      */
     boolean makePlacement(String placement) {
         boolean valid = State.isValid(placement);
-        if (valid) {
-            state = new State(placement);
-            updateBoard(new BoardUI(state.getBoard(), BOARD_X, BOARD_Y));
-            return true;
-        }
-        //TODO default state?        state = ????
-        state = null;
-        updateBoard(new BoardUI());
-        return false;
+        state = valid ? new State(placement) : null;
+        updateBoard();
+        updateStateText();
+        return valid;
     }
 
-    void updateBoard(BoardUI newBoardUI) {
+    void updateBoard() {
         root.getChildren().remove(boardUI);
-        boardUI = newBoardUI;
+        boardUI = state == null ? new BoardUI() : new BoardUI(state.getBoard(), BOARD_X, BOARD_Y);
         root.getChildren().add(boardUI);
+    }
+
+    void updateStateText() {
+        root.getChildren().remove(stateTextUI);
+        stateTextUI = state == null ? new StateTextUI() : new StateTextUI(state);
+        root.getChildren().add(stateTextUI);
     }
 
     private void updateDieNet(Die die) {
@@ -121,28 +124,26 @@ public class Viewer extends Application {
         Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
 
         //Load assets
-        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,400;1,700;");
+        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;");
         backgroundImage = new Image(Viewer.class.getResource(URI_BASE+"/background.png").toString());
         // TODO declare assets and wood texture
 
         // pWa1va7Wb1vb7Wc1vc7Wd1vd7We1ve7Wf1vf7Wg1vg7
         // Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6
-        // TODO, why is Pva1sd1 invalid?
+        // TODO invalid states, error message
 
-        //boardUI = new BoardUI(Board.initialBoard(), BOARD_X, BOARD_Y);
 
-        root.getChildren().add(setting);
-        root.getChildren().add(controls);
-        root.getChildren().add(boardUI);
-        root.getChildren().add(dieNetUI);
+        root.getChildren().addAll(setting, controls, boardUI, dieNetUI, stateTextUI);
+        root.getChildren().add(new PanelHeadingUI("View", 120));
 
         makeControls();
         makeSetting();
 
         scene.setOnMouseMoved(mouseEvent -> {
-            //System.out.println("hey "+mouseEvent.getSceneX()+" "+mouseEvent.getSceneY());
+            // System.out.println("hey "+mouseEvent.getSceneX()+" "+mouseEvent.getSceneY());
             Die die = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
             updateDieNet(die);
+
         });
 
 //        DieUI die = new DieUI(new Die(Player.BLACK), true);

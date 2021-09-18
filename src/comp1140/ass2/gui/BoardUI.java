@@ -23,6 +23,7 @@ public class BoardUI extends Group {
     // Includes all dice and viewed dice
     BoardUI (Board board, int BOARD_X, int BOARD_Y) {
         super();
+        if (board == null) return;
         //Rectangle hitbox = new Rectangle(0,0,580, 550);
         //hitbox.setOpacity(0);
         //this.getChildren().add(hitbox);

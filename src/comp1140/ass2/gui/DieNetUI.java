@@ -13,11 +13,13 @@ import java.awt.*;
 
 public class DieNetUI extends Group {
     public boolean empty;
-    private static final int DIE_SIZE = 60;
+    private static final int DIE_SIZE = 55;
     private static final int CENTRE_X = 750;
-    private static final int CENTRE_Y = 362;
-    private static final int SPACING = 5;
-    private static final int OUTLINE_WEIGHT = 5;
+    private static final int CENTRE_Y = 370;
+    private static final int SPACING = 8;
+    private static final int OUTLINE_WEIGHT = 3;
+
+    private final PanelHeadingUI heading = new PanelHeadingUI("Dice Net", 220);
 
 
     class Outline extends Group {
@@ -51,6 +53,7 @@ public class DieNetUI extends Group {
     DieNetUI() {
         super();
         empty = true;
+        getChildren().add(heading);
 
         this.placeDie(
                 new Outline("Top"),
@@ -67,6 +70,8 @@ public class DieNetUI extends Group {
     DieNetUI(Die die) {
         super();
         empty = false;
+        getChildren().add(heading);
+
         // Die for each face
         Die north = die.deepCopy();
         north.tipTo(Direction.SOUTH);

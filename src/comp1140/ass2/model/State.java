@@ -12,7 +12,7 @@ public class State {
 
     private Board board; // Game board
     private Turn currentTurn; // Current turn
-    private final boolean isPur; // Is the game Cublino Pur or Contra?
+    public final boolean isPur; // Is the game Cublino Pur or Contra?
     private boolean isFirstStep; // Is it the first step?
 
     /**
@@ -261,9 +261,7 @@ public class State {
         if (isPur)
             return whiteEndDice.size() == 7 || blackEndDice.size() == 7;
         else
-            throw new UnsupportedOperationException(
-                    "The isGameOver does not yet support the Contra variant."
-            );
+            return whiteEndDice.size() > 0 || blackEndDice.size() > 0;
     }
 
     /**
@@ -295,6 +293,7 @@ public class State {
         if (currentTurn == WHITE_TURN) first = (char)(first + 32);
         return first + board.toEncoding();
     }
+
 
     @Override
     public String toString() {

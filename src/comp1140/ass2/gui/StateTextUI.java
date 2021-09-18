@@ -1,0 +1,45 @@
+package comp1140.ass2.gui;
+
+import comp1140.ass2.model.State;
+import comp1140.ass2.model.Turn;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
+import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
+
+public class StateTextUI extends Group {
+    private final int TURN_Y_POSITION = 170;
+
+    private final PanelHeadingUI turnHeading = new PanelHeadingUI("Turn", TURN_Y_POSITION);
+    private final PanelTextUI turnText;
+
+    StateTextUI() {
+        super();
+
+        turnText = new PanelTextUI("none", TURN_Y_POSITION-2);
+        getChildren().addAll(turnHeading, turnText);
+    }
+
+    StateTextUI(State state) {
+        super();
+
+        Label gameModeText = new Label(state.isPur?"Pur":"Contra");
+        gameModeText.setPrefWidth(100);
+        gameModeText.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200; -fx-font-style: italic;");
+        gameModeText.setTextFill(Color.WHITE);
+        gameModeText.setLayoutX(760);
+        gameModeText.setLayoutY(90);
+        gameModeText.setAlignment(Pos.CENTER);
+
+        String curTurn = "";
+        switch (state.getCurrentTurn()) {
+            case WHITE_TURN -> curTurn = "White (Player 1)";
+            case BLACK_TURN -> curTurn = "Black (Player 2)";
+            case GAMEOVER   -> curTurn = "Game Over";
+        }
+
+        turnText = new PanelTextUI(curTurn, TURN_Y_POSITION-2);
+
+        getChildren().addAll(gameModeText, turnHeading, turnText);
+    }
+}
