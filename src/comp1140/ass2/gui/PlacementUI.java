@@ -23,8 +23,8 @@ public class PlacementUI extends HBox {
         });
         textField.textProperty().addListener(event -> {
             String placement = textField.getText();
-            boolean bad = !State.isValid(placement) && !placement.equals("");
-            textField.pseudoClassStateChanged(PseudoClass.getPseudoClass("error"), bad);
+            boolean invalid = !State.isValid(placement) && !placement.equals("");
+            textField.pseudoClassStateChanged(PseudoClass.getPseudoClass("error"), invalid);
         });
 
         Button refresh = new Button("Refresh");
@@ -34,7 +34,8 @@ public class PlacementUI extends HBox {
         getChildren().addAll(textField, refresh);
         setSpacing(30);
         setLayoutX(260);
-        setLayoutY(700 - 90);
+        setLayoutY(602);
+        setPrefHeight(50);
         setAlignment(Pos.CENTER);
     }
 }

@@ -10,29 +10,31 @@ import javafx.stage.Stage;
 
 /**
  * A very simple viewer for piece placements in the Cublino game.
- * <p>
+ *
  * NOTE: This class is separate from your main game class.  This
  * class does not play a game, it just illustrates various piece
  * placements.
  */
 public class Viewer extends Application {
 
-    /* viewer size */
+    /* Viewer dimensions */
     private static final int VIEWER_WIDTH = 933;
     private static final int VIEWER_HEIGHT = 700;
     private static final int BOARD_X = 60;
     private static final int BOARD_Y = 40;
 
-    /* */
+    /* Viewer visual objects */
     private final Group root = new Group();
     private final Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
-    private final Group controls = new Group();
-    private final Group setting = new Group();
-    protected State state = new State("CGb1La2Jd2Te2Lf2pg4Uc5ie6va7bd7vf7");
-    private BoardUI boardUI = new BoardUI();
+    private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
+    private final Group setting = new Group();  // Background elements
+    private BoardUI boardUI = new BoardUI(); //
     private DieNetUI dieNetUI = new DieNetUI();
     private StateTextUI stateTextUI = new StateTextUI();
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this);
+
+    /* Viewer state */
+    protected State state = new State("CGb1La2Jd2Te2Lf2pg4Uc5ie6va7bd7vf7"); // Example placement
 
     /**
      * Draw a placement in the window, removing any previously drawn one.
@@ -97,6 +99,7 @@ public class Viewer extends Application {
     }
 
 
+
     @Override
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Cublino Viewer");
@@ -131,7 +134,4 @@ public class Viewer extends Application {
         // Deselects placement textfield
         root.requestFocus();
     }
-
-
-
 }

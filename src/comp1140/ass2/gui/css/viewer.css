@@ -9,4 +9,5 @@
 .text-input:error {
     -fx-border-color: red;
     -fx-border-radius: 2;
+    -fx-border-width: 2;
 }
