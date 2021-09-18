@@ -2,16 +2,10 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
 import javafx.application.Application;
-import javafx.css.PseudoClass;
-import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
-import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 /**
@@ -29,42 +23,35 @@ public class Viewer extends Application {
     private static final int BOARD_X = 60;
     private static final int BOARD_Y = 40;
 
-    private static final String URI_BASE = "assets/";
-
     private final Group root = new Group();
     private final Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
     private final Group controls = new Group();
     private final Group setting = new Group();
-    private TextField textField;
-    private State state = new State("Pva1sd1ae1Oa2pd2Ie2be3ia4Td4Og4cd5Re5Aa6Le6");
+    protected State state = new State("CGb1La2Jd2Te2Lf2pg4Uc5ie6va7bd7vf7");
     private BoardUI boardUI = new BoardUI();
     private DieNetUI dieNetUI = new DieNetUI();
     private StateTextUI stateTextUI = new StateTextUI();
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this);
     private Image backgroundImage;
-    //private boolean isViewClassic = true;
 
     /**
      * Draw a placement in the window, removing any previously drawn one
      *
      * @param placement A valid placement string
-     * @return Whether placement is valid.
      */
-    boolean makePlacement(String placement) {
-        boolean valid = State.isValid(placement);
-        state = valid ? new State(placement) : null;
+    protected void makePlacement(String placement) {
+        state = State.isValid(placement) ? new State(placement) : null;
         updateBoard();
         updateStateText();
-        return valid;
     }
 
-    void updateBoard() {
+    protected void updateBoard() {
         root.getChildren().remove(boardUI);
         boardUI = state == null ? new BoardUI() : new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic());
         root.getChildren().add(boardUI);
     }
 
-    void updateStateText() {
+    private void updateStateText() {
         root.getChildren().remove(stateTextUI);
         stateTextUI = state == null ? new StateTextUI() : new StateTextUI(state);
         root.getChildren().add(stateTextUI);
@@ -89,75 +76,47 @@ public class Viewer extends Application {
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
-        textField = new TextField(state.toEncoding());
-        textField.setPrefWidth(470);
-        textField.setPrefHeight(38);
-        textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;"); //-fx-font-size: 16;
-        textField.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ENTER) {
-                makePlacement(textField.getText());
-            }
-        });
-        textField.textProperty().addListener(event -> {
-            String placement = textField.getText();
-            boolean bad = !State.isValid(placement) && !placement.equals("");
-            textField.pseudoClassStateChanged(PseudoClass.getPseudoClass("error"), bad);
-        });
-
-        Button refresh = new Button("Refresh");
-        refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
-        refresh.setOnAction(actionEvent -> {
-            makePlacement(textField.getText());
-        });
-
-        HBox hb = new HBox();
-        hb.getChildren().addAll(textField, refresh);
-        hb.setSpacing(30);
-        hb.setLayoutX(260);
-        hb.setLayoutY(VIEWER_HEIGHT - 90);
-        hb.setAlignment(Pos.CENTER);
-        controls.getChildren().add(hb);
-
+        controls.getChildren().add(new PlacementUI(this));
         controls.getChildren().add(viewModeButton);
         controls.getChildren().add(new PanelHeadingUI("View Mode", 125));
     }
 
 
     @Override
-    public void start(Stage primaryStage) throws Exception {
+    public void start(Stage primaryStage) {
         primaryStage.setTitle("Cublino Viewer");
         primaryStage.setResizable(false);
 
         //Load Background, Fonts and CSS
-        scene.getStylesheets().add("https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;0:900;");
-        scene.getStylesheets().add(getClass().getResource("css/viewer.css").toExternalForm());
-        backgroundImage = new Image(getClass().getResource(URI_BASE+"/background.png").toString());
+        String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
+        scene.getStylesheets().add(fontURL);
+        scene.getStylesheets().add(getClass().getResource("css/viewer.css").toString());
+        backgroundImage = new Image(getClass().getResource("assets/background.png").toString());
 
-        // TODO If fontts don't load make it say, please connect to internet.
-        // or fix local font loading!
-
+        // Add elements
         root.getChildren().addAll(setting, controls, boardUI, dieNetUI, stateTextUI);
 
+        // Set-up scene
         makeSetting();
         updateBoard();
         updateStateText();
         makeControls();
 
+        // Updates the net for the dice under the cursor.
         scene.setOnMouseMoved(mouseEvent -> {
             Die dieUnderMouse = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
             updateDieNet(dieUnderMouse);
         });
 
-        scene.setOnMouseClicked(mouseEvent -> {
+        // Deselects placement textfield when clicking elsewhere
+        scene.setOnMousePressed(mouseEvent -> {
             root.requestFocus();
         });
 
-
-        //makePlacement();
-
-
         primaryStage.setScene(scene);
         primaryStage.show();
+
+        // Deselects placement textfield
         root.requestFocus();
     }
 
