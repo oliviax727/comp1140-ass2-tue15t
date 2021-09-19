@@ -29,7 +29,8 @@ public class DieNetUI extends Group {
     private final PanelHeadingUI heading = new PanelHeadingUI("Dice Net", 220);
 
     /**
-     * Class for the default net skeleton outlines
+     * Class for the default net skeleton outlines.
+     * These are the images that are shown when no die is being considered.
      */
     private static class Outline extends Group {
         /**
