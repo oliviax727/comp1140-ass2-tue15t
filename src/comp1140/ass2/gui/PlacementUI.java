@@ -25,10 +25,12 @@ public class PlacementUI extends HBox {
         textField.setPrefWidth(470);
         textField.setPrefHeight(38);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;");
+
         // Make placement on if ENTER key is pressed.
         textField.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) viewer.makePlacement(textField.getText());
         });
+
         // Give red border to notify that the placement is invalid (see viewer.css)
         textField.textProperty().addListener(event -> {
             String placement = textField.getText();
