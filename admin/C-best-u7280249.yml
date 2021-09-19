@@ -29,15 +29,12 @@ declaration: >-
 
 # I wish to submit the following classes as entirely my own (remove this if
 # you want to just submit methods):
-class:
-   - name: Model.Die
-      url: https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/Die.java
 
 # I wish to submit the following methods as entirely my own (remove this if
 # you want to just submit classes):
 method:
-   - name: Model.Die (Constructor)
-      url: https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/Die.java#L77-119
+   - Model.Die (Constructor)
+   - https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/Die.java#L77-119
 
 # sign *your* name and uid here
 name: Olivia Walters
