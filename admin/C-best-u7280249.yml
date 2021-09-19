@@ -18,9 +18,6 @@ declaration: >-
 #
 # Add as many "name+comment" entries as necessary
 # (or remove it altogether if you haven't collaborated with anyone)
-collaboration:
-  - name:
-    comment: >-
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
@@ -29,23 +26,19 @@ collaboration:
 #
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
-code:
-  - comment:
-    url:
-    licence:
 
 # I wish to submit the following classes as entirely my own (remove this if
 # you want to just submit methods):
 class:
-   - 
-   - 
+   - name: Model.Die
+      url: https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/Die.java
 
 # I wish to submit the following methods as entirely my own (remove this if
 # you want to just submit classes):
 method:
-   - 
-   - 
+   - name: Model.Die (Constructor)
+      url: https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/Die.java#L77-119
 
 # sign *your* name and uid here
-name:
-uid:
+name: Olivia Walters
+uid: u7280249
