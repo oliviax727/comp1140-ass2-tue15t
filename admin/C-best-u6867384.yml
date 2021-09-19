@@ -29,17 +29,22 @@ declaration: >-
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
 
-# BEST CODE (PLEASE READ DESCRIPTION BELOW)
-#   The following section outlines what I believe to be my best code. I have
-#   listed the State.isValid method and all of its dependencies which I wrote.
-#   I am most proud of this code because
-
 # I wish to submit the following methods as entirely my own (remove this if
 # you want to just submit classes):
 method:
-   - State.isValid
-   - State.isWellFormed
-   - State
+   - State.isValid (https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/State.java#L168-196)
+   - State.isWellFormed (https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/State.java#L142-146)
+   - State.isValidGameType (https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/State.java#L117-119)
+   - State.isDieWellFormed (https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/State.java#L142-146)
+   - Board.getDiceFor (https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/Board.java#L102-114)
+   - Board.getEndDiceFor (https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/master/src/comp1140/ass2/model/Board.java#L122-133)
+
+# BEST CODE (PLEASE READ DESCRIPTION BELOW)
+#   The above section outlines what I believe to be my best code. I have
+#   listed the State.isValid method and all of its dependencies which I wrote.
+#   I am most proud of this code because of its modularity and the way that each
+#   method is inherently clear what it does and isn't too complicated, despite
+#   the functions achieving a complex task as a whole.
 
 # sign *your* name and uid here
 name: Zack Noyes
