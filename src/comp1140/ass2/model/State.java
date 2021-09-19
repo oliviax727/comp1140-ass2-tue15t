@@ -246,7 +246,7 @@ public class State {
             return true;
         } else
             throw new UnsupportedOperationException(
-                    "The isGameOver does not yet support the Contra variant."
+                    "isStepValid does not yet support the Contra variant."
             );
     }
 
