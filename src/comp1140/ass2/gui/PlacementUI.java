@@ -41,6 +41,7 @@ public class PlacementUI extends HBox {
         // Refresh button
         Button refresh = new Button("Refresh");
         refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
+
         // Make placement on if button is pressed.
         refresh.setOnAction(actionEvent -> viewer.makePlacement(textField.getText()));
 
