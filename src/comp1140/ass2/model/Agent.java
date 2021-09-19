@@ -55,7 +55,4 @@ public class Agent {
         return new Agent(player, MoveMaker.BASIC_AI, "AI "+player.toString());
     }
 
-    public static Agent defaultPlayer(Player player) {
-        return new Agent(player, MoveMaker.DEF_PLAYER, player.toString());
-    }
 }
