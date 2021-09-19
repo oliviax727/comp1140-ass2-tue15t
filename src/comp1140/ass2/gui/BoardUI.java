@@ -1,10 +1,10 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.model.Board;
-import comp1140.ass2.model.Die;
-import comp1140.ass2.model.Location;
+import comp1140.ass2.ai.MoveMaker;
+import comp1140.ass2.model.*;
 import javafx.scene.Group;
-import javafx.scene.Node;
+
+import java.util.function.Consumer;
 
 /**
  * Group for the dice on the board. However, this does not render the 'board' itself,
@@ -23,7 +23,7 @@ public class BoardUI extends Group {
     }
 
     // Includes all dice and viewed dice
-    BoardUI (Board board, int BOARD_X, int BOARD_Y, boolean isViewClassic) {
+    BoardUI (Board board, int BOARD_X, int BOARD_Y, boolean isViewClassic, UIDelegate UIDelegate) {
         super();
         if (board == null) return;
 
@@ -37,7 +37,7 @@ public class BoardUI extends Group {
                 if (die == null) continue;
 
                 // Create DieUI for position
-                DieUI dieUI = new DieUI(die, true, DIE_SIZE, isViewClassic);
+                DieUI dieUI = new DieUI(die, UIDelegate, true, DIE_SIZE, isViewClassic);
 
                 // Position dice
                 double xPos = BOARD_EDGE + HOLE_SIZE/2.0 + x*(HOLE_SIZE+HOLE_SPACING)+BOARD_X;
@@ -49,26 +49,4 @@ public class BoardUI extends Group {
         }
     }
 
-
-    /**
-     * Gets the die on the board at a given position on the window.
-     *
-     * @param x mouse x-position
-     * @param y mouse y-position
-     * @return die at position, or otherwise null
-     */
-    Die getDieAt(double x, double y) {
-        // Loop through die on board
-        for (Node dieUI: this.getChildren()) {
-            // Coordinates of die
-            double dieX = dieUI.getTranslateX();
-            double dieY = dieUI.getTranslateY();
-
-            // Check whether die intersects
-            if (Math.max(Math.abs(dieX-x), Math.abs(dieY-y)) < DIE_SIZE/2.0) {
-                return ((DieUI) dieUI).getDie();
-            }
-        }
-        return null;
-    }
 }

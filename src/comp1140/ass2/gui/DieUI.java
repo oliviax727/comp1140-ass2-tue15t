@@ -19,18 +19,21 @@ import javafx.scene.paint.Color;
  */
 public class DieUI extends Group {
     private final Die die;
+    private final UIDelegate delegate;
 
     /**
      * Constructs new DieUI node
      *
      * @param die Die that the DieUI is based upon
+     * @param delegate the net group that the die should be drawn on when it is hovered over
      * @param shadow Whether the DieUI should have a drop-shadow
      * @param size Side-length of the die
      * @param isViewClassic Whether the style should be classic (opposed to 123456)
      */
-    DieUI (Die die, boolean shadow, double size, boolean isViewClassic) {
+    DieUI (Die die, UIDelegate delegate, boolean shadow, double size, boolean isViewClassic) {
         super();
         this.die = die;
+        this.delegate = delegate;
 
         // Dice image
         ImageView baseIV = new ImageView(getAsset(die, isViewClassic));
@@ -79,18 +82,22 @@ public class DieUI extends Group {
             }
 
         }
-    }
 
-    /**
-     * @return Associated die
-     */
-    public Die getDie() {
-        return die;
+        // Handle the event of being hovered into and out of
+        if (delegate != null) {
+            setOnMouseEntered(e -> delegate.enteredDie(die));
+            setOnMouseExited(e -> delegate.exitedDie());
+        }
+
     }
 
     /**
      * Returns associated image URL of a die.
+     * Note that if isViewClassic is false, then the numbers need to be drawn
+     * onto the die face elsewhere. This just returns a blank background.
      *
+     * @param die the die to draw
+     * @param isViewClassic true if the view should be classic, false otherwise
      * @return Asset URL from the colour, top digit, and orientation type
      */
     private String getAsset(Die die, boolean isViewClassic) {

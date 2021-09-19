@@ -53,11 +53,10 @@ assets:
     licence: http://creativecommons.org/licenses/by/4.0/
 
 # Sign *your* name and uids here. (Remove entries if you have fewer
-# than three members.)
+# than three members.) TODO Olivia fill this in
+# TODO figure out why this isn't passing the compliance check...
 signatures:
   - name: Andrew Kerr
     uid: u7286774
-  - name:
-    uid:
-  - name:
-    uid:
+  - name: Zack Noyes
+    uid: u6867384

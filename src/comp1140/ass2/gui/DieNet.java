@@ -15,7 +15,7 @@ import javafx.scene.control.Label;
  * - the DieUI objects of the net
  * - the heading for the dice net
  */
-public class DieNetUI extends Group {
+public class DieNet extends Group {
     public boolean empty; // Is the net empty, i.e. no dice is being displayed
 
     /* Dimensions */
@@ -26,10 +26,11 @@ public class DieNetUI extends Group {
     private static final int OUTLINE_WEIGHT = 3;
 
     // Heading for the Dice Net
-    private final PanelHeadingUI heading = new PanelHeadingUI("Dice Net", 220);
+    private final PanelHeadingLabel heading = new PanelHeadingLabel("Dice Net", 220);
 
     /**
-     * Class for the default net skeleton outlines
+     * Class for the default net skeleton outlines.
+     * These are the images that are shown when no die is being considered.
      */
     private static class Outline extends Group {
         /**
@@ -63,9 +64,9 @@ public class DieNetUI extends Group {
 
 
     /**
-     * Constructor for DieNetUI for when no die is selected
+     * Constructor for DieNet for when no die is selected
      */
-    DieNetUI() {
+    DieNet() {
         super();
         empty = true;
         getChildren().add(heading);
@@ -81,10 +82,10 @@ public class DieNetUI extends Group {
     }
 
     /**
-     * Constructor for DieNetUI given a selected die
+     * Constructor for DieNet given a selected die
      * @param die The dice which the mouse is hovering over
      */
-    DieNetUI(Die die) {
+    DieNet(Die die) {
         super();
         empty = false;
         getChildren().add(heading);
@@ -107,7 +108,7 @@ public class DieNetUI extends Group {
         // Convert to Die objects to DieUI
         DieUI[] diceUI = new DieUI[6];
         for (int i = 0; i < 6; i++) {
-            diceUI[i] = new DieUI(dice[i], false, DIE_SIZE, true);
+            diceUI[i] = new DieUI(dice[i], null, false, DIE_SIZE, true);
         }
 
         placeDie(diceUI);

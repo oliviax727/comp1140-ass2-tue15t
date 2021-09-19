@@ -15,7 +15,7 @@ import javafx.stage.Stage;
  * class does not play a game, it just illustrates various piece
  * placements.
  */
-public class Viewer extends Application {
+public class Viewer extends Application implements UIDelegate {
 
     /* Viewer dimensions */
     private static final int VIEWER_WIDTH = 933;
@@ -29,12 +29,46 @@ public class Viewer extends Application {
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
     private BoardUI boardUI = new BoardUI(); // Contains dice on board
-    private DieNetUI dieNetUI = new DieNetUI(); // Dice net on panel
-    private StateTextUI stateTextUI = new StateTextUI(); // Group of text that is state-sensitive.
+    private DieNet dieNet = new DieNet(); // Dice net on panel
+    private StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     /* Viewer state */
     protected State state = new State("CGb1Sg1La2Ac2Te2Dc3Jg3gc5cg5qb6bc7bd7ve7vf7"); // Example placement
+
+    /**
+     * Start method for this Viewer application.
+     *
+     * @param primaryStage Stage (window)
+     */
+    @Override
+    public void start(Stage primaryStage) {
+        primaryStage.setTitle("Cublino Viewer");
+        primaryStage.setResizable(false);
+
+        //Pre-load fonts and CSS
+        String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
+        scene.getStylesheets().add(fontURL);
+        scene.getStylesheets().add(getClass().getResource("css/viewer.css").toString());
+
+        // Add elements
+        root.getChildren().addAll(setting, controls, boardUI, dieNet, stateText);
+
+        // Set-up scene
+        makeSetting();
+        updateBoard();
+        updateStateText();
+        makeControls();
+
+        // Deselects placement textfield when clicking elsewhere
+        scene.setOnMousePressed(mouseEvent -> root.requestFocus());
+
+        primaryStage.setScene(scene);
+        primaryStage.show();
+
+        // Deselects placement textfield
+        root.requestFocus();
+    }
 
     /**
      * Draw a placement in the window, removing any previously drawn one.
@@ -50,31 +84,20 @@ public class Viewer extends Application {
     /**
      * Refreshes the dice on the board (boardUI) using the Viewer's current state.
      */
-    protected void updateBoard() {
+    public void updateBoard() {
         root.getChildren().remove(boardUI);
         if (state == null) boardUI = new BoardUI();
-        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic());
+        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic(), this);
         root.getChildren().add(boardUI);
     }
 
     /**
-     * Refreshes the state-sensitive text (stateTextUI) on the board using the Viewer's current state.
+     * Refreshes the state-sensitive text (stateText) on the board using the Viewer's current state.
      */
     private void updateStateText() {
-        root.getChildren().remove(stateTextUI);
-        stateTextUI = state == null ? new StateTextUI() : new StateTextUI(state);
-        root.getChildren().add(stateTextUI);
-    }
-
-    /**
-     * Refreshes dice net base on the current die under the mouse.
-     *
-     * @param die die under the mouse
-     */
-    private void updateDieNet(Die die) {
-        root.getChildren().remove(dieNetUI);
-        dieNetUI = (die == null) ? new DieNetUI() : new DieNetUI(die);
-        root.getChildren().add(dieNetUI);
+        root.getChildren().remove(stateText);
+        stateText = state == null ? new StateText() : new StateText(state);
+        root.getChildren().add(stateText);
     }
 
     /**
@@ -93,49 +116,28 @@ public class Viewer extends Application {
      * Create a basic text field for input and a refresh button.
      */
     private void makeControls() {
-        controls.getChildren().add(new PlacementUI(this));
+        controls.getChildren().add(new PlacementBox(this));
         controls.getChildren().add(viewModeButton);
-        controls.getChildren().add(new PanelHeadingUI("View Mode", 125));
+        controls.getChildren().add(new PanelHeadingLabel("View Mode", 125));
     }
 
-
     /**
-     * Start method for this Viewer application.
+     * Handles a die being hovered over. Displays the net of this die in the
+     * relevant UI element.
      *
-     * @param primaryStage Stage (window)
+     * @param die die under the mouse
      */
     @Override
-    public void start(Stage primaryStage) {
-        primaryStage.setTitle("Cublino Viewer");
-        primaryStage.setResizable(false);
+    public void enteredDie(Die die) {
+        root.getChildren().remove(dieNet);
+        dieNet = new DieNet(die);
+        root.getChildren().add(dieNet);
+    }
 
-        //Pre-load fonts and CSS
-        String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
-        scene.getStylesheets().add(fontURL);
-        scene.getStylesheets().add(getClass().getResource("css/viewer.css").toString());
-
-        // Add elements
-        root.getChildren().addAll(setting, controls, boardUI, dieNetUI, stateTextUI);
-
-        // Set-up scene
-        makeSetting();
-        updateBoard();
-        updateStateText();
-        makeControls();
-
-        // Updates the net for the dice under the cursor.
-        scene.setOnMouseMoved(mouseEvent -> {
-            Die dieUnderMouse = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
-            updateDieNet(dieUnderMouse);
-        });
-
-        // Deselects placement textfield when clicking elsewhere
-        scene.setOnMousePressed(mouseEvent -> root.requestFocus());
-
-        primaryStage.setScene(scene);
-        primaryStage.show();
-
-        // Deselects placement textfield
-        root.requestFocus();
+    @Override
+    public void exitedDie() {
+        root.getChildren().remove(dieNet);
+        dieNet = new DieNet();
+        root.getChildren().add(dieNet);
     }
 }

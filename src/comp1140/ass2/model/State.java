@@ -271,12 +271,9 @@ public class State {
         assert isGameOver();
 
         if (isPur) {
-            if (board.getScore(WHITE) > board.getScore(BLACK))
-                return Result.WHITE_WIN;
-            else if (board.getScore(BLACK) > board.getScore(WHITE))
-                return Result.BLACK_WIN;
-            else
-                return Result.DRAW;
+            if (board.getScore(WHITE) > board.getScore(BLACK)) return Result.WHITE_WIN;
+            else if (board.getScore(BLACK) > board.getScore(WHITE)) return Result.BLACK_WIN;
+            else return Result.DRAW;
         } else
             throw new UnsupportedOperationException(
                     "The getResult does not yet support the Contra variant."

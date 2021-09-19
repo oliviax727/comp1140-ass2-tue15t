@@ -7,13 +7,13 @@ import javafx.scene.paint.Color;
 /**
  * Generic label for right-aligned text on right panel. (e.g. for the current turn).
  */
-public class PanelTextUI extends Label {
+public class PanelDataLabel extends Label {
     /**
-     * Constructs new PanelTextUI
+     * Constructs new PanelDataLabel
      * @param text text in the label
      * @param yPosition y-position of the text
      */
-    PanelTextUI(String text, double yPosition) {
+    PanelDataLabel(String text, double yPosition) {
         super(text);
 
         // Set styling

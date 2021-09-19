@@ -1,6 +1,6 @@
 package comp1140.ass2.model;
 
-import comp1140.ass2.controller.MoveMaker;
+import comp1140.ass2.ai.MoveMaker;
 
 public class Agent {
     private final Player player; // Black or white
@@ -42,20 +42,4 @@ public class Agent {
         return name;
     }
 
-    /**
-     * Given a current game state, it will return a step (move) for the Agent to play.
-     *
-     * @param state Current game state
-     * @return Step (move) decided by Agent
-     */
-    public Step getStep(State state) { return moveMaker.getStep(state, moveTime); }
-
-
-    public static Agent defaultAI(Player player) {
-        return new Agent(player, MoveMaker.BASIC_AI, "AI "+player.toString());
-    }
-
-    public static Agent defaultPlayer(Player player) {
-        return new Agent(player, MoveMaker.DEF_PLAYER, player.toString());
-    }
 }
