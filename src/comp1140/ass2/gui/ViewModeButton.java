@@ -13,9 +13,9 @@ public class ViewModeButton extends Button {
      * Constructs new button
      *
      * @param isViewClassic View mode of the button at initialisation.
-     * @param viewer Application to which the button belongs to. Used for updateBoard().
+     * @param delegate Application to which the button belongs to. Used for updateBoard().
      */
-    ViewModeButton(boolean isViewClassic, Viewer viewer) {
+    ViewModeButton(boolean isViewClassic, UIDelegate delegate) {
         super(isViewClassic ? "Classic" : "123456");
         this.isViewClassic = isViewClassic;
 
@@ -35,7 +35,7 @@ public class ViewModeButton extends Button {
         setOnAction(actionEvent -> {
             this.isViewClassic = !this.isViewClassic;
             setText(this.isViewClassic ? "Classic" : "123456");
-            viewer.updateBoard();
+            delegate.updateBoard();
         });
     }
 

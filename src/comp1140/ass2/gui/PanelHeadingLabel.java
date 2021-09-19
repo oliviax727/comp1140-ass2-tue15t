@@ -7,13 +7,13 @@ import javafx.scene.paint.Color;
 /**
  * Generic label for left-aligned headings on right panel. (e.g. View Mode, Dice Net, Turn).
  */
-public class PanelHeadingUI extends Label {
+public class PanelHeadingLabel extends Label {
     /**
-     * Constructs new PanelHeadingUI
+     * Constructs new PanelHeadingLabel
      * @param text text in the heading
      * @param yPosition y-position of the heading
      */
-    PanelHeadingUI(String text, double yPosition) {
+    PanelHeadingLabel(String text, double yPosition) {
         super(text);
 
         // Set styling

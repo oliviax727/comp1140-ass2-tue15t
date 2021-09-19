@@ -15,7 +15,7 @@ import javafx.stage.Stage;
  * class does not play a game, it just illustrates various piece
  * placements.
  */
-public class Viewer extends Application implements DieHoverDelegate {
+public class Viewer extends Application implements UIDelegate {
 
     /* Viewer dimensions */
     private static final int VIEWER_WIDTH = 933;
@@ -29,64 +29,12 @@ public class Viewer extends Application implements DieHoverDelegate {
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
     private BoardUI boardUI = new BoardUI(); // Contains dice on board
-    private DieNetUI dieNetUI = new DieNetUI(); // Dice net on panel
-    private StateTextUI stateTextUI = new StateTextUI(); // Group of text that is state-sensitive.
+    private DieNet dieNet = new DieNet(); // Dice net on panel
+    private StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     /* Viewer state */
     protected State state = new State("CGb1Sg1La2Ac2Te2Dc3Jg3gc5cg5qb6bc7bd7ve7vf7"); // Example placement
-
-    /**
-     * Draw a placement in the window, removing any previously drawn one.
-     *
-     * @param placement A valid placement string
-     */
-    protected void makePlacement(String placement) {
-        state = State.isValid(placement) ? new State(placement) : null;
-        updateBoard();
-        updateStateText();
-    }
-
-    /**
-     * Refreshes the dice on the board (boardUI) using the Viewer's current state.
-     */
-    protected void updateBoard() {
-        root.getChildren().remove(boardUI);
-        if (state == null) boardUI = new BoardUI();
-        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic(), this);
-        root.getChildren().add(boardUI);
-    }
-
-    /**
-     * Refreshes the state-sensitive text (stateTextUI) on the board using the Viewer's current state.
-     */
-    private void updateStateText() {
-        root.getChildren().remove(stateTextUI);
-        stateTextUI = state == null ? new StateTextUI() : new StateTextUI(state);
-        root.getChildren().add(stateTextUI);
-    }
-
-    /**
-     * Creates the setting for the scene by placing background.
-     */
-    private void makeSetting() {
-        Image backgroundImage = new Image(getClass().getResource("assets/background.png").toString());
-        ImageView backgroundIV = new ImageView(backgroundImage);
-        backgroundIV.setFitWidth(933.0);
-        backgroundIV.setFitHeight(700.0);
-        backgroundIV.setSmooth(true);
-        setting.getChildren().add(backgroundIV);
-    }
-
-    /**
-     * Create a basic text field for input and a refresh button.
-     */
-    private void makeControls() {
-        controls.getChildren().add(new PlacementUI(this));
-        controls.getChildren().add(viewModeButton);
-        controls.getChildren().add(new PanelHeadingUI("View Mode", 125));
-    }
-
 
     /**
      * Start method for this Viewer application.
@@ -104,7 +52,7 @@ public class Viewer extends Application implements DieHoverDelegate {
         scene.getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
         // Add elements
-        root.getChildren().addAll(setting, controls, boardUI, dieNetUI, stateTextUI);
+        root.getChildren().addAll(setting, controls, boardUI, dieNet, stateText);
 
         // Set-up scene
         makeSetting();
@@ -123,22 +71,73 @@ public class Viewer extends Application implements DieHoverDelegate {
     }
 
     /**
+     * Draw a placement in the window, removing any previously drawn one.
+     *
+     * @param placement A valid placement string
+     */
+    protected void makePlacement(String placement) {
+        state = State.isValid(placement) ? new State(placement) : null;
+        updateBoard();
+        updateStateText();
+    }
+
+    /**
+     * Refreshes the dice on the board (boardUI) using the Viewer's current state.
+     */
+    public void updateBoard() {
+        root.getChildren().remove(boardUI);
+        if (state == null) boardUI = new BoardUI();
+        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic(), this);
+        root.getChildren().add(boardUI);
+    }
+
+    /**
+     * Refreshes the state-sensitive text (stateText) on the board using the Viewer's current state.
+     */
+    private void updateStateText() {
+        root.getChildren().remove(stateText);
+        stateText = state == null ? new StateText() : new StateText(state);
+        root.getChildren().add(stateText);
+    }
+
+    /**
+     * Creates the setting for the scene by placing background.
+     */
+    private void makeSetting() {
+        Image backgroundImage = new Image(getClass().getResource("assets/background.png").toString());
+        ImageView backgroundIV = new ImageView(backgroundImage);
+        backgroundIV.setFitWidth(933.0);
+        backgroundIV.setFitHeight(700.0);
+        backgroundIV.setSmooth(true);
+        setting.getChildren().add(backgroundIV);
+    }
+
+    /**
+     * Create a basic text field for input and a refresh button.
+     */
+    private void makeControls() {
+        controls.getChildren().add(new PlacementBox(this));
+        controls.getChildren().add(viewModeButton);
+        controls.getChildren().add(new PanelHeadingLabel("View Mode", 125));
+    }
+
+    /**
      * Handles a die being hovered over. Displays the net of this die in the
      * relevant UI element.
      *
      * @param die die under the mouse
      */
     @Override
-    public void entered(Die die) {
-        root.getChildren().remove(dieNetUI);
-        dieNetUI = new DieNetUI(die);
-        root.getChildren().add(dieNetUI);
+    public void enteredDie(Die die) {
+        root.getChildren().remove(dieNet);
+        dieNet = new DieNet(die);
+        root.getChildren().add(dieNet);
     }
 
     @Override
-    public void exited(Die die) {
-        root.getChildren().remove(dieNetUI);
-        dieNetUI = new DieNetUI();
-        root.getChildren().add(dieNetUI);
+    public void exitedDie() {
+        root.getChildren().remove(dieNet);
+        dieNet = new DieNet();
+        root.getChildren().add(dieNet);
     }
 }

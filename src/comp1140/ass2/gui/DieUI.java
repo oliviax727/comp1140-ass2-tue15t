@@ -19,7 +19,7 @@ import javafx.scene.paint.Color;
  */
 public class DieUI extends Group {
     private final Die die;
-    private final DieHoverDelegate delegate;
+    private final UIDelegate delegate;
 
     /**
      * Constructs new DieUI node
@@ -30,7 +30,7 @@ public class DieUI extends Group {
      * @param size Side-length of the die
      * @param isViewClassic Whether the style should be classic (opposed to 123456)
      */
-    DieUI (Die die, DieHoverDelegate delegate, boolean shadow, double size, boolean isViewClassic) {
+    DieUI (Die die, UIDelegate delegate, boolean shadow, double size, boolean isViewClassic) {
         super();
         this.die = die;
         this.delegate = delegate;
@@ -85,8 +85,8 @@ public class DieUI extends Group {
 
         // Handle the event of being hovered into and out of
         if (delegate != null) {
-            setOnMouseEntered(e -> delegate.entered(die));
-            setOnMouseExited(e -> delegate.exited(die));
+            setOnMouseEntered(e -> delegate.enteredDie(die));
+            setOnMouseExited(e -> delegate.exitedDie());
         }
 
     }

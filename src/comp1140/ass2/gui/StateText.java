@@ -11,22 +11,22 @@ import javafx.scene.paint.Color;
  * - The current turn text (with heading)
  * - The game mode text (i.e. Pur/Contra)
  */
-public class StateTextUI extends Group {
+public class StateText extends Group {
     private final int TURN_Y_POSITION = 172; // y-position of the Turn heading & text
-    private final PanelHeadingUI turnHeading = new PanelHeadingUI("Turn", TURN_Y_POSITION);
-    private final PanelTextUI turnText;
+    private final PanelHeadingLabel turnHeading = new PanelHeadingLabel("Turn", TURN_Y_POSITION);
+    private final PanelDataLabel turnText;
 
     /**
      * Default constructor for when state is invalid or not given.
      */
-    StateTextUI() {
+    StateText() {
         super();
 
-        turnText = new PanelTextUI("None ", TURN_Y_POSITION-2);
+        turnText = new PanelDataLabel("None ", TURN_Y_POSITION-2);
         getChildren().addAll(turnHeading, turnText);
     }
 
-    StateTextUI(State state) {
+    StateText(State state) {
         super();
 
         // The game mode text (i.e. Pur/Contra)
@@ -45,7 +45,7 @@ public class StateTextUI extends Group {
             case BLACK_TURN -> curTurn = "Black (Player 2)";
             case GAMEOVER   -> curTurn = "Game Over";
         }
-        turnText = new PanelTextUI(curTurn, TURN_Y_POSITION-2);
+        turnText = new PanelDataLabel(curTurn, TURN_Y_POSITION-2);
 
         getChildren().addAll(gameModeText, turnHeading, turnText);
     }

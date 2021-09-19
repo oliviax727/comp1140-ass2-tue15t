@@ -11,13 +11,13 @@ import javafx.scene.layout.HBox;
 /**
  * Contains the placement field box and the refresh button.
  */
-public class PlacementUI extends HBox {
+public class PlacementBox extends HBox {
     /**
      * Constructs placement field box and refresh button
      *
      * @param viewer Viewer in which this object lives
      */
-    PlacementUI(Viewer viewer) {
+    PlacementBox(Viewer viewer) {
         super();
 
         // Text field for placement entry
