@@ -78,7 +78,7 @@ public class Board {
      */
     public void makeStep(Step step) {
         assert (!step.getType().isEnd());
-        //TODO
+        // TODO
     }
 
     /**

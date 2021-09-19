@@ -291,6 +291,9 @@ public class State {
         return first + board.toEncoding();
     }
 
+    /**
+     * @return the state represented as a string
+     */
     @Override
     public String toString() {
         return "Game state with current player: " + getCurrentTurn()

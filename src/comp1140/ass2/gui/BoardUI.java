@@ -17,12 +17,22 @@ public class BoardUI extends Group {
     private static final int HOLE_SPACING = 10;
     private static final int DIE_SIZE = 50;
 
-    // Empty board
+    /**
+     * Constructs an empty board
+     */
     BoardUI () {
         super();
     }
 
-    // Includes all dice and viewed dice
+    /**
+     * Constructs a board that contains dice on it.
+     * @param board the board object to display
+     * @param BOARD_X the x-coordinate to place the board
+     * @param BOARD_Y the y-coordinate to place the board
+     * @param isViewClassic true if the dice should be displaced with the
+     *                      "classic" view, false otherwise.
+     * @param UIDelegate the delegate to call when die events happen
+     */
     BoardUI (Board board, int BOARD_X, int BOARD_Y, boolean isViewClassic, UIDelegate UIDelegate) {
         super();
         if (board == null) return;

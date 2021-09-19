@@ -26,6 +26,10 @@ public class StateText extends Group {
         getChildren().addAll(turnHeading, turnText);
     }
 
+    /**
+     * Constructs a StateText object given a certain state
+     * @param state the state
+     */
     StateText(State state) {
         super();
 
