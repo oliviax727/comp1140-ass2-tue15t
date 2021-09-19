@@ -1,10 +1,9 @@
-package comp1140.ass2.controller;
+package comp1140.ass2.ai;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
-import static org.junit.jupiter.api.Assertions.*;
 
 //TODO MoveMaker, AI, and Person Testing (Olivia)
 //IMPORTANT: This module is not meant to test the efficiency of AI, but instead to ensure it works properly.

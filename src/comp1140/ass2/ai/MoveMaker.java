@@ -1,4 +1,4 @@
-package comp1140.ass2.controller;
+package comp1140.ass2.ai;
 
 import comp1140.ass2.model.Step;
 import comp1140.ass2.model.State;
@@ -18,5 +18,4 @@ public interface MoveMaker {
     Step getStep(State gameState, int maxTime);
 
     MoveMaker BASIC_AI = new AI("noMove");
-    MoveMaker DEF_PLAYER = new Person();
 }

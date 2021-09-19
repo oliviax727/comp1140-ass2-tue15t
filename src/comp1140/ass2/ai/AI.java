@@ -1,11 +1,9 @@
-package comp1140.ass2.controller;
+package comp1140.ass2.ai;
 
 import comp1140.ass2.model.Step;
 import comp1140.ass2.model.State;
-import comp1140.ass2.model.Move;
 
 import java.lang.reflect.Method;
-import java.util.Map;
 
 //TODO Prepare the AI class for development (Olivia - may need help)
 // Yeah, Olivia, I (Zack) would like to design the interface between the AI/game

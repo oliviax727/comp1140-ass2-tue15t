@@ -1,10 +1,9 @@
-package comp1140.ass2.controller;
+package comp1140.ass2.ai;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
-import static org.junit.jupiter.api.Assertions.*;
 
 //TODO AI Tournaments (Olivia/Zack)
 @Timeout(value = 1000, unit = MILLISECONDS)

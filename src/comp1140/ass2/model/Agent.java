@@ -1,6 +1,6 @@
 package comp1140.ass2.model;
 
-import comp1140.ass2.controller.MoveMaker;
+import comp1140.ass2.ai.MoveMaker;
 
 public class Agent {
     private final Player player; // Black or white

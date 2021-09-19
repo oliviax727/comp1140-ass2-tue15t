@@ -1,6 +1,6 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.controller.MoveMaker;
+import comp1140.ass2.ai.MoveMaker;
 import comp1140.ass2.model.Step;
 import comp1140.ass2.model.State;
 import javafx.application.Application;
