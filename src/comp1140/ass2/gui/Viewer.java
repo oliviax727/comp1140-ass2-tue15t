@@ -15,7 +15,7 @@ import javafx.stage.Stage;
  * class does not play a game, it just illustrates various piece
  * placements.
  */
-public class Viewer extends Application {
+public class Viewer extends Application implements DieHoverDelegate {
 
     /* Viewer dimensions */
     private static final int VIEWER_WIDTH = 933;
@@ -53,7 +53,7 @@ public class Viewer extends Application {
     protected void updateBoard() {
         root.getChildren().remove(boardUI);
         if (state == null) boardUI = new BoardUI();
-        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic());
+        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic(), this);
         root.getChildren().add(boardUI);
     }
 
@@ -64,17 +64,6 @@ public class Viewer extends Application {
         root.getChildren().remove(stateTextUI);
         stateTextUI = state == null ? new StateTextUI() : new StateTextUI(state);
         root.getChildren().add(stateTextUI);
-    }
-
-    /**
-     * Refreshes dice net base on the current die under the mouse.
-     *
-     * @param die die under the mouse
-     */
-    private void updateDieNet(Die die) {
-        root.getChildren().remove(dieNetUI);
-        dieNetUI = (die == null) ? new DieNetUI() : new DieNetUI(die);
-        root.getChildren().add(dieNetUI);
     }
 
     /**
@@ -123,12 +112,6 @@ public class Viewer extends Application {
         updateStateText();
         makeControls();
 
-        // Updates the net for the dice under the cursor.
-        scene.setOnMouseMoved(mouseEvent -> {
-            Die dieUnderMouse = boardUI.getDieAt(mouseEvent.getSceneX(), mouseEvent.getSceneY());
-            updateDieNet(dieUnderMouse);
-        });
-
         // Deselects placement textfield when clicking elsewhere
         scene.setOnMousePressed(mouseEvent -> root.requestFocus());
 
@@ -137,5 +120,25 @@ public class Viewer extends Application {
 
         // Deselects placement textfield
         root.requestFocus();
+    }
+
+    /**
+     * Handles a die being hovered over. Displays the net of this die in the
+     * relevant UI.
+     *
+     * @param die die under the mouse
+     */
+    @Override
+    public void entered(Die die) {
+        root.getChildren().remove(dieNetUI);
+        dieNetUI = new DieNetUI(die);
+        root.getChildren().add(dieNetUI);
+    }
+
+    @Override
+    public void exited(Die die) {
+        root.getChildren().remove(dieNetUI);
+        dieNetUI = new DieNetUI();
+        root.getChildren().add(dieNetUI);
     }
 }

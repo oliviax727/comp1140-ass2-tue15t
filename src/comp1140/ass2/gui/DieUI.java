@@ -19,18 +19,21 @@ import javafx.scene.paint.Color;
  */
 public class DieUI extends Group {
     private final Die die;
+    private final DieHoverDelegate delegate;
 
     /**
      * Constructs new DieUI node
      *
      * @param die Die that the DieUI is based upon
+     * @param delegate the net group that the die should be drawn on when it is hovered over
      * @param shadow Whether the DieUI should have a drop-shadow
      * @param size Side-length of the die
      * @param isViewClassic Whether the style should be classic (opposed to 123456)
      */
-    DieUI (Die die, boolean shadow, double size, boolean isViewClassic) {
+    DieUI (Die die, DieHoverDelegate delegate, boolean shadow, double size, boolean isViewClassic) {
         super();
         this.die = die;
+        this.delegate = delegate;
 
         // Dice image
         ImageView baseIV = new ImageView(getAsset(die, isViewClassic));
@@ -79,13 +82,13 @@ public class DieUI extends Group {
             }
 
         }
-    }
 
-    /**
-     * @return Associated die
-     */
-    public Die getDie() {
-        return die;
+        // Handle the event of being hovered into and out of
+        if (delegate != null) {
+            setOnMouseEntered(e -> delegate.entered(die));
+            setOnMouseExited(e -> delegate.exited(die));
+        }
+
     }
 
     /**
