@@ -23,10 +23,10 @@ public class ViewModeButton extends Button {
         setPrefWidth(100);
         setPrefHeight(20);
         setLayoutX(765);
-        setLayoutY(138);
+        setLayoutY(140);
         setStyle("-fx-alignment: center-right;" +
                 "-fx-font-family: Nunito; " +
-                "-fx-font-size: 19;" +
+                "-fx-font-size: 18;" +
                 "-fx-background-color: transparent; " +
                 "-fx-text-fill: white;"
         );
