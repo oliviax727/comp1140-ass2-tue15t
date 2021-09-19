@@ -29,20 +29,18 @@ declaration: >-
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
 
-# BEST CODE
-
-# The following section outline what I believe to be my best code. I have listed
-# the
-
-# I wish to submit the following classes as entirely my own (remove this if
-# you want to just submit methods):
+# BEST CODE (PLEASE READ DESCRIPTION BELOW)
+#   The following section outlines what I believe to be my best code. I have
+#   listed the State.isValid method and all of its dependencies which I wrote.
+#   I am most proud of this code because
 
 # I wish to submit the following methods as entirely my own (remove this if
 # you want to just submit classes):
 method:
-   - 
-   - 
+   - State.isValid
+   - State.isWellFormed
+   - State
 
 # sign *your* name and uid here
-name:
-uid:
+name: Zack Noyes
+uid: u6867384
