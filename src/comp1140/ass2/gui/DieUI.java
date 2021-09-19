@@ -90,7 +90,11 @@ public class DieUI extends Group {
 
     /**
      * Returns associated image URL of a die.
+     * Note that if isViewClassic is false, then the numbers need to be drawn
+     * onto the die face elsewhere. This just returns a blank background.
      *
+     * @param die the die to draw
+     * @param isViewClassic true if the view should be classic, false otherwise
      * @return Asset URL from the colour, top digit, and orientation type
      */
     private String getAsset(Die die, boolean isViewClassic) {
