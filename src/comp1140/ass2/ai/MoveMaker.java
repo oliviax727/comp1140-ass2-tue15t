@@ -1,21 +1,23 @@
 package comp1140.ass2.ai;
 
+import comp1140.ass2.model.Move;
 import comp1140.ass2.model.Step;
 import comp1140.ass2.model.State;
 
+import java.util.function.Consumer;
+
+/**
+ * A class which is able to make moves in a game of Cublino. In our
+ * implementation, this is either a human player represented by a gui class,
+ * or an AI.
+ */
 public interface MoveMaker {
     /**
-     * Given a current game state, it will return a step (move) for an Agent to play.
-     *
-     * @param gameState Current game state
-     * @return Step (move) decided by Agent
+     * All MoveMakers should implement this function. It provides a state and
+     * a callback. The MoveMaker should generate a move based on the game state.
+     * The move returned by this function should be a valid move for the state.
+     * @param gameState the state to make the move based on
+     * @param callback the function to call with the completed move
      */
-
-    // Zack has ideas for this design.
-    // This should (eventually) be changed to
-    // void makeStep(State gameState, (void (Step step)) callback)
-    // See https://www.baeldung.com/java-8-functional-interfaces for how we make the callback type
-    Step getStep(State gameState, int maxTime);
-
-    MoveMaker BASIC_AI = new AI("noMove");
+    void requestMove(State gameState, Consumer<Move> callback);
 }

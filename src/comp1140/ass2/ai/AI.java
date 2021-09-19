@@ -1,49 +1,21 @@
 package comp1140.ass2.ai;
 
-import comp1140.ass2.model.Step;
-import comp1140.ass2.model.State;
+public abstract class AI implements MoveMaker {
 
-import java.lang.reflect.Method;
+    /*
+      As per our discussion Olivia, I removed most of the code that was in here
+      We can go back and get it if any of it end up being needed.
 
-//TODO Prepare the AI class for development (Olivia - may need help)
-// Yeah, Olivia, I (Zack) would like to design the interface between the AI/game
-// and the rest of the program. See notes in MoveMaker about callbacks.
+      But basically when we make a specific AI it can subclass this class here.
+      As such, this class is only abstract.
 
-// Not sure what you're trying to do here Olivia, but I think different types
-// should be subclasses, not different methods within this class. That
-// goes against what an "object" is, I guess.
-public class AI implements MoveMaker {
+      For an AI to be able to successfully make a move, it needs to implement
+      the function defined in the MoveMaker interface. This function takes in
+      a game state and a callback. When a move is decided, it should call the
+      callback with a Move that has been decided.
 
-    Method aiType;
-
-    AI(String aiType) {
-        Class<?>[] args = new Class<?>[]{State.class, Integer.class};
-        // this.aiType = this.getClass().getMethod("noMove", args);
-    }
-
-    /**
-     * Given a current game state, it will return a step (move) for the AI to play.
-     *
-     * @param gameState Current game state
-     * @return Step (move) decided by AI
+      Since this class is abstract, it doesn't need to implement the method
+      itself.
      */
-    @Override
-    public Step getStep(State gameState, int maxTime) {
-        final long start = System.currentTimeMillis();
-        long end;
-        do {
-            end = System.currentTimeMillis();
-
-        } while (end - start < maxTime);
-        return null;
-    }
-
-    private Step runAI(State gameState, int generation) {
-        return null;
-    }
-
-    private Step noMove() {
-        return null;
-    }
 
 }

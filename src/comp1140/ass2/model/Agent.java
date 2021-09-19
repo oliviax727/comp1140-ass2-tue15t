@@ -42,17 +42,4 @@ public class Agent {
         return name;
     }
 
-    /**
-     * Given a current game state, it will return a step (move) for the Agent to play.
-     *
-     * @param state Current game state
-     * @return Step (move) decided by Agent
-     */
-    public Step getStep(State state) { return moveMaker.getStep(state, moveTime); }
-
-
-    public static Agent defaultAI(Player player) {
-        return new Agent(player, MoveMaker.BASIC_AI, "AI "+player.toString());
-    }
-
 }

@@ -124,7 +124,7 @@ public class Viewer extends Application implements DieHoverDelegate {
 
     /**
      * Handles a die being hovered over. Displays the net of this die in the
-     * relevant UI.
+     * relevant UI element.
      *
      * @param die die under the mouse
      */

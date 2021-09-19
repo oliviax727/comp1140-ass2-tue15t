@@ -8,7 +8,7 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class Game extends Application implements MoveMaker {
+public class Game extends Application {
 
     private static final int BOARD_WIDTH = 933;
     private static final int BOARD_HEIGHT = 700;
@@ -27,15 +27,6 @@ public class Game extends Application implements MoveMaker {
         primaryStage.setScene(scene);
         primaryStage.show();
     }
-
-    /**
-     * Given a current game state, it will return a step (move) for the human player to play.
-     *
-     * @param gameState Current game state
-     * @return Step (move) decided by the human player
-     */
-    @Override
-    public Step getStep(State gameState, int maxTime) { return null; }
 
     // There might be other methods here, but it really depends on the template
     // we get given.
