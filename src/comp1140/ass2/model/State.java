@@ -78,7 +78,7 @@ public class State {
      * @return An array of all legal steps (moves) available.
      */
     public Step[] getLegalSteps() {
-        return null; //TODO Get Legal Steps
+        return null; // TODO Get Legal Steps
     }
 
     /**
