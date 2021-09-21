@@ -87,6 +87,9 @@ public class Location {
         return (char)(x+97) + "" + (y+1);
     }
 
+    /**
+     * @return a string representing the location
+     */
     @Override
     public String toString() {
         return "Location at: ("+x+", "+y+")";

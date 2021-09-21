@@ -6,7 +6,11 @@ public enum Turn {
     BLACK_TURN,
     GAMEOVER;
 
+    /**
+     * @return the turn corresponding to the other player
+     */
     Turn otherTurn() {
+        assert this != GAMEOVER;
         return (this == WHITE_TURN) ? BLACK_TURN : WHITE_TURN;
     }
 }

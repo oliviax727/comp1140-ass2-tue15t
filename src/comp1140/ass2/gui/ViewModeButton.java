@@ -28,7 +28,8 @@ public class ViewModeButton extends Button {
                 "-fx-font-family: Nunito; " +
                 "-fx-font-size: 18;" +
                 "-fx-background-color: transparent; " +
-                "-fx-text-fill: white;"
+                "-fx-text-fill: white; " +
+                "-fx-underline: true"
         );
 
         // Set event to update the View Mode when button is clicked

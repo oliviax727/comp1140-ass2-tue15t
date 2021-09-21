@@ -9,6 +9,10 @@ public enum Result {
     // The number that corresponds to this Result, based on the specifications
     public int number;
 
+    /**
+     * Constructs a result object based on a number to be used
+     * @param number the number that should be used
+     */
     Result(int number) {
         this.number = number;
     }

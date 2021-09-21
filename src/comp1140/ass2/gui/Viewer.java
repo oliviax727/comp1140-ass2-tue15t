@@ -134,6 +134,10 @@ public class Viewer extends Application implements UIDelegate {
         root.getChildren().add(dieNet);
     }
 
+    /**
+     * Handles a die being hovered out of. Displays the empty "net" in the
+     * relevant UI element
+     */
     @Override
     public void exitedDie() {
         root.getChildren().remove(dieNet);

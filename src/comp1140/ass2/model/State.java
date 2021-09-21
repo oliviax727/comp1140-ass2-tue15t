@@ -78,7 +78,7 @@ public class State {
      * @return An array of all legal steps (moves) available.
      */
     public Step[] getLegalSteps() {
-        return null; //TODO Get Legal Steps
+        return null; // TODO Get Legal Steps
     }
 
     /**
@@ -291,6 +291,9 @@ public class State {
         return first + board.toEncoding();
     }
 
+    /**
+     * @return the state represented as a string
+     */
     @Override
     public String toString() {
         return "Game state with current player: " + getCurrentTurn()

@@ -155,7 +155,7 @@ public class Step {
                 Location.isLocationWellFormed(str.substring(2, 4));
     }
 
-    // TODO @Olivia: You had assigned isStepValid
+    // TODO Note to @Olivia: You had assigned isStepValid
     //  to yourself but I've now done it in a different class.
     //  It also had to be done in the State class as steps are only valid
     //  in the context of the board.
@@ -169,6 +169,9 @@ public class Step {
         return diceLoc.toEncoding() + getEndLoc().toEncoding();
     }
 
+    /**
+     * @return the step represented as string
+     */
     @Override
     public String toString() {
         return "Step ("+diceLoc.toEncoding()+" to "+ getEndLoc().toEncoding()
