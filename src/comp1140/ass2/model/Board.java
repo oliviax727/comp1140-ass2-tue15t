@@ -16,7 +16,7 @@ public class Board {
 
     /**
      * Constructor that creates an empty board.
-     * This used to create an initial board, but was this functionality was
+     * This previously created an initial board, but was this functionality was
      * moved to the static method initialBoard below for clarity.
      */
     public Board() {}
@@ -72,13 +72,26 @@ public class Board {
     }
 
     /**
-     * Applies the step (move) to the board.
+     * Applies a step to the board. Note that this does not initiate a battle
+     * (Contra game mode). This needs to be done separately.
      *
-     * @param step The step (move).
+     * @param step the step to apply
      */
     public void makeStep(Step step) {
-        assert (!step.getType().isEnd());
-        // TODO
+        assert step.getType() != Step.StepType.END;
+        assert getPieceAt(step.getStartLoc()) != null;
+        assert getPieceAt(step.getEndLoc()) == null;
+
+        switch (step.getType()) {
+            case END: throw new IllegalArgumentException(
+                    "Cannot make an end step on a Board object");
+            case TIP: // TODO (Zack)
+                throw new UnsupportedOperationException("makeStep does not currently support tip steps");
+            case JUMP: // TODO (Zack)
+                assert getPieceAt(step.getMidLoc()) != null;
+                throw new UnsupportedOperationException("makeStep does not currently support jump steps");
+        }
+
     }
 
     /**
