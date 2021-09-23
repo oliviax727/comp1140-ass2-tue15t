@@ -16,7 +16,7 @@ public class Board {
 
     /**
      * Constructor that creates an empty board.
-     * This used to create an initial board, but was this functionality was
+     * This previously created an initial board, but was this functionality was
      * moved to the static method initialBoard below for clarity.
      */
     public Board() {}
@@ -72,7 +72,8 @@ public class Board {
     }
 
     /**
-     * Applies a step to the board.
+     * Applies a step to the board. Note that this does not initiate a battle
+     * (Contra game mode). This needs to be done separately.
      *
      * @param step the step to apply
      */
