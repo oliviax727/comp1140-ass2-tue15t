@@ -16,7 +16,12 @@ public class BoardTest {
     }
 
     @Test
-    public void makeStepTest() {
+    public void makeTipStepTest() {
+        // TODO (Zack)
+    }
+
+    @Test
+    public void makeJumpStepTest() {
         // TODO (Zack)
     }
 }
