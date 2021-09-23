@@ -6,11 +6,12 @@ import org.junit.jupiter.api.Timeout;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;
 
+//TODO Move and Step Testing (Olivia)
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class MoveAndStepTest {
 
     @Test
-    public void isWellFormedTest() {
+    public void isValidTest() {
         // FIXME need to account for the fact than only tip/jump steps exist (Olivia)
         Location x; Location y;
         for (int i = 0; i < 7; i++) {
@@ -18,73 +19,49 @@ public class MoveAndStepTest {
                 for (int k = 0; k < 7; k++) {
                     for (int l = 0; l < 7; l++) {
                         x = new Location(i, j); y = new Location(k, l);
-                        assertTrue(Step.isStepWellFormed(x.toEncoding() + y.toEncoding()));
+                        // TODO @Olivia: This needs to be changed since we
+                        //  actually need a State to test the step on.
+                        // assertTrue(Step.isStepValid(x.toEncoding() + y.toEncoding()));
                     }
                 }
             }
         }
-        // Should not account for off-board locations
         String[] falses = new String[]{null, "", "2", "1212", "a2b3c4", "$1a3"};
         for (String f:falses) {
-            assertFalse(Step.isStepWellFormed(f));
+            assertFalse(Location.isLocationWellFormed(f));
         }
     }
 
     @Test
     public void stepEncodingTest() {
-        Location x; Location y; Location z;
+        // FIXME need to account for the fact than only tip/jump steps exist (Olivia)
+        Location x; Location y; Step stp;
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
-                for (int k = -2; k <= 2; k++) {
-                    x = new Location(i, j); y = new Location(i + k, j); z = new Location(i, j + k);
-                    if (k != 0 && y.onBoard() && z.onBoard()) {
-                        assertEquals(x.toEncoding() + y.toEncoding(), new Step(x, y).toEncoding());
-                        assertEquals(x.toEncoding() + z.toEncoding(), new Step(x, z).toEncoding());
+                for (int k = 0; k < 7; k++) {
+                    for (int l = 0; l < 7; l++) {
+                        x = new Location(i, j); y = new Location(k, l);
+                        stp = new Step(x.toEncoding() + y.toEncoding());
+                        assertEquals(x.toEncoding() + y.toEncoding(), stp.toEncoding());
                     }
                 }
             }
         }
     }
 
-    // The move doesn't have to be valid, just well-formed and on-board.
-    // This is not a big set, but it covers every edge case.
-    String[] pass = {
-            "a1b1b1b2b2c2c2c3c3d3d3d4d4e4e4e5e5f5f5f6f6g6g6g7",
-            "a1b1",
-            "a1b1a1b1a1b1a1b1a1b1a1b1a1b1a1b1a1b1",
-            ""
-    };
-
     @Test
-    // Since from the previous tests we know that step encoding is valid, we don't need to exhaustively test
     public void moveEncodingTest() {
-        for (String p: pass) {
-            assertEquals(p, new Move(p).toEncoding());
-        }
+
     }
 
     @Test
     public void getEndingLocTest() {
-        Location x; Location y; Location z;
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                for (int k = -2; k <= 2; k++) {
-                    x = new Location(i, j); y = new Location(i + k, j); z = new Location(i, j + k);
-                    if (k != 0 && y.onBoard() && z.onBoard()) {
-                        assertTrue(y.equals(new Step(x, y).getEndLoc()));
-                        assertTrue(z.equals(new Step(x, z).getEndLoc()));
-                    }
-                }
-            }
-        }
+
     }
 
     @Test
     public void addStepTest() {
-        for (String p: pass) {
-            Move m = new Move(p); m.addStep(new Step(pass[1]));
-            assertEquals(p+pass[1], m.toEncoding());
-        }
+
     }
 
 }

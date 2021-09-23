@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Move {
     // List of steps comprising the move
-    protected ArrayList<Step> steps;
+    private ArrayList<Step> steps;
 
     /**
      * Constructor given a series of steps.

@@ -31,6 +31,10 @@ public class Step {
      * the board (the start one is, as this is part of asserting
      * isStepWellFormed).
      *
+     * TODO eventually this will need to be changed. We will have a Step
+     *  constructor that takes in a start and end location, and then this
+     *  current one (where the String is used) can call that one.
+     *
      * @param encoding The string representing the step
      */
     public Step(String encoding) {
@@ -62,10 +66,6 @@ public class Step {
             case -2: type = StepType.JUMP; dir = Direction.WEST; break;
             default: throw new InvalidParameterException("Encoding is invalid");
         }
-    }
-
-    Step(Location start, Location end) {
-        this(start.toEncoding()+end.toEncoding());
     }
 
     Step() {
@@ -114,7 +114,9 @@ public class Step {
             case SOUTH -> y -= move;
         }
 
-        return new Location(x, y);
+        Location newLoc = new Location(x, y);
+
+        return newLoc;
     }
 
     /**
@@ -153,17 +155,18 @@ public class Step {
                 Location.isLocationWellFormed(str.substring(2, 4));
     }
 
+    // TODO Note to @Olivia: You had assigned isStepValid
+    //  to yourself but I've now done it in a different class.
+    //  It also had to be done in the State class as steps are only valid
+    //  in the context of the board.
+
     /**
      * Returns a step as an encoding string.
      *
      * @return a string that encodes the step
      */
     public String toEncoding() {
-        if (type != END) {
-            return diceLoc.toEncoding() + getEndLoc().toEncoding();
-        } else {
-            return "";
-        }
+        return diceLoc.toEncoding() + getEndLoc().toEncoding();
     }
 
     /**
@@ -171,11 +174,7 @@ public class Step {
      */
     @Override
     public String toString() {
-        if (type != END) {
-            return "Step (" + diceLoc.toEncoding() + " to " + getEndLoc().toEncoding()
-                    + ") with type " + type + " and direction " + dir;
-        } else {
-            return "Step of type END";
-        }
+        return "Step ("+diceLoc.toEncoding()+" to "+ getEndLoc().toEncoding()
+                +") with type " + type + " and direction " + dir;
     }
 }
