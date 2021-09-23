@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Timeout;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;
 
-//TODO State Testing (Zack/Andrew)
+//TODO State Testing (Olivia)
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class StateTest {
 
