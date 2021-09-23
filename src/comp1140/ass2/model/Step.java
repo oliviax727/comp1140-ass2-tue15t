@@ -76,6 +76,8 @@ public class Step {
 
         assert start.onBoard() && end.onBoard();
 
+        startLoc = start;
+
         int xdist = start.distance(end, true);
         int ydist = start.distance(end, false);
 
