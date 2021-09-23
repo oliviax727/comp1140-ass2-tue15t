@@ -10,8 +10,6 @@ public class Step {
 
     enum StepType {
         TIP, JUMP, END;
-        // TODO Note to @Olivia: I think this should be removed.
-        //  imo, it is clearer to directly use the "==" where required.
         public boolean isEnd() { return this == END; }
         public boolean isTip() { return this == TIP; }
     }

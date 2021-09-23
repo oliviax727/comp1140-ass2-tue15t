@@ -9,6 +9,11 @@ import static org.junit.jupiter.api.Assertions.*;
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class DieTest {
 
+    @Test
+    public void testValid () {
+
+    }
+
     private static final int[] ROTATE_STATES = {1, 4, 5, 2, 3, 1};
 
     @Test
