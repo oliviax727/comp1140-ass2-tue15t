@@ -147,9 +147,7 @@ public class Step {
             case SOUTH -> y -= move;
         }
 
-        Location newLoc = new Location(x, y);
-
-        return newLoc;
+        return new Location(x, y);
     }
 
     /**
@@ -188,18 +186,17 @@ public class Step {
                 Location.isLocationWellFormed(str.substring(2, 4));
     }
 
-    // TODO Note to @Olivia: You had assigned isStepValid
-    //  to yourself but I've now done it in a different class.
-    //  It also had to be done in the State class as steps are only valid
-    //  in the context of the board.
-
     /**
      * Returns a step as an encoding string.
      *
      * @return a string that encodes the step
      */
     public String toEncoding() {
-        return startLoc.toEncoding() + getEndLoc().toEncoding();
+        if (type != END){
+            return startLoc.toEncoding() + getEndLoc().toEncoding();
+        } else {
+            return "";
+        }
     }
 
     /**
@@ -207,7 +204,11 @@ public class Step {
      */
     @Override
     public String toString() {
-        return "Step ("+ startLoc.toEncoding()+" to "+ getEndLoc().toEncoding()
-                +") with type " + type + " and direction " + dir;
+        if (type != END) {
+            return "Step (" + startLoc.toEncoding() + " to " + getEndLoc().toEncoding()
+                    + ") with type " + type + " and direction " + dir;
+        } else {
+            return "Ending Step";
+        }
     }
 }
