@@ -16,7 +16,7 @@ public class Step {
         public boolean isTip() { return this == TIP; }
     }
 
-    private Location diceLoc; // Location of the dice at the dice preceding the step.
+    private Location startLoc; // Location of the dice at the dice preceding the step.
     private Direction dir; // The direction the step in made in.
     private final StepType type; // The type of step involved
 
@@ -27,24 +27,63 @@ public class Step {
      * (e.g. the locations are the right distance apart, and the string is
      * well-formed).
      *
-     * Note that this also does not check whether that the end location is on
-     * the board (the start one is, as this is part of asserting
-     * isStepWellFormed).
-     *
      * @param encoding The string representing the step
      */
     public Step(String encoding) {
-
         assert isStepWellFormed(encoding);
 
-        diceLoc = new Location(encoding.substring(0, 2));
+        Location startLoc = new Location(encoding.substring(0, 2));
         Location endLoc = new Location(encoding.substring(2, 4));
 
-        int xdist = diceLoc.distance(endLoc, true);
-        int ydist = diceLoc.distance(endLoc, false);
+        // Because Java is annoying, create another step with the constructor
+        //  and copy the values into this step.
+        Step step = new Step(startLoc, endLoc);
+        this.startLoc = step.startLoc;
+        this.dir = step.dir;
+        this.type = step.type;
+    }
+
+    /**
+     * Constructs an ending step.
+     */
+    Step() {
+        type = END;
+    }
+
+    /**
+     * Constructs a non-ending step based on a starting location and a
+     * direction.
+     * @param startLoc the start location of the step
+     * @param dir the direction the step is in
+     * @param type TIP or JUMP corresponding to the type of step
+     */
+    Step(Location startLoc, Direction dir, StepType type) {
+        assert type != END;
+        this.startLoc = startLoc;
+        this.dir = dir;
+        this.type = type;
+        assert startLoc.onBoard() && getEndLoc().onBoard();
+    }
+
+    /**
+     * Constructs a step given a start and ending location. This constructor
+     * asserts that the locations are valid in terms of their distance from
+     * each other.
+     * @param start the start location of the step
+     * @param end the end location of the step
+     */
+    public Step(Location start, Location end) {
+
+        assert start.onBoard() && end.onBoard();
+
+        startLoc = start;
+
+        int xdist = start.distance(end, true);
+        int ydist = start.distance(end, false);
 
         if (xdist != 0 && ydist != 0)
-            throw new InvalidParameterException("Encoding is invalid");
+            throw new InvalidParameterException(
+                    "Cannot construct a step between the given locations");
 
         switch (xdist) {
             case 0:
@@ -54,29 +93,23 @@ public class Step {
                     case 2 -> { type = StepType.JUMP; dir = Direction.NORTH; }
                     case -1 -> { type = StepType.TIP; dir = Direction.SOUTH; }
                     case -2 -> { type = StepType.JUMP; dir = Direction.SOUTH; }
-                    default -> throw new InvalidParameterException("Encoding is invalid");
+                    default -> throw new InvalidParameterException(
+                            "Cannot construct a step between the given locations");
                 } break;
             case 1: type = StepType.TIP; dir = Direction.EAST; break;
             case 2: type = StepType.JUMP; dir = Direction.EAST; break;
             case -1: type = StepType.TIP; dir = Direction.WEST; break;
             case -2: type = StepType.JUMP; dir = Direction.WEST; break;
-            default: throw new InvalidParameterException("Encoding is invalid");
+            default: throw new InvalidParameterException(
+                    "Cannot construct a step between the given locations");
         }
-    }
-
-    Step(Location start, Location end) {
-        this(start.toEncoding()+end.toEncoding());
-    }
-
-    Step() {
-        type = END;
     }
 
     /**
      * @return diceLoc; Location of the dice at the dice preceding the step.
      */
     public Location getStartLoc() {
-        return diceLoc;
+        return startLoc;
     }
 
     /**
@@ -100,8 +133,8 @@ public class Step {
 
         assert type != END;
 
-        int x = diceLoc.x;
-        int y = diceLoc.y;
+        int x = startLoc.x;
+        int y = startLoc.y;
         int move = type.isTip()?1:2;
 
         switch (dir) {
@@ -114,7 +147,9 @@ public class Step {
             case SOUTH -> y -= move;
         }
 
-        return new Location(x, y);
+        Location newLoc = new Location(x, y);
+
+        return newLoc;
     }
 
     /**
@@ -126,8 +161,8 @@ public class Step {
 
         assert type == JUMP;
 
-        int x = diceLoc.x;
-        int y = diceLoc.y;
+        int x = startLoc.x;
+        int y = startLoc.y;
 
         switch (dir) {
             case WEST -> x -= 1;
@@ -153,17 +188,18 @@ public class Step {
                 Location.isLocationWellFormed(str.substring(2, 4));
     }
 
+    // TODO Note to @Olivia: You had assigned isStepValid
+    //  to yourself but I've now done it in a different class.
+    //  It also had to be done in the State class as steps are only valid
+    //  in the context of the board.
+
     /**
      * Returns a step as an encoding string.
      *
      * @return a string that encodes the step
      */
     public String toEncoding() {
-        if (type != END) {
-            return diceLoc.toEncoding() + getEndLoc().toEncoding();
-        } else {
-            return "";
-        }
+        return startLoc.toEncoding() + getEndLoc().toEncoding();
     }
 
     /**
@@ -171,11 +207,7 @@ public class Step {
      */
     @Override
     public String toString() {
-        if (type != END) {
-            return "Step (" + diceLoc.toEncoding() + " to " + getEndLoc().toEncoding()
-                    + ") with type " + type + " and direction " + dir;
-        } else {
-            return "Step of type END";
-        }
+        return "Step ("+ startLoc.toEncoding()+" to "+ getEndLoc().toEncoding()
+                +") with type " + type + " and direction " + dir;
     }
 }
