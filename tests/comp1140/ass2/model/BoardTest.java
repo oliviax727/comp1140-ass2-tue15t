@@ -47,13 +47,29 @@ public class BoardTest {
                 Direction.NORTH, Direction.NORTH, Direction.EAST,
                 Direction.EAST, Direction.EAST, Direction.SOUTH
         };
+        Location[] locSequence = {
+                new Location(1, 0), new Location(1, 1),
+                new Location(0, 1), new Location(0, 2),
+                new Location(0, 3), new Location(0, 4),
+                new Location(1, 4), new Location(2, 4),
+                new Location(3, 4), new Location(3, 3)
+        };
+        int[] valSequence = { 3, 2, 1, 5, 6, 3, 1, 4, 5 };
 
-        // Test step in the North direction
-        Step step = new Step(new Location(1, 0), Direction.NORTH, Step.StepType.TIP);
+        for (int i = 0; i < dirSequence.length; i++) {
+            Step step = new Step(locSequence[i], dirSequence[i], Step.StepType.TIP);
+            board.makeStep(step);
+            assertNull(board.getPieceAt(locSequence[i]));
+            assertSame(testDie, board.getPieceAt(locSequence[i+1]));
+            assertEquals(valSequence[i], testDie.getValueAt(Direction.UP));
+        }
+
+        Die blackDie = board.getPieceAt(new Location(6, 6));
+        Step step = new Step(new Location(6, 6), Direction.SOUTH, Step.StepType.TIP);
         board.makeStep(step);
-        assertNull(board.getPieceAt(new Location(1, 0)));
-        assertSame(testDie, board.getPieceAt(new Location(1, 1)));
-        assertEquals(3, testDie.getValueAt(Direction.UP));
+        assertNull(board.getPieceAt(new Location(6, 6)));
+        assertSame(blackDie, board.getPieceAt(new Location(6, 5)));
+        assertEquals(3, blackDie.getValueAt(Direction.UP));
 
     }
 
