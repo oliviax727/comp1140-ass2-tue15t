@@ -78,22 +78,27 @@ public class Board {
      * @param step the step to apply
      */
     public void makeStep(Step step) {
-        assert step.getType() != Step.StepType.END;
-        assert getPieceAt(step.getStartLoc()) != null;
-        assert getPieceAt(step.getEndLoc()) == null;
+
+        if (getPieceAt(step.getStartLoc()) == null)
+            throw new IllegalArgumentException("Cannot perform step " + step +
+                    " as starting location is not occupied.");
+        if (getPieceAt(step.getEndLoc()) != null)
+            throw new IllegalArgumentException("Cannot perform step " + step +
+                    " as ending location is occupied.");
 
         switch (step.getType()) {
-            case END: throw new IllegalArgumentException(
+            case END -> throw new IllegalArgumentException(
                     "Cannot make an end step on a Board object");
-            case TIP:
+            case TIP -> {
                 Die die = getPieceAt(step.getStartLoc());
                 setPieceAt(step.getEndLoc(), die);
                 setPieceAt(step.getStartLoc(), null);
                 die.tipTo(step.getDir());
-                break;
-            case JUMP: // TODO (Zack)
+            }
+            case JUMP -> {
                 assert getPieceAt(step.getMidLoc()) != null;
                 throw new UnsupportedOperationException("makeStep does not currently support jump steps");
+            }
         }
 
     }
