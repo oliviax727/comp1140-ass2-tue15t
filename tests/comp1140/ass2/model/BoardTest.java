@@ -16,13 +16,7 @@ public class BoardTest {
     }
 
     /**
-     * Tests a variety of types of tip steps from the initial board. The only
-     * "edge cases" here are when the step is not allowed (say, it does into an
-     * existing die or it tries to go off the edge of the board). We can't test
-     * these, as assertions in the program mean that in these cases it crashes.
-     *
-     * These cases are instead tested in the methods that check if a step is
-     * valid.
+     * Tests a variety of cases of making a tip step.
      *
      * To test as many cases as possible, I have made sure that I test at least
      * the following cases:

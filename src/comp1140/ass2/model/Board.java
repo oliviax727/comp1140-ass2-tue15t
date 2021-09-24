@@ -96,8 +96,12 @@ public class Board {
                 die.tipTo(step.getDir());
             }
             case JUMP -> {
-                assert getPieceAt(step.getMidLoc()) != null;
-                throw new UnsupportedOperationException("makeStep does not currently support jump steps");
+                if (getPieceAt(step.getMidLoc()) == null)
+                    throw new IllegalArgumentException("Cannot perform step " +
+                            step + " as the middle location is not occupied");
+                Die die = getPieceAt(step.getStartLoc());
+                setPieceAt(step.getEndLoc(), die);
+                setPieceAt(step.getStartLoc(), null);
             }
         }
 
