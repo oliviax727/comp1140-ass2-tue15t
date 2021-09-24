@@ -85,8 +85,12 @@ public class Board {
         switch (step.getType()) {
             case END: throw new IllegalArgumentException(
                     "Cannot make an end step on a Board object");
-            case TIP: // TODO (Zack)
-                throw new UnsupportedOperationException("makeStep does not currently support tip steps");
+            case TIP:
+                Die die = getPieceAt(step.getStartLoc());
+                setPieceAt(step.getEndLoc(), die);
+                setPieceAt(step.getStartLoc(), null);
+                die.tipTo(step.getDir());
+                break;
             case JUMP: // TODO (Zack)
                 assert getPieceAt(step.getMidLoc()) != null;
                 throw new UnsupportedOperationException("makeStep does not currently support jump steps");
