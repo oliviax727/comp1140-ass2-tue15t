@@ -16,6 +16,43 @@ public class BoardTest {
     }
 
     /**
+     * Tests all the cases where attempting to make a step should fail.
+     */
+    @Test
+    public void illegalStepTest() {
+
+        Board board = Board.initialBoard();
+
+        // Test trying to apply an END step
+        Step step0 = new Step();
+        assertThrows(IllegalArgumentException.class, () -> board.makeStep(step0));
+
+        // Test tip step where no die is at the starting location
+        Step step1 = new Step(new Location(1, 1), Direction.SOUTH, Step.StepType.TIP);
+        assertThrows(IllegalArgumentException.class, () -> board.makeStep(step1));
+
+        // Test jump step where no die is at the starting location
+        Step step2 = new Step(new Location(1, 2), Direction.SOUTH, Step.StepType.JUMP);
+        assertThrows(IllegalArgumentException.class, () -> board.makeStep(step2));
+
+        // Test tip step where there is a die at the ending location
+        Step step3 = new Step(new Location(0, 0), Direction.EAST, Step.StepType.TIP);
+        assertThrows(IllegalArgumentException.class, () -> board.makeStep(step3));
+
+        // Test jump step where no die is at the starting location
+        Step step4 = new Step(new Location(0, 0), Direction.EAST, Step.StepType.JUMP);
+        assertThrows(IllegalArgumentException.class, () -> board.makeStep(step4));
+
+        // Test jump step where there is no die to jump over
+        Step step5 = new Step(new Location(0, 0), Direction.NORTH, Step.StepType.JUMP);
+        assertThrows(IllegalArgumentException.class, () -> board.makeStep(step5));
+
+        // Note that there are other illegal cases, such a where a test goes
+        // off the board, but these are handled by other methods.
+
+    }
+
+    /**
      * Tests a variety of cases of making a tip step.
      *
      * To test as many cases as possible, I have made sure that I test at least

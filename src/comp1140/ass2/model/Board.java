@@ -79,6 +79,9 @@ public class Board {
      */
     public void makeStep(Step step) {
 
+        if (step.getType() == Step.StepType.END)
+            throw new IllegalArgumentException("Cannot make an end step on a Board object");
+
         if (getPieceAt(step.getStartLoc()) == null)
             throw new IllegalArgumentException("Cannot perform step " + step +
                     " as starting location is not occupied.");
@@ -87,8 +90,6 @@ public class Board {
                     " as ending location is occupied.");
 
         switch (step.getType()) {
-            case END -> throw new IllegalArgumentException(
-                    "Cannot make an end step on a Board object");
             case TIP -> {
                 Die die = getPieceAt(step.getStartLoc());
                 setPieceAt(step.getEndLoc(), die);
