@@ -28,7 +28,8 @@ public class Step {
      * @param encoding The string representing the step
      */
     public Step(String encoding) {
-        assert isStepWellFormed(encoding);
+        if (!isStepWellFormed(encoding))
+            throw new InvalidParameterException("The encoding "+encoding+" is not well-formed.");
 
         Location startLoc = new Location(encoding.substring(0, 2));
         Location endLoc = new Location(encoding.substring(2, 4));
@@ -56,11 +57,16 @@ public class Step {
      * @param type TIP or JUMP corresponding to the type of step
      */
     Step(Location startLoc, Direction dir, StepType type) {
-        assert type != END;
+        if (type == END) throw new InvalidParameterException("The 'type' parameter cannot be END.");
+        if (!startLoc.onBoard()) throw new InvalidParameterException(
+                "The 'startLoc' location is not on the board.");
+
         this.startLoc = startLoc;
         this.dir = dir;
         this.type = type;
-        assert startLoc.onBoard() && getEndLoc().onBoard();
+
+        if (!getEndLoc().onBoard()) throw new InvalidParameterException(
+                "The end location is not on the board.");
     }
 
     /**
@@ -72,7 +78,10 @@ public class Step {
      */
     public Step(Location start, Location end) {
 
-        assert start.onBoard() && end.onBoard();
+        if (!start.onBoard()) throw new InvalidParameterException(
+                "The 'start' location is not on the board.");
+        if (!end.onBoard()) throw new InvalidParameterException(
+                "The 'end' is not on the board.");
 
         startLoc = start;
 

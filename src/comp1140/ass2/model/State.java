@@ -13,7 +13,9 @@ public class State {
     private Board board; // Game board
     private Turn currentTurn; // Current turn
     public final boolean isPur; // Is the game Cublino Pur or Contra?
-    private boolean isFirstStep; // Is it the first step?
+
+    // Before the first step, this is null. Otherwise, it is the location of the dice being used.
+    private Location locationOfDieInPlay = null;
 
     /**
      * Constructor for a new game. This sets the starting player as white,
@@ -67,10 +69,10 @@ public class State {
     public void applyStep(Step step) {
         if (step.getType().isEnd()) {
             currentTurn = currentTurn.otherTurn();
-            isFirstStep = true;
+            locationOfDieInPlay = null;
         } else {
             board.makeStep(step);
-            isFirstStep = false;
+            locationOfDieInPlay = step.getEndLoc();
         }
     }
 
@@ -78,7 +80,27 @@ public class State {
      * @return An array of all legal steps (moves) available.
      */
     public Step[] getLegalSteps() {
-        return null; // TODO Get Legal Steps
+        if (isPur) {
+            if (isFirstStep()) {
+                // tip step
+                // or jumpstep
+            } else {
+                // jumpstep
+                // end
+            }
+            return null;
+        } else {
+            throw new UnsupportedOperationException(
+                    "getLegalSteps does not yet support the Contra variant."
+            );
+        }
+    }
+
+    /**
+     * @return Whether any steps have been made.
+     */
+    public boolean isFirstStep() {
+        return locationOfDieInPlay == null;
     }
 
     /**
