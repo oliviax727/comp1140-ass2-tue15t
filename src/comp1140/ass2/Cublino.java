@@ -160,7 +160,7 @@ public class Cublino {
      * @return a valid move for the current game state.
      */
     public static String generateMovePur(String state) {
-        return new State(state).getLegalSteps().iterator().next().toEncoding(); //FIXME Task 11 (D)
+        return new State(state).firstLegalStep().toEncoding(); //FIXME Task 11 (D)
         //FIXME Task 13 (HD): Implement a "smart" generateMove()
     }
 
@@ -211,7 +211,7 @@ public class Cublino {
      * @return a move for the current game state.
      */
     public static String generateMoveContra(String state) {
-        return new State(state).getLegalSteps().iterator().next().toEncoding(); //FIXME Task 14c (HD)
+        return new State(state).firstLegalStep().toEncoding(); //FIXME Task 14c (HD)
     }
 
 }

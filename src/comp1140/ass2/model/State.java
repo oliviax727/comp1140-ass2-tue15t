@@ -164,6 +164,10 @@ public class State {
         }
     }
 
+    public Step firstLegalStep() {
+        return getLegalSteps().iterator().next();
+    }
+
     /**
      * @return Whether any steps have been made.
      */
