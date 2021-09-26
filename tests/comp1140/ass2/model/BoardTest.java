@@ -104,8 +104,54 @@ public class BoardTest {
 
     }
 
+    /**
+     * Tests a variety of cases of making a jump step.
+     *
+     * To test as many cases as possible, I have made sure that I test at least
+     * the following cases:
+     * - A step in each of the 4 cardinal directions.
+     * - A step that travels along the edge of every edge of the board.
+     * - A step from a die of each colour.
+     *
+     * To set up some of the jump steps, I do tip steps to put the dice in
+     * correct locations. This means that this test may fail if the makeStep
+     * logic is flawed for TIP steps.
+     */
     @Test
     public void makeJumpStepTest() {
-        // TODO (Zack)
+
+        // Set up the board
+        Board board = Board.initialBoard();
+        Step setupStep1 = new Step(new Location(0, 0), Direction.NORTH, Step.StepType.TIP);
+        Step setupStep2 = new Step(new Location(6, 6), Direction.SOUTH, Step.StepType.TIP);
+        board.makeStep(setupStep1);
+        board.makeStep(setupStep2);
+
+        // Test white die movement through the corner
+        Die whiteDie = board.getPieceAt(new Location(2, 0));
+        // Test westward step
+        Step westStep = new Step(new Location(2, 0), Direction.WEST, Step.StepType.JUMP);
+        board.makeStep(westStep);
+        assertNull(board.getPieceAt(new Location(2, 0)));
+        assertSame(whiteDie, board.getPieceAt(new Location(0, 0)));
+        // Test northward step
+        Step northStep = new Step(new Location(0, 0), Direction.NORTH, Step.StepType.JUMP);
+        board.makeStep(northStep);
+        assertNull(board.getPieceAt(new Location(0, 0)));
+        assertSame(whiteDie, board.getPieceAt(new Location(0, 2)));
+
+        // Test white die movement through the corner
+        Die blackDie = board.getPieceAt(new Location(4, 6));
+        // Test westward step
+        Step eastStep = new Step(new Location(4, 6), Direction.EAST, Step.StepType.JUMP);
+        board.makeStep(eastStep);
+        assertNull(board.getPieceAt(new Location(4, 6)));
+        assertSame(blackDie, board.getPieceAt(new Location(6, 6)));
+        // Test northward step
+        Step southStep = new Step(new Location(6, 6), Direction.SOUTH, Step.StepType.JUMP);
+        board.makeStep(southStep);
+        assertNull(board.getPieceAt(new Location(6, 6)));
+        assertSame(blackDie, board.getPieceAt(new Location(6, 4)));
+
     }
 }
