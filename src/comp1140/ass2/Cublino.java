@@ -160,7 +160,7 @@ public class Cublino {
      * @return a valid move for the current game state.
      */
     public static String generateMovePur(String state) {
-        return null; //FIXME Task 11 (D)
+        return new State(state).getLegalSteps().iterator().next().toEncoding(); //FIXME Task 11 (D)
         //FIXME Task 13 (HD): Implement a "smart" generateMove()
     }
 
@@ -177,7 +177,9 @@ public class Cublino {
      * @return 1 if player one has won, 2 if player two has won, otherwise 0.
      */
     public static int isGameOverContra(String state) {
-        return -1; //FIXME Task 14a (HD)
+        State objState = new State(state);
+        return objState.isGameOver() ? objState.getResult().number : 0;
+        //FIXME Task 14a (HD)
     }
 
     /**
@@ -209,7 +211,7 @@ public class Cublino {
      * @return a move for the current game state.
      */
     public static String generateMoveContra(String state) {
-        return null; //FIXME Task 14c (HD)
+        return new State(state).getLegalSteps().iterator().next().toEncoding(); //FIXME Task 14c (HD)
     }
 
 }

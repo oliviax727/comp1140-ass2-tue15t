@@ -79,11 +79,13 @@ public class State {
     }
 
     /**
+     * Generates all legal steps that can be made from the current state.
+     * This method can be used by the Game UI, and a 'smart' move-making AI, and to generally generate moves.
+     *
+     * If the state is GameOver, then getLegalSteps() will return an empty set.
      * getLegalSteps, useful for viewer and smart move generators
      *
-     * 1. No steps if GameOver
-     *
-     * @return An set of all legal steps available.
+     * @return A set of all legal steps available from 'this' state.
      */
     public Set<Step> getLegalSteps() {
         Set<Step> legalSteps = new HashSet<>();
@@ -99,38 +101,65 @@ public class State {
         return legalSteps;
     }
 
+    /**
+     * Helper method of getLegalSteps() that generates all the legal steps starting
+     * at a given location, and then adds them to the legalSteps set.
+     *
+     * For a step to originate at a given location I check,
+     *  1. A die exists at the specified location
+     *  2. The current turn must match the owner of the die at that location.
+     *
+     * @param legalSteps Set of legal steps in which the new steps are added.
+     * @param startLoc Starting location of the steps to be generated.
+     */
     private void addLegalStepsFromLoc(Set<Step> legalSteps, Location startLoc) {
         Die startDie = board.getPieceAt(startLoc);
 
-        // Check die exists at location
+        // Condition #1: Check die exists at location
         if (startDie == null) return;
 
-        // Check that the owner matches the currentTurn
+        // Condition #2: Check that the owner matches the currentTurn
         if (!isTurn(startDie.owner)) return;
 
         if (isFirstStep())
-            addSteps(legalSteps, Step.StepType.TIP, startDie.owner, startLoc); // Tipping Steps
+            addLegalStepsOfType(legalSteps, Step.StepType.TIP, startLoc); // Tipping Steps
         else
              legalSteps.add(new Step()); // End Move Step
 
         // Jumping Steps (Pur only)
-        if (isPur) addSteps(legalSteps, Step.StepType.JUMP, startDie.owner, startLoc);
+        if (isPur) addLegalStepsOfType(legalSteps, Step.StepType.JUMP, startLoc);
     }
 
-    void addSteps(Set<Step> legalSteps, Step.StepType stepType, Player player, Location startLoc) {
-        for (Direction stepDir : Direction.stepDirections(player)) {
+    /**
+     * Helper method of addLegalStepsFromLoc() that generates all the legal steps,
+     * of a given type (either TIP or JUMP), starting at a given location, and then
+     * adds them to the legalSteps set.
+     *
+     * For a tipping or jumping step to be legal, in this method we check
+     *  1. The end location is on the board.
+     *  2. The end location must be unoccupied
+     *  3. For a jump step, the 'middle' location must be occupied.
+     *
+     * @param legalSteps Set of legal steps in which the new steps are added.
+     * @param stepType Type of step to be generated. Either a TIP or a JUMP.
+     * @param startLoc Starting location of the steps to be generated.
+     */
+    private void addLegalStepsOfType(Set<Step> legalSteps, Step.StepType stepType, Location startLoc) {
+        assert !stepType.isEnd();
+
+        for (Direction stepDir : Direction.stepDirections(board.getPieceAt(startLoc).owner)) {
             try {
                 Step step = new Step(startLoc, stepDir, stepType);
 
-                // Check end location is unoccupied
+                // Condition #2: Check end location is unoccupied
                 if (board.getPieceAt(step.getEndLoc()) != null) continue;
 
-                // Check mid location is occupied for Jump
+                // Condition #3: Check middle location is occupied for Jump
                 if (stepType.isJump() && board.getPieceAt(step.getMidLoc()) == null) continue;
 
                 legalSteps.add(step);
             } catch (InvalidParameterException ignored) {
-                // End location is off-board
+                // Condition #1: End location is off-board
             }
         }
     }
@@ -256,9 +285,7 @@ public class State {
         return true;
     }
 
-    /**
-     *
-     * Determines if a step is valid and asserts that the step is well-formed.
+    /** Determines if a step is valid and asserts that the step is well-formed.
      * For the Pur variant, a step is valid if all of the following are true:
      *  1. It represents either a tilt or a jump of a dice.
      *  2. The ending position of the step is not occupied.
@@ -340,14 +367,10 @@ public class State {
     public Result getResult() {
         assert isGameOver();
 
-        if (isPur) {
-            if (board.getScore(WHITE) > board.getScore(BLACK)) return Result.WHITE_WIN;
-            else if (board.getScore(BLACK) > board.getScore(WHITE)) return Result.BLACK_WIN;
-            else return Result.DRAW;
-        } else
-            throw new UnsupportedOperationException(
-                    "The getResult does not yet support the Contra variant."
-            );
+        // Works for both Pur and Contra
+        if (board.getScore(WHITE) > board.getScore(BLACK)) return Result.WHITE_WIN;
+        else if (board.getScore(BLACK) > board.getScore(WHITE)) return Result.BLACK_WIN;
+        else return Result.DRAW;
     }
 
     /**
