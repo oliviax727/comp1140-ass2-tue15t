@@ -64,9 +64,9 @@ public class State {
     }
 
     /**
-     * Updates the game state after a move is played.
+     * Updates the game state after a step is made.
      *
-     * @param step The step (move) that is played.
+     * @param step The step that is made.
      */
     public void applyStep(Step step) {
         if (step.getType().isEnd()) {
@@ -76,6 +76,16 @@ public class State {
             board.makeStep(step);
             locationOfDieInPlay = step.getEndLoc();
         }
+    }
+
+    /**
+     * Updates the game state after a move is made.
+     *
+     * @param move The move that is made.
+     */
+    public void applyMove(Move move) {
+        for (int i = 0; i < move.getMoveLength(); i++)
+            this.applyStep(move.getStep(i));
     }
 
     /**

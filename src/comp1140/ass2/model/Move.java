@@ -34,11 +34,12 @@ public class Move {
      *
      * @param move the encoded move string
      */
-    Move(String move) {
-        assert move.length() % 4 == 0;
+    public Move(String move) {
+        assert move.length() % 2 == 0;
+        assert move.length() >= 4;
 
         ArrayList<Step> steps = new ArrayList<>();
-        for (int i = 0; i < move.length(); i+=4) {
+        for (int i = 0; i < move.length()-2; i+=2) {
             steps.add(new Step(move.substring(i, i+4)));
         }
         steps.add(new Step());

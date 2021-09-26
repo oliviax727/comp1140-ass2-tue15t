@@ -1,5 +1,6 @@
 package comp1140.ass2;
 
+import comp1140.ass2.model.Move;
 import comp1140.ass2.model.State;
 import comp1140.ass2.model.Step;
 
@@ -116,7 +117,7 @@ public class Cublino {
      * 2. All steps in the move are valid.
      * 3. The move contains at least one step.
      * 4. Only the first step may be a tipping step.
-     * 5. The starting and ending positions of the moved dice are different.
+     * 5. The starting and ending positions of the moved dice are different. //TODO Interesting, need to investigate/implement
      *
      * You may assume that all states input into this method will be of the Pur variant and that the state will be
      * valid.
@@ -142,8 +143,10 @@ public class Cublino {
      * @param move a move being played
      * @return the resulting state after the move has been applied
      */
-    public static String applyMovePur(String state, String move) {
-        return null; //FIXME Task 9 (P)
+    public static String applyMovePur(String stateEncoding, String move) {
+        State state = new State(stateEncoding);
+        state.applyMove(new Move(move));
+        return state.toEncoding(); //FIXME Task 9 (P)
     }
 
     /**
@@ -196,8 +199,10 @@ public class Cublino {
      * @param move a move being played
      * @return the resulting state after the move has been applied
      */
-    public static String applyMoveContra(String state, String move) {
-        return null; //FIXME Task 14b (HD)
+    public static String applyMoveContra(String stateEncoding, String move) {
+        State state = new State(stateEncoding);
+        state.applyMove(new Move(move));
+        return state.toEncoding();  //FIXME Task 14b (HD)
     }
 
     /**
