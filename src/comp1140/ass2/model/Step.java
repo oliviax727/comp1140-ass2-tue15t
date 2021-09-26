@@ -212,11 +212,23 @@ public class Step {
      */
     @Override
     public String toString() {
+        return toEncoding();
+
+        // Long form below
+        /*
         if (type != END) {
             return "Step (" + startLoc.toEncoding() + " to " + getEndLoc().toEncoding()
                     + ") with type " + type + " and direction " + dir;
         } else {
             return "Ending Step";
         }
+         */
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Step)
+            return this.toEncoding().equals(((Step) other).toEncoding());
+        return false;
     }
 }
