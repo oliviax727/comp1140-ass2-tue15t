@@ -2,6 +2,8 @@ package comp1140.ass2.model;
 
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 import static comp1140.ass2.model.Player.BLACK;
 import static comp1140.ass2.model.Player.WHITE;
@@ -77,30 +79,58 @@ public class State {
     }
 
     /**
+     * getLegalSteps, useful for viewer and
+     *
      * @return An array of all legal steps (moves) available.
      */
-    public Step[] getLegalSteps() {
+    public Set<Step> getLegalSteps() {
         // No options if GameOver
         if (currentTurn == GAMEOVER) return new Step[]{};
 
+        Set<Step> legalSteps = new HashSet<Step>();
+
         if (isPur) {
-            if (isFirstStep()) {
-                for (Location loc : Location.allLocations()) {
-                    Die dieOption = board.getPieceAt(loc);
-                    //Addif (dieOption.owner)
-                }
-                // tip step
-                // or jumpstep
-            } else {
-                // jumpstep
-                // end
-            }
-            return null;
+            if (isFirstStep())
+                for (Location startLoc : Location.allLocations())
+                    legalSteps.addAll(getLegalStepsFromLoc(startLoc));
+            else
+                return getLegalStepsFromLoc(locationOfDieInPlay);
         } else {
             throw new UnsupportedOperationException(
                     "getLegalSteps does not yet support the Contra variant."
             );
         }
+
+        return legalSteps;
+    }
+
+    public Set<Step> getLegalStepsFromLoc(Location startLoc) {
+        Die startDie = board.getPieceAt(startLoc);
+
+        Set<Step> legalSteps = new HashSet<Step>();
+
+        // Check that the owner matches the currentTurn
+        if (!isTurn(startDie.owner)) return legalSteps;
+
+        if (isPur) {
+            if (isFirstStep()) {
+                for (Direction tipDir : Direction.flatDirections()) {
+
+                }
+                // tip step
+                // or jumpstep
+            } else {
+                //jumpstep
+                //end
+            }
+
+        } else {
+            throw new UnsupportedOperationException(
+                    "getLegalStepsFromLoc does not yet support the Contra variant."
+            );
+        }
+
+        return legalSteps;
     }
 
     /**

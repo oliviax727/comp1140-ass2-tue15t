@@ -18,7 +18,7 @@ public class StateTest {
     }
 
     @Test
-    public void legalStepsTest() {
+    public void getLegalStepsTest() {
 
     }
 
