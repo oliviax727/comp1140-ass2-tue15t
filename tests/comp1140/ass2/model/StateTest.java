@@ -74,7 +74,7 @@ public class StateTest {
             }
 
             // Edited from test cases in generateMovePurTest.java
-            String[] purFirstStepStates = {
+            String[] purStates = {
                     "PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7",
                     "PWb1Wc1Wg1La2Tb2Ld2Wd3ja4ia6ie6vc7vd7vf7vg7",
                     "PWc1Se1La2Pc2Ld2Lg2ga3Gc3ia6ed6ie6vd7vf7vg7",
@@ -100,7 +100,7 @@ public class StateTest {
             };
 
             /// Created by taking the length-4 moves from test cases in generateMovePurTest.java
-            String[][] purFirstStepSteps = {
+            String[][] purSteps = {
                     new String[]{"a1a2", "b1b2", "c1c2", "d1d2", "e1e2", "f1f2", "g1g2"},
                     new String[]{"a2a3", "a2c2", "b1b3", "b1a1", "b1d1", "b2b3", "b2c2", "c1c2", "c1a1", "c1d1", "d2d4", "d2c2", "d2e2", "d3d4", "d3c3", "d3e3", "g1g2", "g1f1"},
                     new String[]{"a2a4", "a2b2", "c1b1", "c1d1", "c2c4", "c2b2", "c2e2", "c3c4", "c3b3", "c3d3", "d2d3", "d2b2", "d2e2", "e1e2", "e1d1", "e1f1", "g2g3", "g2f2"},
@@ -126,15 +126,27 @@ public class StateTest {
             };
 
             @Test
-            @DisplayName("First Step Test (Tipping and Jumping) - Pur")
-            public void purFirstStepTest() {
-                for (int i = 0; i < purFirstStepStates.length; i++) {
+            @DisplayName("Tipping and Jumping Step Test - Pur")
+            public void purTipJumpTest() {
+                for (int i = 0; i < purStates.length; i++) {
                     Set<Step> expected = new HashSet<>();
-                    for (int j = 0; j < purFirstStepSteps[i].length; j++) {
-                        expected.add(new Step(purFirstStepSteps[i][j]));
+                    for (int j = 0; j < purSteps[i].length; j++) {
+                        expected.add(new Step(purSteps[i][j]));
                     }
-                    Set<Step> actual = new State(purFirstStepStates[i]).getLegalSteps();
+                    Set<Step> actual = new State(purStates[i]).getLegalSteps();
                     assertEquals(expected, actual);
+                }
+            }
+
+            @Test
+            @DisplayName("End Move Test - Pur")
+            public void purEndMoveTest() {
+                for (String purState : purStates) {
+                    Step endMove = new Step();
+                    State state = new State(purState);
+                    state.applyStep(state.firstLegalStep());
+                    Set<Step> actual = state.getLegalSteps();
+                    assertTrue(actual.contains(endMove));
                 }
             }
         }
@@ -219,8 +231,8 @@ public class StateTest {
             };
 
             @Test
-            @DisplayName("Step Test (Tipping and Jumping) - Contra")
-            public void contraTest() {
+            @DisplayName("Tipping and Jumping Step Test - Contra")
+            public void contraTipJumpTest() {
                 for (int i = 0; i < contraStates.length; i++) {
                     Set<Step> expected = new HashSet<>();
                     for (int j = 0; j < contraSteps[i].length; j++) {
