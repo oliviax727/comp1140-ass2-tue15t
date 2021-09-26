@@ -89,17 +89,11 @@ public class State {
         // No options if GameOver
         if (currentTurn == GAMEOVER) return legalSteps;
 
-        if (isPur) {
-            if (isFirstStep())
-                for (Location startLoc : Location.allLocations())
-                    legalSteps.addAll(getLegalStepsFromLoc(startLoc));
-            else
-                return getLegalStepsFromLoc(locationOfDieInPlay);
-        } else {
-            throw new UnsupportedOperationException(
-                    "getLegalSteps does not yet support the Contra variant."
-            );
-        }
+        if (isFirstStep())
+            for (Location startLoc : Location.allLocations())
+                legalSteps.addAll(getLegalStepsFromLoc(startLoc));
+        else
+            return getLegalStepsFromLoc(locationOfDieInPlay);
 
         return legalSteps;
     }
@@ -112,8 +106,9 @@ public class State {
         // Check that the owner matches the currentTurn
         if (!isTurn(startDie.owner)) return legalSteps;
 
-        if (isPur) {
+
             if (isFirstStep()) {
+                // Tipping Steps
                 for (Direction tipDir : Direction.stepDirections(startDie.owner)) {
                     try {
                         Step tippingStep = new Step(startLoc, tipDir, Step.StepType.TIP);
@@ -121,25 +116,32 @@ public class State {
                         // Check end location is unoccupied
                         if (board.getPieceAt(tippingStep.getEndLoc()) == null) continue;
 
-
-                    } catch (InvalidParameterException ignored) {}
+                        legalSteps.add(tippingStep);
+                    } catch (InvalidParameterException ignored) {} // End location is off-board
                 }
-                // Tipping Steps
 
-                // - catch InvalidParameterException if invalid input (end onBoard)
-                // - check end location empty
             } else {
                 // End Step
                 legalSteps.add(new Step());
             }
 
-            // Jumping Steps
+            // Jumping Steps (Pur only)
+            if (isPur) {
+                for (Direction jumpDir : Direction.stepDirections(startDie.owner)) {
+                    try {
+                        Step jumpingStep = new Step(startLoc, jumpDir, Step.StepType.JUMP);
 
-        } else {
-            throw new UnsupportedOperationException(
-                    "getLegalStepsFromLoc does not yet support the Contra variant."
-            );
-        }
+                        // Check end location is unoccupied
+                        if (board.getPieceAt(jumpingStep.getEndLoc()) != null) continue;
+
+                        // Check mid location is occupied
+                        if (board.getPieceAt(jumpingStep.getMidLoc()) == null) continue;
+
+                        legalSteps.add(jumpingStep);
+                    } catch (InvalidParameterException ignored) {
+                    } // End location is off-board
+                }
+            }
 
         return legalSteps;
     }
