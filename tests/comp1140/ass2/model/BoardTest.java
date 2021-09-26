@@ -157,6 +157,7 @@ public class BoardTest {
 
     }
 
+    // Copied and aggregated from tests provided.
     public String[] boards = {
             "gb1be1af1ag1Oa2pd2pf2fd3Pc4Ed4Cf5Jb6Dd6Je7",
             "gb1be1af1ag1Oa2pd2pf2fd3Pc4Ed4Cf5Dd6Ue6Je7",
