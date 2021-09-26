@@ -1,10 +1,10 @@
 # New Code for Deliverable D2D
 
-## < uid > < name >
+## u6867384 Zack Noyes
 
 For Deliverable D2D, I contributed the following new statements of original code:
 
-- Added the [makeControls()](https://gitlab.cecs.anu.edu.au/comp1110/comp1140-ass2/-/blob/master/src/comp1140/ass2/gui/Viewer.java#L44-59) function to Viewer class
-- etc.
+- Filled in the [makeStep()](https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/dev/src/comp1140/ass2/model/Board.java#L80-109) method of the Board class.
+- Completed the [associated tests](https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/dev/tests/comp1140/ass2/model/BoardTest.java).
 
-(Follow the example given above to list at least 10 lines of original code contributions made by you, but not substantially more; submit your best. Notice that the example above links directly to the code as well as providing a brief description.   Please follow that example to link to your code.  You can create the link by browsing your code in gitlab, and then clicking on the line number of the first line, and then shift-clicking on the line number of the last line in the region you want to select.  If you do that correctly, the URL for that selection will be in the navigation bar of your browser.  After you commit and push your statement, you should check that all of the links are correctly working.)
+In order to do this task, I also created and modified the constructors of the [Step](https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/dev/src/comp1140/ass2/model/Step.java) class. I am not including this work as it would be "substantially more than 10 lines".
