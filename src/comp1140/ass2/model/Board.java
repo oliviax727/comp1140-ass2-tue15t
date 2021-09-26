@@ -191,8 +191,8 @@ public class Board {
      */
     public String toEncoding() {
         String encoding = "";
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
+        for (int j = 0; j < 7; j++) {
+            for (int i = 0; i < 7; i++) {
                 if (pieces[i][j] != null) {
                     encoding += Character.toString(pieces[i][j].toEncoding()) + (char)(i+97) + "" + (j+1);
                 }

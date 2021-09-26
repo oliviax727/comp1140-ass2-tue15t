@@ -5,7 +5,7 @@ public class ExampleGames {
     public static final String INITIAL_STATE = "PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7";
 
     public static final String[][] FULL_PUR_GAME = {
-            new String[]{"PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7", "d1d2"}
+              new String[]{"PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7", "d1d2"}
             , new String[]{"pWa1Wb1Wc1We1Wf1Wg1Ld2va7vb7vc7vd7ve7vf7vg7", "f7f6"}
             , new String[]{"PWa1Wb1Wc1We1Wf1Wg1Ld2if6va7vb7vc7vd7ve7vg7", "e1e2c2"}
             , new String[]{"pWa1Wb1Wc1Wf1Wg1Lc2Ld2if6va7vb7vc7vd7ve7vg7", "d7d6"}
