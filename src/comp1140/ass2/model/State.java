@@ -98,51 +98,51 @@ public class State {
         return legalSteps;
     }
 
-    public Set<Step> getLegalStepsFromLoc(Location startLoc) {
+    private Set<Step> getLegalStepsFromLoc(Location startLoc) {
         Die startDie = board.getPieceAt(startLoc);
-
         Set<Step> legalSteps = new HashSet<>();
+
+        // Check die exists at location
+        if (startDie == null) return legalSteps;
 
         // Check that the owner matches the currentTurn
         if (!isTurn(startDie.owner)) return legalSteps;
 
+        if (isFirstStep()) {
+            // Tipping Steps
+            for (Direction tipDir : Direction.stepDirections(startDie.owner)) {
+                try {
+                    Step tippingStep = new Step(startLoc, tipDir, Step.StepType.TIP);
 
-            if (isFirstStep()) {
-                // Tipping Steps
-                for (Direction tipDir : Direction.stepDirections(startDie.owner)) {
-                    try {
-                        Step tippingStep = new Step(startLoc, tipDir, Step.StepType.TIP);
+                    // Check end location is unoccupied
+                    if (board.getPieceAt(tippingStep.getEndLoc()) != null) continue;
 
-                        // Check end location is unoccupied
-                        if (board.getPieceAt(tippingStep.getEndLoc()) == null) continue;
-
-                        legalSteps.add(tippingStep);
-                    } catch (InvalidParameterException ignored) {} // End location is off-board
-                }
-
-            } else {
-                // End Step
-                legalSteps.add(new Step());
+                    legalSteps.add(tippingStep);
+                } catch (InvalidParameterException ignored) {} // End location is off-board
             }
+        } else {
+            // End Move Step
+            legalSteps.add(new Step());
+        }
 
-            // Jumping Steps (Pur only)
-            if (isPur) {
-                for (Direction jumpDir : Direction.stepDirections(startDie.owner)) {
-                    try {
-                        Step jumpingStep = new Step(startLoc, jumpDir, Step.StepType.JUMP);
+        // Jumping Steps (Pur only)
+        if (isPur) {
+            for (Direction jumpDir : Direction.stepDirections(startDie.owner)) {
+                try {
+                    Step jumpingStep = new Step(startLoc, jumpDir, Step.StepType.JUMP);
 
-                        // Check end location is unoccupied
-                        if (board.getPieceAt(jumpingStep.getEndLoc()) != null) continue;
+                    // Check end location is unoccupied
+                    if (board.getPieceAt(jumpingStep.getEndLoc()) != null) continue;
 
-                        // Check mid location is occupied
-                        if (board.getPieceAt(jumpingStep.getMidLoc()) == null) continue;
+                    // Check mid location is occupied
+                    if (board.getPieceAt(jumpingStep.getMidLoc()) == null) continue;
 
-                        legalSteps.add(jumpingStep);
-                    } catch (InvalidParameterException ignored) {
-                    } // End location is off-board
+                    legalSteps.add(jumpingStep);
+                } catch (InvalidParameterException ignored) {
+                    // End location is off-board
                 }
             }
-
+        }
         return legalSteps;
     }
 

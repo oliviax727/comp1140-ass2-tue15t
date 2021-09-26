@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Timeout;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;
 
-//TODO State Testing (Zack/Andrew)
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class StateTest {
     @Test
@@ -17,19 +16,33 @@ public class StateTest {
         }
     }
 
+    // Gameover, pur + contra (use gameover states)
+    // No tipping step on later step
+    // No end move on first step
+    // General First moves tests
+    // General later-move tests
+    // Test no steps available
+
     @Test
     public void getLegalStepsTest() {
+        State state = new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7");
 
+        for (Step step : state.getLegalSteps()) {
+            //System.out.println(step);
+            System.out.println(step.toEncoding());
+        }
     }
 
     @Test
     public void gameOverAndResultsTest() {
-
+        // TODO
+        // Covered by isGameOverPurTest and isGameOverContraTest.
     }
 
     @Test
     public void scoreTest() {
-
+        // TODO
+        // Covered by isGameOverPurTest.
     }
 
     public String[] states = {
