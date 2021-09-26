@@ -12,6 +12,7 @@ public class Step {
         TIP, JUMP, END;
         public boolean isEnd() { return this == END; }
         public boolean isTip() { return this == TIP; }
+        public boolean isJump() { return this == JUMP; }
     }
 
     private Location startLoc; // Location of the dice at the dice preceding the step.

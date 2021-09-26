@@ -12,7 +12,7 @@ import static comp1140.ass2.model.Turn.*;
 // Represents a game state
 public class State {
 
-    private Board board; // Game board
+    private final Board board; // Game board
     private Turn currentTurn; // Current turn
     public final boolean isPur; // Is the game Cublino Pur or Contra?
 
@@ -81,69 +81,58 @@ public class State {
     /**
      * getLegalSteps, useful for viewer and smart move generators
      *
+     * 1. No steps if GameOver
+     *
      * @return An set of all legal steps available.
      */
     public Set<Step> getLegalSteps() {
         Set<Step> legalSteps = new HashSet<>();
 
-        // No options if GameOver
         if (currentTurn == GAMEOVER) return legalSteps;
 
         if (isFirstStep())
-            for (Location startLoc : Location.allLocations())
-                legalSteps.addAll(getLegalStepsFromLoc(startLoc));
+            for (Location startLoc : Location.allLocations()) // Can move 'any' die.
+                addLegalStepsFromLoc(legalSteps, startLoc);
         else
-            return getLegalStepsFromLoc(locationOfDieInPlay);
+            addLegalStepsFromLoc(legalSteps, locationOfDieInPlay); // Must keep moving the same die.
 
         return legalSteps;
     }
 
-    private Set<Step> getLegalStepsFromLoc(Location startLoc) {
+    private void addLegalStepsFromLoc(Set<Step> legalSteps, Location startLoc) {
         Die startDie = board.getPieceAt(startLoc);
-        Set<Step> legalSteps = new HashSet<>();
 
         // Check die exists at location
-        if (startDie == null) return legalSteps;
+        if (startDie == null) return;
 
         // Check that the owner matches the currentTurn
-        if (!isTurn(startDie.owner)) return legalSteps;
+        if (!isTurn(startDie.owner)) return;
 
-        if (isFirstStep()) {
-            // Tipping Steps
-            for (Direction tipDir : Direction.stepDirections(startDie.owner)) {
-                try {
-                    Step tippingStep = new Step(startLoc, tipDir, Step.StepType.TIP);
-
-                    // Check end location is unoccupied
-                    if (board.getPieceAt(tippingStep.getEndLoc()) != null) continue;
-
-                    legalSteps.add(tippingStep);
-                } catch (InvalidParameterException ignored) {} // End location is off-board
-            }
-        } else {
-            // End Move Step
-            legalSteps.add(new Step());
-        }
+        if (isFirstStep())
+            addSteps(legalSteps, Step.StepType.TIP, startDie.owner, startLoc); // Tipping Steps
+        else
+             legalSteps.add(new Step()); // End Move Step
 
         // Jumping Steps (Pur only)
-        if (isPur) {
-            for (Direction jumpDir : Direction.stepDirections(startDie.owner)) {
-                try {
-                    Step jumpingStep = new Step(startLoc, jumpDir, Step.StepType.JUMP);
+        if (isPur) addSteps(legalSteps, Step.StepType.JUMP, startDie.owner, startLoc);
+    }
 
-                    // Check end location is unoccupied
-                    if (board.getPieceAt(jumpingStep.getEndLoc()) != null) continue;
+    void addSteps(Set<Step> legalSteps, Step.StepType stepType, Player player, Location startLoc) {
+        for (Direction stepDir : Direction.stepDirections(player)) {
+            try {
+                Step step = new Step(startLoc, stepDir, stepType);
 
-                    // Check mid location is occupied
-                    if (board.getPieceAt(jumpingStep.getMidLoc()) == null) continue;
+                // Check end location is unoccupied
+                if (board.getPieceAt(step.getEndLoc()) != null) continue;
 
-                    legalSteps.add(jumpingStep);
-                } catch (InvalidParameterException ignored) {
-                    // End location is off-board
-                }
+                // Check mid location is occupied for Jump
+                if (stepType.isJump() && board.getPieceAt(step.getMidLoc()) == null) continue;
+
+                legalSteps.add(step);
+            } catch (InvalidParameterException ignored) {
+                // End location is off-board
             }
         }
-        return legalSteps;
     }
 
     /**
