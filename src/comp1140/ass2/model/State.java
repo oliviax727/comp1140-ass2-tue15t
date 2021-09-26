@@ -80,8 +80,15 @@ public class State {
      * @return An array of all legal steps (moves) available.
      */
     public Step[] getLegalSteps() {
+        // No options if GameOver
+        if (currentTurn == GAMEOVER) return new Step[]{};
+
         if (isPur) {
             if (isFirstStep()) {
+                for (Location loc : Location.allLocations()) {
+                    Die dieOption = board.getPieceAt(loc);
+                    //Addif (dieOption.owner)
+                }
                 // tip step
                 // or jumpstep
             } else {
@@ -284,6 +291,15 @@ public class State {
             return whiteEndDice.size() == 7 || blackEndDice.size() == 7;
         else
             return whiteEndDice.size() > 0 || blackEndDice.size() > 0;
+    }
+
+    /**
+     * @return Is the current turn 'player's Turn.
+     */
+    public boolean isTurn(Player player) {
+        if (player == BLACK && currentTurn == BLACK_TURN) return true;
+        if (player == WHITE && currentTurn == WHITE_TURN) return true;
+        return false;
     }
 
     /**
