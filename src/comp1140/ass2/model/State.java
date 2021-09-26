@@ -84,10 +84,10 @@ public class State {
      * @return An array of all legal steps (moves) available.
      */
     public Set<Step> getLegalSteps() {
-        // No options if GameOver
-        if (currentTurn == GAMEOVER) return new Step[]{};
-
         Set<Step> legalSteps = new HashSet<Step>();
+
+        // No options if GameOver
+        if (currentTurn == GAMEOVER) return legalSteps;
 
         if (isPur) {
             if (isFirstStep())
