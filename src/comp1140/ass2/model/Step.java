@@ -1,6 +1,7 @@
 package comp1140.ass2.model;
 
 import java.security.InvalidParameterException;
+import java.util.Objects;
 
 import static comp1140.ass2.model.Step.StepType.END;
 import static comp1140.ass2.model.Step.StepType.JUMP;
@@ -212,7 +213,7 @@ public class Step {
      */
     @Override
     public String toString() {
-        return toEncoding();
+        return  (type != END) ? toEncoding() : "End.";
 
         // Long form below
         /*
@@ -226,9 +227,14 @@ public class Step {
     }
 
     @Override
+    public int hashCode() {
+        return Objects.hash(toString());
+    }
+
+    @Override
     public boolean equals(Object other) {
         if (other instanceof Step)
-            return this.toEncoding().equals(((Step) other).toEncoding());
+            return this.toString().equals(other.toString());
         return false;
     }
 }

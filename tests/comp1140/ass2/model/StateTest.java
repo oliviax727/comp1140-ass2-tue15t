@@ -63,21 +63,13 @@ public class StateTest {
 
     @Test
     public void getLegalStepsTest() {
-//        State state = new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7");
-//
-//        for (Step step : state.getLegalSteps()) {
-//            //System.out.println(step);
-//            System.out.println(step.toEncoding());
-//        }
-
         for (int i = 0; i < contraStates.length; i++) {
-
             Set<Step> expected = new HashSet<>();
             for (int j = 0; j < contraSteps[i].length; j++) {
                 expected.add(new Step(contraSteps[i][j]));
             }
             Set<Step> actual = new State(contraStates[i]).getLegalSteps();
-            System.out.println(expected.equals(actual));
+
             assertEquals(expected, actual);
         }
     }
