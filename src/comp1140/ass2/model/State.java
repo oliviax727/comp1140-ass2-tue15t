@@ -76,6 +76,7 @@ public class State {
             board.makeStep(step);
             locationOfDieInPlay = step.getEndLoc();
         }
+        // TODO Implement Contra battles to pass applyMoveContra
     }
 
     /**

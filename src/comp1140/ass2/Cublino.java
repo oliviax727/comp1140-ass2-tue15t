@@ -139,7 +139,7 @@ public class Cublino {
      * You may assume that all states input into this method will be of the Pur variant and that the state will be
      * valid.
      *
-     * @param state a Pur game state
+     * @param stateEncoding a Pur game state
      * @param move a move being played
      * @return the resulting state after the move has been applied
      */
@@ -195,7 +195,7 @@ public class Cublino {
      * You may assume that all states input into this method will be of the Contra variant and that the state will be
      * valid.
      *
-     * @param state a Contra game state
+     * @param stateEncoding a Contra game state
      * @param move a move being played
      * @return the resulting state after the move has been applied
      */
@@ -212,7 +212,7 @@ public class Cublino {
      * You may assume that all states input into this method will be of the Contra variant and that the state will be
      * valid.
      *
-     * @param state the Pur game state
+     * @param state the Contra game state
      * @return a move for the current game state.
      */
     public static String generateMoveContra(String state) {
