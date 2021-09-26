@@ -79,12 +79,12 @@ public class State {
     }
 
     /**
-     * getLegalSteps, useful for viewer and
+     * getLegalSteps, useful for viewer and smart move generators
      *
-     * @return An array of all legal steps (moves) available.
+     * @return An set of all legal steps available.
      */
     public Set<Step> getLegalSteps() {
-        Set<Step> legalSteps = new HashSet<Step>();
+        Set<Step> legalSteps = new HashSet<>();
 
         // No options if GameOver
         if (currentTurn == GAMEOVER) return legalSteps;
@@ -107,22 +107,33 @@ public class State {
     public Set<Step> getLegalStepsFromLoc(Location startLoc) {
         Die startDie = board.getPieceAt(startLoc);
 
-        Set<Step> legalSteps = new HashSet<Step>();
+        Set<Step> legalSteps = new HashSet<>();
 
         // Check that the owner matches the currentTurn
         if (!isTurn(startDie.owner)) return legalSteps;
 
         if (isPur) {
             if (isFirstStep()) {
-                for (Direction tipDir : Direction.flatDirections()) {
+                for (Direction tipDir : Direction.stepDirections(startDie.owner)) {
+                    try {
+                        Step tippingStep = new Step(startLoc, tipDir, Step.StepType.TIP);
 
+                        // Check end location is unoccupied
+                        if (board.getPieceAt(tippingStep.getEndLoc()) == null) continue;
+
+
+                    } catch (InvalidParameterException ignored) {}
                 }
-                // tip step
-                // or jumpstep
+                // Tipping Steps
+
+                // - catch InvalidParameterException if invalid input (end onBoard)
+                // - check end location empty
             } else {
-                //jumpstep
-                //end
+                // End Step
+                legalSteps.add(new Step());
             }
+
+            // Jumping Steps
 
         } else {
             throw new UnsupportedOperationException(

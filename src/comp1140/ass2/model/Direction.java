@@ -10,9 +10,10 @@ public enum Direction {
     DOWN;
 
     /**
-     * @return List of directions in the horizontal plane.
+     * @return List of directions to the left, right, or ahead of the player.
      */
-    public static Direction[] flatDirections() {
-        return new Direction[]{NORTH, EAST, SOUTH, WEST};
+    public static Direction[] stepDirections(Player player) {
+        if (player == Player.BLACK) return new Direction[]{EAST, SOUTH, WEST};
+        else return new Direction[]{NORTH, EAST, WEST};
     }
 }
