@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -74,14 +75,6 @@ public class HeuristicTest {
             "Pgb1vc1cd1rf1pg1ea2gg2Ka6Oa7Wb7Vc7Ud7Ce7Bf7"
     };
 
-    private class HeuristicSampleTest extends Heuristic {
-        protected final int[][] boardWeights;
-
-        HeuristicSampleTest(int[][] board) {
-            boardWeights = board;
-        }
-    }
-
     // Boards are assumed to be properly formed - this test will
     // be re-formatted later to account for board variations.
     @Test
@@ -94,30 +87,28 @@ public class HeuristicTest {
                 }
             }
         }
-        HeuristicSampleTest heu = null;
         for (int i = 0; i < 11; i++) {
             int[][] board = simpleBoards[i];
-            heu = new HeuristicSampleTest(board);
-            assertEquals(i*49, heu.sumBoard());
-            assertEquals(i, heu.avgBoard());
+            assertEquals(i*49, Heuristic.sumBoard(board));
+            assertEquals(i, Heuristic.avgBoard(board));
         }
     }
 
     // Whether it's Pur or Contra is irrelevant
     @Test
     public void simpleHeuristicTest() {
-        State state = null;
+        State state;
         SimpleHeuristic heu = new SimpleHeuristic();
         for (String gameo : purGameOverStates) {
             state = new State(gameo);
             if (state.getResult() == Result.DRAW) { assertEquals(heu.getHeuristic(state, Player.BLACK), 0); }
             else if (state.getResult() == Result.BLACK_WIN) {
                 assertEquals(Heuristic.infinity, heu.getHeuristic(state, Player.BLACK));
-                assertEquals(- Heuristic.infinity, heu.getHeuristic(state, Player.BLACK));
+                assertEquals(- Heuristic.infinity, heu.getHeuristic(state, Player.WHITE));
             }
             else {
                 assertEquals(Heuristic.infinity, heu.getHeuristic(state, Player.WHITE));
-                assertEquals(- Heuristic.infinity, heu.getHeuristic(state, Player.WHITE));
+                assertEquals(- Heuristic.infinity, heu.getHeuristic(state, Player.BLACK));
             }
         }
 

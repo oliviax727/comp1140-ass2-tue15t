@@ -25,6 +25,6 @@ public class SimpleHeuristic extends Heuristic {
             else if (State.toPlayer(currentState.getResult()) == currentPlayer) { return Heuristic.infinity; }
             else { return - 1 * Heuristic.infinity; }
         }
-        return super.sumBoard(); //* currentState.getBoard().getScore(currentPlayer);
+        return Heuristic.avgBoard(boardWeights); //* currentState.getBoard().getScore(currentPlayer);
     }
 }
