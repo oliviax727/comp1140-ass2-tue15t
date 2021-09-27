@@ -24,8 +24,29 @@ public class StateTest {
     // Test end move
     // Check each condition
     // INCLUDE ERROR MESSAGES LIKE generateMoveContraTest WITH errorPrefix
+    // Add comments, and an overview summary of. List three types of steps, and two games types
 
     // Copied from generateMoveContraTest.java
+
+    /**
+     * Tests a variety of cases for the getLegalSteps() method, which generates
+     * a set of legal moves.
+     *
+     * I have made sure to test that,
+     *  - the tipping and jumping steps generated exactly match
+     *    the expected set of tests
+     *  - the 'end move' step is included if and only if a step has been played
+     *  - the method returns an empty set when the game is finished
+     *
+     * For each of these cases, I have implement separate tests for both,
+     *  - the Pur variant, and
+     *  - the Contra variant
+     *
+     * The testing cases in this test group are based upon the test case data
+     * provided, with minor modifications as a result of differences between
+     * moves and steps.
+     *
+     */
     @Nested
     @DisplayName("getLegalSteps() Tests")
     class getLegalStepsTests {
@@ -63,6 +84,10 @@ public class StateTest {
                     "pga1gb1pc1fd1ue1bg1jb2Aa7Hb7Jc7Dd7Be7Kf7Vg7"
             };
 
+            /**
+             * Checks getLegalSteps returns an empty set when the game is
+             * finished,
+             */
             @Test
             @DisplayName("Game-over Test - Pur")
             public void purGameOverTest() {
