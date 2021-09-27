@@ -75,9 +75,11 @@ public class Move {
      * @return encoding; the encoded move string
      */
     public String toEncoding() {
-        String encoding = "";
+
+        String encoding = steps.get(0).getStartLoc().toEncoding();
         for (Step step: steps) {
-            encoding += step.toEncoding();
+            if (!step.getType().isEnd())
+                encoding += step.getEndLoc().toEncoding();
         }
         return encoding;
     }
