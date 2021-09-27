@@ -3,16 +3,8 @@ package comp1140.ass2.ai;
 import comp1140.ass2.model.Player;
 import comp1140.ass2.model.Result;
 import comp1140.ass2.model.State;
-import javafx.util.Pair;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
-
-
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;

@@ -27,6 +27,9 @@ declaration: >-
 #
 # Add as many "name+comment" entries as necessary
 # (or remove it altogether if you haven't collaborated with anyone)
+collaboration:
+  - name: Zack Noyes (Group Member)
+    comment: Repurposed his test cases array>-
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
@@ -35,6 +38,10 @@ declaration: >-
 #
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
+code:
+  - comment: Test cases for Cublino Pur game states
+    url: https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/dev/tests/comp1140/ass2/model/StateTest.java
+    licence: n/a
 
 # Use this to list any assets (artwork, sound, etc) that you used.
 # Provide a comment explaining your use of that asset and the URL
