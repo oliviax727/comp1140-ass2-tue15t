@@ -37,6 +37,14 @@ public class StateTest {
     @Nested
     @DisplayName("getLegalSteps() Tests")
     class getLegalStepsTests {
+        // Error message builder.
+        String errorMsg(String state) {
+            return """
+                    The method getLegalSteps() in model.State returned the
+                    incorrect set of legal steps for the state:
+                    """ + "    " + state + "\n";
+        }
+
         @Nested
         @DisplayName("Cublino Pur Tests")
         class purTests {
@@ -81,7 +89,7 @@ public class StateTest {
                 for (String purState : purGameOverStates) {
                     Set<Step> expected = new HashSet<>();
                     Set<Step> actual = new State(purState).getLegalSteps();
-                    assertEquals(expected, actual);
+                    assertEquals(expected, actual, errorMsg(purState));
                 }
             }
 
@@ -153,7 +161,7 @@ public class StateTest {
                         expected.add(new Step(purSteps[i][j]));
                     }
                     Set<Step> actual = new State(purStates[i]).getLegalSteps();
-                    assertEquals(expected, actual);
+                    assertEquals(expected, actual, errorMsg(purStates[i]));
                 }
             }
 
@@ -169,7 +177,9 @@ public class StateTest {
                     State state = new State(purState);
                     state.applyStep(state.firstLegalStep());
                     Set<Step> actual = state.getLegalSteps();
-                    assertTrue(actual.contains(endMove));
+                    String message = errorMsg(state.toEncoding())
+                            + "\nThe set is missing the end move step.";
+                    assertTrue(actual.contains(endMove), message);
                 }
             }
         }
@@ -217,7 +227,7 @@ public class StateTest {
                 for (String contraState : contraGameOverStates) {
                     Set<Step> expected = new HashSet<>();
                     Set<Step> actual = new State(contraState).getLegalSteps();
-                    assertEquals(expected, actual);
+                    assertEquals(expected, actual, errorMsg(contraState));
                 }
             }
 
@@ -274,7 +284,7 @@ public class StateTest {
                     }
                     Set<Step> actual = new State(contraStates[i]).getLegalSteps();
 
-                    assertEquals(expected, actual);
+                    assertEquals(expected, actual, errorMsg(contraStates[i]));
                 }
             }
 
@@ -293,7 +303,7 @@ public class StateTest {
                     State state = new State(contraState);
                     state.applyStep(state.firstLegalStep());
                     Set<Step> actual = state.getLegalSteps();
-                    assertEquals(expected, actual);
+                    assertEquals(expected, actual, errorMsg(state.toEncoding()));
                 }
             }
         }
