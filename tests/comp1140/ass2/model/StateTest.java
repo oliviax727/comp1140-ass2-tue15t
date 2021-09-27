@@ -15,19 +15,6 @@ import static org.junit.jupiter.api.Assertions.*;
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class StateTest {
 
-    // Gameover, pur + contra (use gameover states)
-    // No tipping step on later step
-    // No end move on first step
-    // General First moves tests
-    // General later-move tests
-    // Test no steps available
-    // Test end move
-    // Check each condition
-    // INCLUDE ERROR MESSAGES LIKE generateMoveContraTest WITH errorPrefix
-    // Add comments, and an overview summary of. List three types of steps, and two games types
-
-    // Copied from generateMoveContraTest.java
-
     /**
      * Tests a variety of cases for the getLegalSteps() method, which generates
      * a set of legal moves.
@@ -86,7 +73,7 @@ public class StateTest {
 
             /**
              * Checks getLegalSteps returns an empty set when the game is
-             * finished,
+             * finished, for the Pur variant.
              */
             @Test
             @DisplayName("Game-over Test - Pur")
@@ -150,6 +137,13 @@ public class StateTest {
                     new String[]{"a6b6", "e7g7", "f7g7"}
             };
 
+            /**
+             * Checks getLegalSteps returns *exactly* the correct set of steps
+             * available, for the Pur variant.
+             *
+             * The steps in the sets will be either tipping steps or jumping
+             * steps. This case tests the first step of a move.
+             */
             @Test
             @DisplayName("Tipping and Jumping Step Test - Pur")
             public void purTipJumpTest() {
@@ -163,6 +157,10 @@ public class StateTest {
                 }
             }
 
+            /**
+             * Checks that the 'end move' step is included in the case where a
+             * step has been played in a move
+             */
             @Test
             @DisplayName("End Move Test - Pur")
             public void purEndMoveTest() {
@@ -209,6 +207,10 @@ public class StateTest {
                     "pga1gb1pc1fd1ue1bg1jb2Aa7Hb7Jc7Dd7Be7Kf7Vg7"
             };
 
+            /**
+             * Checks getLegalSteps returns an empty set when the game is
+             * finished, for the Contra variant.
+             */
             @Test
             @DisplayName("Game-over Test - Contra")
             public void contraGameOverTest() {
@@ -255,6 +257,13 @@ public class StateTest {
                     new String[]{"d5d4", "d5c5", "d5e5", "f7f6", "f7e7", "f7g7", "g5g4", "g5f5"}
             };
 
+            /**
+             * Checks getLegalSteps returns *exactly* the correct set of steps
+             * available, for the Contra variant.
+             *
+             * The steps in the sets will be either tipping steps or jumping
+             * steps.
+             */
             @Test
             @DisplayName("Tipping and Jumping Step Test - Contra")
             public void contraTipJumpTest() {
@@ -269,6 +278,11 @@ public class StateTest {
                 }
             }
 
+            /**
+             * Checks that the 'end move' step is the only step available once
+             * a first step has been made (unlike the Pur variant that allows
+             * chains of jumping steps).
+             */
             @Test
             @DisplayName("End Move Test - Contra")
             public void contraEndMoveTest() {
