@@ -3,6 +3,7 @@ package comp1140.ass2.ai;
 import comp1140.ass2.model.Player;
 import comp1140.ass2.model.Result;
 import comp1140.ass2.model.State;
+import javafx.util.Pair;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -50,7 +51,7 @@ public class HeuristicTest {
     };
 
     // This was originally constructed by Zack Noyes (A group member)
-    String[] purStates = {
+    private final String[] purStates = {
             "PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7",
             "PWb1Wc1Wg1La2Tb2Ld2Wd3ja4ia6ie6vc7vd7vf7vg7",
             "PWc1Se1La2Pc2Ld2Lg2ga3Gc3ia6ed6ie6vd7vf7vg7",
@@ -75,8 +76,25 @@ public class HeuristicTest {
             "Pgb1vc1cd1rf1pg1ea2gg2Ka6Oa7Wb7Vc7Ud7Ce7Bf7"
     };
 
-    // Boards are assumed to be properly formed - this test will
-    // be re-formatted later to account for board variations.
+    // All strings must have 49 characters and are all numbers 0-9
+    private int[][] encodingToHBoard(String enc) {
+        int[][] ret = new int[7][7];
+        for (int i = 0; i < 49; i+=7) {
+            for (int j = 0; j < 7; j++) {
+                ret[i/7][j] = enc.charAt(i+j) - 48;
+            }
+        }
+        return ret;
+    }
+
+    // More board variations will be added as we encounter more unfound edge cases
+    private final String[][] sampleBoardsAndScores = new String[][]{
+            new String[]{"1234567123456712345671234567123456712345671234567", "28"},
+            new String[]{"2121212212121221212122121212212121221212122121212", "11"},
+            new String[]{"9876543987654398765439876543987654398765439876543", "42"},
+            new String[]{"1001011100101110010111001011100101110010111001011", "4"}
+    };
+
     @Test
     public void sumBoardTest() {
         int[][][] simpleBoards = new int[11][7][7];
@@ -91,6 +109,12 @@ public class HeuristicTest {
             int[][] board = simpleBoards[i];
             assertEquals(i*49, Heuristic.sumBoard(board));
             assertEquals(i, Heuristic.avgBoard(board));
+        }
+        for (String[] tests: sampleBoardsAndScores) {
+            int[][] board = encodingToHBoard(tests[0]);
+            int avgScore = Integer.parseInt(tests[1]);
+            assertEquals(avgScore*7, Heuristic.sumBoard(board));
+            assertEquals(avgScore/7, Heuristic.avgBoard(board));
         }
     }
 
