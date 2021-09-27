@@ -35,8 +35,7 @@ public class StateTest {
      *
      */
     @Nested
-    @DisplayName("getLegalSteps() Tests")
-    class getLegalStepsTests {
+    class getLegalStepsTest {
         // Error message builder.
         String errorMsg(String state) {
             return """
@@ -47,7 +46,7 @@ public class StateTest {
 
         @Nested
         @DisplayName("Cublino Pur Tests")
-        class purTests {
+        class purTest {
 
             // Copied from isGameOverPurTest.java
             String[] purGameOverStates = {
@@ -186,7 +185,7 @@ public class StateTest {
 
         @Nested
         @DisplayName("Cublino Contra Tests")
-        class contraTests {
+        class contraTest {
             // Copied from isGameOverContraTest.java
             String[] contraGameOverStates = {
                     "pna1jb1lc1re1rf1ng1fa2Ga7Vb7Fc7Ad7Oe7Gf7Bg7",

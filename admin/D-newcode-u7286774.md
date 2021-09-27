@@ -1,10 +1,10 @@
 # New Code for Deliverable D2D
 
-## < uid > < name >
+## u7286774 Andrew Kerr
 
-For Deliverable D2D, I contributed the following new statements of original code:
+For Deliverable D2D, I worked on the SVG mockups for the Cublino Game, and implemented code across the project to complete tasks 9, 11, 14a, 14b, and 14c.
 
-- Added the [makeControls()](https://gitlab.cecs.anu.edu.au/comp1110/comp1140-ass2/-/blob/master/src/comp1140/ass2/gui/Viewer.java#L44-59) function to Viewer class
-- etc.
+The new code I wish to submit for D2D is,
 
-(Follow the example given above to list at least 10 lines of original code contributions made by you, but not substantially more; submit your best. Notice that the example above links directly to the code as well as providing a brief description.   Please follow that example to link to your code.  You can create the link by browsing your code in gitlab, and then clicking on the line number of the first line, and then shift-clicking on the line number of the last line in the region you want to select.  If you do that correctly, the URL for that selection will be in the navigation bar of your browser.  After you commit and push your statement, you should check that all of the links are correctly working.)
+- the [getLegalSteps()]() function in the State class along with its associated helper functions [addLegalStepsFromLoc]() and [addLegalStepsOfType]()
+- and its associated unit test [getLegalStepsTest]() in the StateTest class
