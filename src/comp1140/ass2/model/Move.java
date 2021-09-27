@@ -36,7 +36,6 @@ public class Move {
      */
     public Move(String move) {
         assert move.length() % 2 == 0;
-        assert move.length() >= 4;
 
         ArrayList<Step> steps = new ArrayList<>();
         for (int i = 0; i < move.length()-2; i+=2) {

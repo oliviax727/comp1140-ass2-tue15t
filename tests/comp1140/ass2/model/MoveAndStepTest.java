@@ -49,10 +49,9 @@ public class MoveAndStepTest {
     // The move doesn't have to be valid, just well-formed and on-board.
     // This is not a big set, but it covers every edge case.
     String[] pass = {
-            "a1b1b1b2b2c2c2c3c3d3d3d4d4e4e4e5e5f5f5f6f6g6g6g7",
+            "a1b1b2c2c3d3d4e4e5f5f6g6g7",
             "a1b1",
-            "a1b1a1b1a1b1a1b1a1b1a1b1a1b1a1b1a1b1",
-            ""
+            "a1b1a1b1a1b1a1b1a1b1a1b1a1b1a1b1a1b1"
     };
 
     @Test
@@ -83,7 +82,7 @@ public class MoveAndStepTest {
     public void addStepTest() {
         for (String p: pass) {
             Move m = new Move(p); m.addStep(new Step(pass[1]));
-            assertEquals(p+pass[1], m.toEncoding());
+            assertEquals(p+pass[1].substring(2, 4), m.toEncoding());
         }
     }
 
