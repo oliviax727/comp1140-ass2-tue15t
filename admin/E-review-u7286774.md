@@ -4,7 +4,7 @@
 
 **Reviewing code written by:** Andrew Kerr, u7286774
 
-**Component:** `State.getLegalSteps`, and it's private helper functions `State.addLegalStepsFromLoc` and `State.addLegalStepsOfType`.
+**Component:** `State.getLegalSteps`, and its private helper functions `State.addLegalStepsFromLoc` and `State.addLegalStepsOfType`.
 
 ### Comments
 
