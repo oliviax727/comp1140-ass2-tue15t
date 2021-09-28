@@ -14,6 +14,7 @@ public class Agent {
      * @param player Black or white
      * @param moveMaker Part that decides the move
      * @param name Name of the player (e.g. AI)
+     * @author Olivia
      */
     Agent(Player player, MoveMaker moveMaker, String name) {
         this.player = player;
@@ -21,22 +22,29 @@ public class Agent {
         this.name = name;
     }
 
-    // Set the maximum amount of time the player can decide a move
+    /**
+     * Set the maximum amount of time the player can decide a move
+     * @param moveTime the amount of time
+     * @author Olivia
+     */
     public void setMoveTime(int moveTime) { this.moveTime = moveTime; }
 
     /**
      * @return String representation of Agent
+     * @author Olivia
      */
     @Override
     public String toString() { return "Agent "+name+" playing as "+player; }
 
     /**
      * @return player
+     * @author Olivia
      */
     public Player getPlayer() { return player; }
 
     /**
      * @return Name of player (name)
+     * @author OLivia
      */
     public String getName() {
         return name;

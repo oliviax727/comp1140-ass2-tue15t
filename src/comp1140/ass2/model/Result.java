@@ -12,6 +12,7 @@ public enum Result {
     /**
      * Constructs a result object based on a number to be used
      * @param number the number that should be used
+     * @author Zack
      */
     Result(int number) {
         this.number = number;

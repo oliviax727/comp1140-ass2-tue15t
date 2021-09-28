@@ -44,6 +44,7 @@ public class Die {
      *
      * @param owner The owner of the die
      * @param values The initial net of the die
+     * @author Zack
       */
     Die (Player owner, int[] values) {
         this.values = values.clone();
@@ -53,6 +54,7 @@ public class Die {
 
     /**
      * @return a deep copy of the die object
+     * @author Zack
      */
     public Die deepCopy() {
         // Note that this array is deep copied by the constructor above
@@ -63,6 +65,7 @@ public class Die {
      * Construct a default starting die for the owner given.
      *
      * @param owner The Die's owner
+     * @author OLivia
      */
     public Die (Player owner) {
         this.values = owner == Player.BLACK ? INITIAL_BLACK : INITIAL_WHITE;
@@ -73,6 +76,7 @@ public class Die {
      * Constructs a die based on a decoding string - asserts that the encoding is valid.
      *
      * @param character The Die encoding - contains information about both it's state and owner
+     * @author Olivia, modified by Zack
      */
     public Die(char character) {
         /*
@@ -122,6 +126,7 @@ public class Die {
      * Rotate die in direction.
      *
      * @param dir Direction of tipping the die
+     * @author Olivia
      */
     public void tipTo(Direction dir) {
         if (dir == Direction.UP || dir == Direction.DOWN) {
@@ -136,11 +141,14 @@ public class Die {
      *
      * @param dir Direction of the die face
      * @return the value of the dice face in the given direction
+     * @author Olivia
      */
     public int getValueAt(Direction dir) { return values[dir.ordinal()]; }
 
-
-
+    /**
+     * @return the die represented as a string
+     * @author Olivia
+     */
     @Override
     public String toString() {
         String valueString = "{";
@@ -159,6 +167,7 @@ public class Die {
      * - Top and bottom rotations follow right-hand rule e.g. Top = Rotate Anticlockwise
      *
      * @param dir the direction of rotation
+     * @author Olivia
     */
     private void rotate(Direction dir) { rotate(dir.ordinal()); }
 
@@ -167,6 +176,7 @@ public class Die {
      * Method is protected for testing purposes.
      *
      * @param x the direction of rotation as an int
+     * @author Olivia
      */
     protected void rotate(int x) {
         int[] temp = new int[6];
@@ -180,6 +190,7 @@ public class Die {
      * Returns a die as an encoding character.
      *
      * @return a character that encodes the Die object
+     * @author Olivia
      */
     public char toEncoding() {
         int front = getValueAt(Direction.NORTH); int top = getValueAt(Direction.UP);
@@ -200,6 +211,7 @@ public class Die {
      *
      * @param character the character to check
      * @return true if the character is valid, false otherwise
+     * @author Zack
      */
     public static boolean isValidCharacter(char character) {
         return (character >= 65 && character <= 88) || // A-X

@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 /**
  * Group for the dice on the board. However, this does not render the 'board' itself,
  * which is instead apart of the background.
+ * @author Andrew, some modifications by Zack
  */
 public class BoardUI extends Group {
     /* Board dimensions */
@@ -32,6 +33,7 @@ public class BoardUI extends Group {
      * @param isViewClassic true if the dice should be displaced with the
      *                      "classic" view, false otherwise.
      * @param UIDelegate the delegate to call when die events happen
+     * @author Andrew
      */
     BoardUI (Board board, int BOARD_X, int BOARD_Y, boolean isViewClassic, UIDelegate UIDelegate) {
         super();

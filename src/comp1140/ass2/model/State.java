@@ -24,6 +24,7 @@ public class State {
      * which has been confirmed in Piazza post @1051.
      *
      * @param isPur a boolean indicating if the game is of the Pur variant
+     * @author Olivia, modified by Zack
      */
     public State(boolean isPur) {
         this.isPur = isPur;
@@ -35,6 +36,7 @@ public class State {
      * Constructs a state based on a placement string.
      *
      * @param encoding The State placement string
+     * @author Olivia, modified by Zack
      */
     public State(String encoding) {
         assert (isValid(encoding));
@@ -51,6 +53,7 @@ public class State {
 
     /**
      * @return Game board
+     * @author Andrew
      */
     public Board getBoard() {
         return board;
@@ -58,6 +61,7 @@ public class State {
 
     /**
      * @return The current turn
+     * @author Andrew
      */
     public Turn getCurrentTurn() {
         return currentTurn;
@@ -67,6 +71,7 @@ public class State {
      * Updates the game state after a step is made.
      *
      * @param step The step that is made.
+     * @author Olivia, modified by Andrew
      */
     public void applyStep(Step step) {
         if (step.getType().isEnd()) {
@@ -83,6 +88,7 @@ public class State {
      * Updates the game state after a move is made.
      *
      * @param move The move that is made.
+     * @author Andrew
      */
     public void applyMove(Move move) {
         for (int i = 0; i < move.getMoveLength(); i++)
@@ -97,6 +103,7 @@ public class State {
      * getLegalSteps, useful for viewer and smart move generators
      *
      * @return A set of all legal steps available from 'this' state.
+     * @author Andrew
      */
     public Set<Step> getLegalSteps() {
         Set<Step> legalSteps = new HashSet<>();
@@ -122,6 +129,7 @@ public class State {
      *
      * @param legalSteps Set of legal steps in which the new steps are added.
      * @param startLoc Starting location of the steps to be generated.
+     * @author Andrew
      */
     private void addLegalStepsFromLoc(Set<Step> legalSteps, Location startLoc) {
         Die startDie = board.getPieceAt(startLoc);
@@ -154,6 +162,7 @@ public class State {
      * @param legalSteps Set of legal steps in which the new steps are added.
      * @param stepType Type of step to be generated. Either a TIP or a JUMP.
      * @param startLoc Starting location of the steps to be generated.
+     * @author Andrew
      */
     private void addLegalStepsOfType(Set<Step> legalSteps, Step.StepType stepType, Location startLoc) {
         assert !stepType.isEnd();
@@ -175,12 +184,17 @@ public class State {
         }
     }
 
+    /**
+     * @return the first legal step
+     * @author Andrew
+     */
     public Step firstLegalStep() {
         return getLegalSteps().iterator().next();
     }
 
     /**
      * @return Whether any steps have been made.
+     * @author Andrew
      */
     public boolean isFirstStep() {
         return locationOfDieInPlay == null;
@@ -192,6 +206,7 @@ public class State {
      *
      * @param stateString a string representing a game state
      * @return true if the input state is well formed, otherwise false
+     * @author Zack
      */
     public static boolean isWellFormed(String stateString) {
 
@@ -218,6 +233,7 @@ public class State {
      *
      * @param c a character to be checked
      * @return true if the character is valid, otherwise false
+     * @author Zack
      */
     private static boolean isValidGameType(char c) {
         return (c == 'P' || c == 'C' || c == 'p' || c == 'c');
@@ -226,6 +242,7 @@ public class State {
     /**
      * @param c a character to be checked
      * @return true if the character is for the Pur variant, false otherwise
+     * @author Zack
      */
     private static boolean isCharPur(char c) {
         assert isValidGameType(c);
@@ -243,6 +260,7 @@ public class State {
      *
      * @param die a string representing a die orientation and placement
      * @return true if the die string is well formed, otherwise false
+     * @author Zack
      */
     public static boolean isDieWellFormed(String die) {
         return die != null && die.length() == 3 &&
@@ -269,6 +287,7 @@ public class State {
      *
      * @param stateString a string representing a game state
      * @return true if the input state is valid, otherwise false
+     * @author Zack
      */
     public static boolean isValid(String stateString) {
 
@@ -314,6 +333,7 @@ public class State {
      *
      * @param str the string to check validity for
      * @return true if the step is valid, false otherwise
+     * @author Zack
      */
     public boolean isStepValid(String str) {
 
@@ -355,6 +375,7 @@ public class State {
 
     /**
      * @return true if the game is over, false otherwise
+     * @author Zack, modified by Andrew
      */
     public boolean isGameOver() {
 
@@ -369,6 +390,7 @@ public class State {
 
     /**
      * @return Is the current turn 'player's Turn.
+     * @author Andrew
      */
     public boolean isTurn(Player player) {
         if (player == BLACK && currentTurn == BLACK_TURN) return true;
@@ -377,7 +399,8 @@ public class State {
     }
 
     /**
-     * @return The result of the game if the game has finished.
+     * @return The result of the game if the game has finished
+     * @author Zack, modified by Andrew
      */
     public Result getResult() {
         assert isGameOver();
@@ -392,6 +415,7 @@ public class State {
      * Returns a state as an placement string.
      *
      * @return a string that encodes the game state
+     * @author Olivia, modified by Andrew
      */
     public String toEncoding() {
         char first = isPur?'P':'C';
@@ -401,6 +425,7 @@ public class State {
 
     /**
      * @return the state represented as a string
+     * @author Olivia, modified by Zack
      */
     @Override
     public String toString() {

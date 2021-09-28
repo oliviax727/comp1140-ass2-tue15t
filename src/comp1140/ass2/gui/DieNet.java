@@ -14,6 +14,7 @@ import javafx.scene.control.Label;
  * - the default net skeleton outline (for when no dice is selected)
  * - the DieUI objects of the net
  * - the heading for the dice net
+ * @author Andrew
  */
 public class DieNet extends Group {
     public boolean empty; // Is the net empty, i.e. no dice is being displayed

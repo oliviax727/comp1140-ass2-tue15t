@@ -18,6 +18,7 @@ public class Board {
      * Constructor that creates an empty board.
      * This previously created an initial board, but this functionality was
      * moved to the static method initialBoard below for clarity.
+     * @author Zack
      */
     public Board() {}
 
@@ -27,6 +28,7 @@ public class Board {
      * the game type.
      *
      * @param dice the dice to add to the board.
+     * @author Zack
      */
     Board(String dice) {
         assert dice.length() % 3 == 0;
@@ -43,6 +45,7 @@ public class Board {
      * rather than relying on an encoding string so that we minimise use of
      * the encoding string in our program.
      * @return a board corresponding to the initial setup of the game
+     * @author Zack
      */
     public static Board initialBoard () {
         Board board = new Board();
@@ -56,6 +59,7 @@ public class Board {
     /**
      * @param location Location on board
      * @return Piece at that location
+     * @author Zack
      */
     public Die getPieceAt(Location location) {
         assert location.onBoard();
@@ -66,6 +70,7 @@ public class Board {
      * Sets piece at the given board location to the die.
      * @param location Location on board
      * @param piece A die
+     * @author Zack
      */
     private void setPieceAt(Location location, Die piece) {
         pieces[location.x][location.y] = piece;
@@ -76,6 +81,7 @@ public class Board {
      * (Contra game mode). This needs to be done separately.
      *
      * @param step the step to apply
+     * @author Zack
      */
     public void makeStep(Step step) {
 
@@ -113,6 +119,7 @@ public class Board {
      * have reached the end of the board).
      * @param player the player that we are tallying the score for
      * @return The score calculated based off the current board.
+     * @author Olivia, modified by Zack
      */
     public int getScore(Player player) {
         int score = 0;
@@ -125,6 +132,7 @@ public class Board {
      * Gets a list of the dice for a particular player.
      * @param player the player to get the dice for
      * @return an ArrayList of the dice that the player has
+     * @author Zack
      */
     public ArrayList<Die> getDiceFor(Player player) {
 
@@ -145,6 +153,7 @@ public class Board {
      * player.
      * @param player the player to get the end dice for
      * @return an ArrayList of the dice that the player has at the end
+     * @author Zack
      */
     public ArrayList<Die> getEndDiceFor(Player player) {
 
@@ -164,6 +173,7 @@ public class Board {
      * @param showValues true if the top-facing values of the dice should be
      *                   displayed, false if the char encoding should be
      *                   displayed
+     * @author Olivia, modified by Zack
      */
     public void printBoard(boolean showValues) {
         System.out.println("_ _  _  _  _  _  _  _ _");
@@ -188,6 +198,7 @@ public class Board {
      * Returns a board as an encoding string.
      *
      * @return a character that encodes the Die object
+     * @author Olivia, modified by Andrew
      */
     public String toEncoding() {
         String encoding = "";

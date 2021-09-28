@@ -3,6 +3,9 @@ package comp1140.ass2.ai;
 public abstract class AI implements MoveMaker {
 
     /*
+
+      Notes from Zack:
+
       As per our discussion Olivia, I removed most of the code that was in here
       We can go back and get it if any of it end up being needed.
 

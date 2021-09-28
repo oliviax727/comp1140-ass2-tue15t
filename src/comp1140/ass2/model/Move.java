@@ -12,6 +12,7 @@ public class Move {
      * Constructor given a series of steps.
      *
      * @param steps a series of steps given in array form
+     * @author Olivia
      */
     Move(Step[] steps) { this.steps = new ArrayList<>(Arrays.asList(steps)); }
 
@@ -19,6 +20,7 @@ public class Move {
      * Constructor given a series of steps.
      *
      * @param steps a series of steps given in array-list form
+     * @author Olivia
      */
     Move(ArrayList<Step> steps) { this.steps = steps; }
 
@@ -26,6 +28,7 @@ public class Move {
      * Constructor given a series of steps.
      *
      * @param steps a series of steps given in list form
+     * @author Olivia
      */
     Move(List<Step> steps) { this.steps = new ArrayList<>(steps); }
 
@@ -33,6 +36,7 @@ public class Move {
      * Creates a move based on a decoding string.
      *
      * @param move the encoded move string
+     * @author Olivia, modified by Andrew and Zack
      */
     public Move(String move) {
         assert move.length() % 2 == 0;
@@ -47,6 +51,7 @@ public class Move {
 
     /**
      * @return A step at a specified point
+     * @author Zack
      */
     public Step getStep(int index) {
         return steps.get(index);
@@ -54,6 +59,7 @@ public class Move {
 
     /**
      * @return The size of the move
+     * @author Zack
      */
     public int getMoveLength() {
         return steps.size();
@@ -63,6 +69,7 @@ public class Move {
      * Appends a new step to the end.
      *
      * @param step the new step to be added
+     * @author Zack
      */
     public void addStep(Step step) {
         steps.add(step);
@@ -72,6 +79,7 @@ public class Move {
      * Creates an encoding string based on the move.
      *
      * @return encoding; the encoded move string
+     * @author Olivia, modified by Andrew
      */
     public String toEncoding() {
 

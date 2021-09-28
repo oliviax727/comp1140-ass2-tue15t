@@ -18,6 +18,7 @@ public interface MoveMaker {
      * The move returned by this function should be a valid move for the state.
      * @param gameState the state to make the move based on
      * @param callback the function to call with the completed move
+     * @author Zack
      */
     void requestMove(State gameState, Consumer<Move> callback);
 }

@@ -3,6 +3,9 @@ import comp1140.ass2.model.Player;
 import comp1140.ass2.model.Result;
 import comp1140.ass2.model.State;
 
+/**
+ * @author Olivia
+ */
 public class SimpleHeuristic extends Heuristic {
     protected final int[][] boardWeights;
 

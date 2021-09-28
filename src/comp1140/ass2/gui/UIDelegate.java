@@ -5,6 +5,7 @@ import comp1140.ass2.model.Die;
 /**
  * A class which implements this is able to respond to events which are passed
  * to it from the UI.
+ * @author Zack
  */
 public interface UIDelegate {
 

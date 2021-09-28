@@ -10,12 +10,14 @@ public enum Player {
 
     /**
      * @return the other player that isn't the one calling
+     * @author Olivia
      */
     Player otherPlayer() { return (this == BLACK) ? WHITE : BLACK; }
 
     /**
      * @param turn The given turn
      * @return The player corresponding to the result
+     * @author Andrew, moved here by Zack
      */
     public static Player toPlayer(Turn turn) {
         if (turn == WHITE_TURN) return WHITE;
@@ -26,6 +28,7 @@ public enum Player {
     /**
      * @param result The given turn
      * @return The player corresponding to the result
+     * @author Andrew, moved here by Zack
      */
     public static Player toPlayer(Result result) {
         if (result == Result.WHITE_WIN) return WHITE;
@@ -35,6 +38,7 @@ public enum Player {
 
     /**
      * @return the player represented as a string
+     * @author Zack
      */
     @Override
     public String toString() { return (this == BLACK) ? "BLACK" : "WHITE"; }

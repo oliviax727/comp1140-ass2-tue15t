@@ -8,6 +8,7 @@ import java.util.Arrays;
 public abstract class Heuristic {
     /**
      * Heuristic class
+     * @author Olivia
      */
 
     protected final int[][] boardWeights = new int[7][7];

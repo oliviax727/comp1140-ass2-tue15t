@@ -10,6 +10,7 @@ import javafx.scene.layout.HBox;
 
 /**
  * Contains the placement field box and the refresh button.
+ * @author Andrew
  */
 public class PlacementBox extends HBox {
     /**

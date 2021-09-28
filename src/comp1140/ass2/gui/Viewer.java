@@ -14,6 +14,7 @@ import javafx.stage.Stage;
  * NOTE: This class is separate from your main game class.  This
  * class does not play a game, it just illustrates various piece
  * placements.
+ * @author Andrew, some modifications by Zack
  */
 public class Viewer extends Application implements UIDelegate {
 

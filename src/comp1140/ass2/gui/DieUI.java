@@ -16,6 +16,7 @@ import javafx.scene.paint.Color;
  * Style can be either:
  * - Classic, looks like a real dice
  * - 123456, has numbers for each face
+ * @author Andrew
  */
 public class DieUI extends Group {
     private final Die die;

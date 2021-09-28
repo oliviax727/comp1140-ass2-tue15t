@@ -9,6 +9,7 @@ public class Location {
      * Construct a Location given an x and y coordinate
      * @param x the x-coordinate
      * @param y the y-coordinate
+     * @author Olivia
      */
     public Location(int x, int y) {
         this.x = x;
@@ -19,6 +20,7 @@ public class Location {
      * Construct a Location given an encoding string.
      * @param str a two-character input string encoding the location, as
      *            described in README.md.
+     * @author Zack
      */
     Location(String str) {
         assert (isLocationWellFormed(str));
@@ -32,6 +34,7 @@ public class Location {
      * 1-7.
      * @param str a string to test
      * @return true if the string is valid, false otherwise
+     * @author Zack
      */
     public static boolean isLocationWellFormed(String str) {
         return str != null && str.length() == 2 &&
@@ -41,6 +44,7 @@ public class Location {
 
     /**
      * @return an array of all locations on the board.
+     * @author Zack
      */
     public static Location[] allLocations() {
         Location[] locs = new Location[49];
@@ -54,6 +58,7 @@ public class Location {
 
     /**
      * @return Is location on the 7x7 board.
+     * @author Andrew
      */
     public boolean onBoard() {
         return x < 7 && x >= 0 && y < 7 && y >= 0;
@@ -62,6 +67,7 @@ public class Location {
     /**
      * @param location Other location
      * @return Checks that this location is the same position as the other location.
+     * @author Andrew
      */
     public boolean equals(Location location) {
         return location.x == x && location.y == y;
@@ -73,6 +79,7 @@ public class Location {
      * @param location Other location
      * @param horizontal comparing in the x or y direction
      * @return Returns the distance between two locations, based on their horizontal or vertical distance
+     * @author Olivia
      */
     public int distance(Location location, boolean horizontal) {
         return horizontal? location.x - x: location.y - y;
@@ -82,6 +89,7 @@ public class Location {
      * Returns a location as an encoded string.
      *
      * @return The location as an encoded string
+     * @author Olivia
      */
     public String toEncoding() {
         return (char)(x+97) + "" + (y+1);
@@ -89,6 +97,7 @@ public class Location {
 
     /**
      * @return a string representing the location
+     * @author Andrew
      */
     @Override
     public String toString() {

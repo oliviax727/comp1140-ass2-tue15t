@@ -4,6 +4,7 @@ import javafx.scene.control.Button;
 
 /**
  * Class for the button used to change the view mode between "Classic" and "123456".
+ * @author Andrew
  */
 public class ViewModeButton extends Button {
     // True for "Classic" mode, false for "123456" mode
