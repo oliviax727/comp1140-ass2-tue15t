@@ -11,7 +11,14 @@ public class DieTest {
 
     @Test
     public void testValid () {
-
+        for (int i = 0; i < 24; i++) {
+            assertTrue(Die.isValidCharacter((char)(i+65)));
+            assertTrue(Die.isValidCharacter((char)(i+97)));
+        }
+        char[] fails = new char[]{' ', '&', 'z', 'Z'};
+        for (char c: fails) {
+            assertFalse(Die.isValidCharacter(c));
+        }
     }
 
     private static final int[] ROTATE_STATES = {1, 4, 5, 2, 3, 1};
