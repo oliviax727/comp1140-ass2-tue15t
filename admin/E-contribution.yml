@@ -10,9 +10,9 @@ declaration: >-
 contributions:
   - uid: u7280249
     contribution: 33
-  - uid:
+  - uid: u6867384
     contribution: 33
-  - uid:
+  - uid: u7286774
     contribution: 33
 
 # Sign *your* name and uids here. (Remove entries if you have fewer
@@ -20,7 +20,7 @@ contributions:
 signatures:
   - name: Olivia Walters
     uid: u7280249
-  - name:
-    uid:
+  - name: Zack Noyes
+    uid: u6867384
   - name:
     uid:
