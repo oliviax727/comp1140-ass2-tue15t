@@ -22,7 +22,7 @@ public class SimpleHeuristic extends Heuristic {
     public int getHeuristic(State currentState, Player currentPlayer) {
         if (currentState.isGameOver()) {
             if (currentState.getResult() == Result.DRAW) { return 0; }
-            else if (Player.toPlayer(currentState.getResult()) == currentPlayer) { return Heuristic.infinity; }
+            else if (State.toPlayer(currentState.getResult()) == currentPlayer) { return Heuristic.infinity; }
             else { return - 1 * Heuristic.infinity; }
         }
         return Heuristic.avgBoard(boardWeights); //* currentState.getBoard().getScore(currentPlayer);
