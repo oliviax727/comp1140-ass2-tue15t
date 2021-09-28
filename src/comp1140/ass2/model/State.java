@@ -389,26 +389,6 @@ public class State {
     }
 
     /**
-     * @param turn The given turn
-     * @return The player corresponding to the result
-     */
-    public static Player toPlayer(Turn turn) {
-        if (turn == WHITE_TURN) return WHITE;
-        if (turn == BLACK_TURN) return BLACK;
-        return null;
-    }
-
-    /**
-     * @param result The given turn
-     * @return The player corresponding to the result
-     */
-    public static Player toPlayer(Result result) {
-        if (result == Result.WHITE_WIN) return WHITE;
-        if (result == Result.BLACK_WIN) return BLACK;
-        return null;
-    }
-
-    /**
      * Returns a state as an placement string.
      *
      * @return a string that encodes the game state
