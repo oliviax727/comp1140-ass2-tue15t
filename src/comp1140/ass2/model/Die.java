@@ -2,6 +2,9 @@ package comp1140.ass2.model;
 
 import java.security.InvalidParameterException;
 
+/**
+ * @author Olivia
+ */
 public class Die {
     // Black or White Die?
     public Player owner;
@@ -65,7 +68,7 @@ public class Die {
      * Construct a default starting die for the owner given.
      *
      * @param owner The Die's owner
-     * @author OLivia
+     * @author Olivia
      */
     public Die (Player owner) {
         this.values = owner == Player.BLACK ? INITIAL_BLACK : INITIAL_WHITE;
