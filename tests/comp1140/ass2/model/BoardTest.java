@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Timeout;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;
 
-//TODO Board Testing (Zack/Andrew)
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class BoardTest {
 

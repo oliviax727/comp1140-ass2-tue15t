@@ -105,10 +105,10 @@ public class Viewer extends Application implements UIDelegate {
      * Creates the setting for the scene by placing background.
      */
     private void makeSetting() {
-        Image backgroundImage = new Image(getClass().getResource("assets/background.png").toString());
+        Image backgroundImage = new Image(getClass().getResource("assets/viewerBackground.png").toString());
         ImageView backgroundIV = new ImageView(backgroundImage);
-        backgroundIV.setFitWidth(933.0);
-        backgroundIV.setFitHeight(700.0);
+        backgroundIV.setFitWidth(VIEWER_WIDTH);
+        backgroundIV.setFitHeight(VIEWER_HEIGHT);
         backgroundIV.setSmooth(true);
         setting.getChildren().add(backgroundIV);
     }

@@ -117,7 +117,7 @@ public class Cublino {
      * 2. All steps in the move are valid.
      * 3. The move contains at least one step.
      * 4. Only the first step may be a tipping step.
-     * 5. The starting and ending positions of the moved dice are different. //TODO Interesting, need to investigate/implement
+     * 5. The starting and ending positions of the moved dice are different. //TODO Interesting, need to investigate / fix elsewhere
      *
      * You may assume that all states input into this method will be of the Pur variant and that the state will be
      * valid.
@@ -127,7 +127,7 @@ public class Cublino {
      * @return true if the move is valid for the given state, otherwise false
      */
     public static Boolean isValidMovePur(String state, String move) {
-        return null; //FIXME Task 8 (P)
+        return false; //FIXME Task 8 (P)
     }
 
     /**
@@ -146,7 +146,7 @@ public class Cublino {
     public static String applyMovePur(String stateEncoding, String move) {
         State state = new State(stateEncoding);
         state.applyMove(new Move(move));
-        return state.toEncoding(); //FIXME Task 9 (P)
+        return state.toEncoding();
     }
 
     /**
@@ -163,7 +163,7 @@ public class Cublino {
      * @return a valid move for the current game state.
      */
     public static String generateMovePur(String state) {
-        return new State(state).firstLegalStep().toEncoding(); //FIXME Task 11 (D)
+        return new State(state).firstLegalStep().toEncoding();
         //FIXME Task 13 (HD): Implement a "smart" generateMove()
     }
 
@@ -182,7 +182,6 @@ public class Cublino {
     public static int isGameOverContra(String state) {
         State objState = new State(state);
         return objState.isGameOver() ? objState.getResult().number : 0;
-        //FIXME Task 14a (HD)
     }
 
     /**
@@ -202,7 +201,7 @@ public class Cublino {
     public static String applyMoveContra(String stateEncoding, String move) {
         State state = new State(stateEncoding);
         state.applyMove(new Move(move));
-        return state.toEncoding();  //FIXME Task 14b (HD)
+        return state.toEncoding();  //FIXME Task 14b (HD) Implement Contra Battles
     }
 
     /**
@@ -216,7 +215,7 @@ public class Cublino {
      * @return a move for the current game state.
      */
     public static String generateMoveContra(String state) {
-        return new State(state).firstLegalStep().toEncoding(); //FIXME Task 14c (HD)
+        return new State(state).firstLegalStep().toEncoding();
     }
 
 }
