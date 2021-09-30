@@ -34,39 +34,46 @@ Additionally, in the `addLegalStepsFromLoc` method, the documentation is very us
 
 #### Is the program decomposition (class and method structure) appropriate?
  
-The overall class and method structure appropriately describes both the state and behaviour of the die.
-
+The overall class and method structure appropriately describes both the state and behaviour of the die in the game. 
+It has a modular and considered design.
 Appropriate non-static field `values` and `owner`, and the `static` fields appropriately include `final` as they are not modified. 
+The decoding of the string encodings are done in a constructor, while decoding is an instance method `toEncoding()`. 
+The naming of the `toEncoding()` method is consistent with the structure of the rest of the project.
 
-Specific decisions of great program decomposition include,
+Other great decisions include,
 
-Using `assert` statement in `Die(char character)` constructor.
-
-InvalidParameterException in tipTo
--> tipTo is public, rotate is private!!!
--> Naive approach would be to make rotate public
-
-Modularity, uses rotate function in constructor "decoder"
-isValidCharacter
-Use of Direction and Player classes, integrates into the project well.
-
-
-Using ordinal of enum creative for indexing directions. Maintains standard of other code.
+- `Die(char character)` makes use of many other methods in the class to avoid repeating similar code.
+  - The constructor uses the `isValidCharacter` function to check that the orientation character is valid.
+  - It utilises the `rotate` method is to position the die.
+  - The `getValueAt` method is used to check the die is orientation correctly in Part 2.
+  
+- The careful use of `assert` statements and `InvalidParameterException` when invalid input is given.
+    For example, `rotate` and `tipTo` effectively do the same job, however `tipTo` is public and throws and throws an exception for `UP` and `DOWN`, since you cannot rotate a die about the vertical axis in the game.
+    In contrast, `rotate` is private, and allowed rotating around the vertical axis, as done in line 124 of `Die.java`.
+    Naive approach would make `rotate` public, which allow dice to be rotated illegally.
+    This shows the detail and care that Olivia has put into the composition of the program.
+  
+- The code makes good use of methods and the Direction and Player classes to improve how the class integrates with the rest of the project.
+    For example, matching the indices associated with the `Direction`s with the standard order of the directions in `Direction.java` was smart, allowed the code for `getValueAt(Direction dir)` to simply be,
+    ```
+    return values[dir.ordinal()];
+    ```
 
 #### Does it follow Java code conventions (for example, are methods and variables properly named), and is the style consistent throughout?
 
-Java conventions are followed including the smart and proper use of access modifiers.
-For example, by keeping the majoring of method private, the only way change a die is by tipping it.
-This ensures that it is impossible for an invalid die to be accidentally created (e.g., 1s on all sides).
-I really like how all die originate from either INITIAL_BLACK, INITIAL_WHITE, or INITIAL_ALL.
-Hence, as long as these dice are right-handed and valid, all dice will be.
-
+Java conventions are followed throughout the code, including good naming, indentation, access modifiers, declarations, and whitespace. 
 
 Variable and method names are clear and descriptive, using camelCase for multiple words and capitals for the constant initial dice, `INITIAL_BLACK`, `INITIAL_WHITE` and `INITIAL_ALL`.
 
+Olivia's considered use of access modifiers helps minimise the risk of bugs elsewhere in the project.
+For example, by keeping the majority of methods `private`, the only way change a die is by tipping it.
+This ensures that it is impossible for an invalid die to be accidentally created (e.g., 1s on all sides).
+I really like how all die originate from either `INITIAL_BLACK`, `INITIAL_WHITE`, or `INITIAL_ALL`.
+Hence, as long as these dice are right-handed and valid, all a possible `Die` will also be.
+
 The code style is generally of high quality. However, there are a handful of lines of code are over 80 characters.
 
-One section of code where clarity could be improved is Part 1 of the `Die(char character)` constructor.
+One section where code clarity could be improved is Part 1 of the `Die(char character)` constructor.
 ```
  int addOn = 2;
  int cropTop = (top > 3 ? 7 - top: top) - 1;
@@ -75,8 +82,8 @@ One section of code where clarity could be improved is Part 1 of the `Die(char c
 
  int front = (state % 4) + addOn;
 ```
-The code above is written in a short, but complex. 
-It took me a while to understand what the code is doing.
+The code above is written in a short, but complex way. 
+It took me a while to understand what this code was doing.
 The purpose of this section of code is to find the digit on the north face of the die. 
 An alternative implementation for finding `front` would be to use a list.
 ```
