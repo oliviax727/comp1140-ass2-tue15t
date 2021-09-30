@@ -10,6 +10,10 @@ import static org.junit.jupiter.api.Assertions.*;
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class BoardTest {
 
+    /**
+     * Test for toEncoding()
+     * @author Andrew
+     */
     @Test
     public void encodingTest() {
         for (String board : boards) {
@@ -19,6 +23,7 @@ public class BoardTest {
 
     /**
      * Tests all the cases where attempting to make a step should fail.
+     * @author Zack
      */
     @Test
     public void illegalStepTest() {
@@ -68,6 +73,7 @@ public class BoardTest {
      * well. This also means I have tested a step that originates from every
      * edge of the board, which makes sure that all these valid cases can be
      * stepped from effectively.
+     * @author Zack
      */
     @Test
     public void makeTipStepTest() {
@@ -118,6 +124,7 @@ public class BoardTest {
      * To set up some of the jump steps, I do tip steps to put the dice in
      * correct locations. This means that this test may fail if the makeStep
      * logic is flawed for TIP steps.
+     * @author Zack
      */
     @Test
     public void makeJumpStepTest() {

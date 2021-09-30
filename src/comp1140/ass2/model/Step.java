@@ -9,6 +9,10 @@ import static comp1140.ass2.model.Step.StepType.JUMP;
 // Represents a single step (or the end of a move)
 public class Step {
 
+    /**
+     * Enum for step types.
+     * @author Olivia, modified by Andrew
+     */
     enum StepType {
         TIP, JUMP, END;
         public boolean isEnd() { return this == END; }
@@ -28,6 +32,7 @@ public class Step {
      * well-formed).
      *
      * @param encoding The string representing the step
+     * @author Whole group.
      */
     public Step(String encoding) {
         if (!isStepWellFormed(encoding))
@@ -46,6 +51,7 @@ public class Step {
 
     /**
      * Constructs an ending step.
+     * @author Zack
      */
     Step() {
         type = END;
@@ -57,6 +63,7 @@ public class Step {
      * @param startLoc the start location of the step
      * @param dir the direction the step is in
      * @param type TIP or JUMP corresponding to the type of step
+     * @author Zack and Andrew
      */
     Step(Location startLoc, Direction dir, StepType type) {
         if (type == END) throw new InvalidParameterException("The 'type' parameter cannot be END.");
@@ -77,6 +84,7 @@ public class Step {
      * each other.
      * @param start the start location of the step
      * @param end the end location of the step
+     * @author Whole group.
      */
     public Step(Location start, Location end) {
 
@@ -116,6 +124,7 @@ public class Step {
 
     /**
      * @return diceLoc; Location of the dice at the dice preceding the step.
+     * @author Zack
      */
     public Location getStartLoc() {
         return startLoc;
@@ -123,6 +132,7 @@ public class Step {
 
     /**
      * @return dir; The direction the step in made in.
+     * @author Andrew
      */
     public Direction getDir() {
         return dir;
@@ -130,6 +140,7 @@ public class Step {
 
     /**
      * @return type; The step type.
+     * @author Olivia
      */
     public StepType getType() {
         return type;
@@ -137,6 +148,7 @@ public class Step {
 
     /**
      * @return end location of the dice after the step is applied.
+     * @author Zack and Olivia
      */
     public Location getEndLoc() {
 
@@ -163,6 +175,7 @@ public class Step {
      * Get the 'middle' location of a JUMP step. This is the location on the
      * board that the move jumps over.
      * @return the middle location
+     * @author Zack
      */
     public Location getMidLoc() {
 
@@ -187,6 +200,7 @@ public class Step {
      * string encoding a position on the board.
      * @param str the String to check
      * @return true if the String is valid, false otherwise
+     * @author Zack
      */
     public static boolean isStepWellFormed(String str) {
         return  str != null &&
@@ -199,6 +213,7 @@ public class Step {
      * Returns a step as an encoding string.
      *
      * @return a string that encodes the step
+     * @author Olivia, modified by Zack
      */
     public String toEncoding() {
         if (type != END){
@@ -210,6 +225,7 @@ public class Step {
 
     /**
      * @return the step represented as string
+     * @author Andrew
      */
     @Override
     public String toString() {
@@ -226,11 +242,22 @@ public class Step {
          */
     }
 
+    /**
+     * Hash-code for class.
+     * @return hashcode
+     * @author Andrew
+     */
     @Override
     public int hashCode() {
-        return Objects.hash(toString());
+        return Objects.hash((type != END) ? toEncoding() : "End.");
     }
 
+    /**
+     * Equality method
+     * @param other other step
+     * @return Is equal
+     * @author Andrew.
+     */
     @Override
     public boolean equals(Object other) {
         if (other instanceof Step)

@@ -32,7 +32,7 @@ public class StateTest {
      * The testing cases in this test group are based upon the test case data
      * provided, with minor modifications as a result of differences between
      * moves and steps.
-     *
+     * @author Andrew
      */
     @Nested
     class getLegalStepsTest {
@@ -81,6 +81,7 @@ public class StateTest {
             /**
              * Checks getLegalSteps returns an empty set when the game is
              * finished, for the Pur variant.
+             * @author Andrew
              */
             @Test
             @DisplayName("Game-over Test - Pur")
@@ -150,6 +151,7 @@ public class StateTest {
              *
              * The steps in the sets will be either tipping steps or jumping
              * steps. This case tests the first step of a move.
+             * @author Andrew
              */
             @Test
             @DisplayName("Tipping and Jumping Step Test - Pur")
@@ -167,6 +169,7 @@ public class StateTest {
             /**
              * Checks that the 'end move' step is included in the case where a
              * step has been played in a move
+             * @author Andrew
              */
             @Test
             @DisplayName("End Move Test - Pur")
@@ -219,6 +222,7 @@ public class StateTest {
             /**
              * Checks getLegalSteps returns an empty set when the game is
              * finished, for the Contra variant.
+             * @author Andrew
              */
             @Test
             @DisplayName("Game-over Test - Contra")
@@ -272,6 +276,7 @@ public class StateTest {
              *
              * The steps in the sets will be either tipping steps or jumping
              * steps.
+             * @author Andrew
              */
             @Test
             @DisplayName("Tipping and Jumping Step Test - Contra")
@@ -291,6 +296,7 @@ public class StateTest {
              * Checks that the 'end move' step is the only step available once
              * a first step has been made (unlike the Pur variant that allows
              * chains of jumping steps).
+             * @author Andrew
              */
             @Test
             @DisplayName("End Move Test - Contra")
@@ -320,6 +326,10 @@ public class StateTest {
         // Covered by isGameOverPurTest.
     }
 
+    /**
+     * Test of toEncoding().
+     * @author Andrew
+     */
     @Test
     public void toEncodingTest() {
         for (String state : encodingTestStates) {

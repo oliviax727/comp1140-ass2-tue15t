@@ -9,6 +9,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class MoveAndStepTest {
 
+    /**
+     * @author Olivia
+     */
     @Test
     public void isWellFormedTest() {
         // FIXME need to account for the fact than only tip/jump steps exist (Olivia)
@@ -30,6 +33,9 @@ public class MoveAndStepTest {
         }
     }
 
+    /**
+     * @author Olivia
+     */
     @Test
     public void stepEncodingTest() {
         Location x; Location y; Location z;
@@ -46,14 +52,20 @@ public class MoveAndStepTest {
         }
     }
 
-    // The move doesn't have to be valid, just well-formed and on-board.
-    // This is not a big set, but it covers every edge case.
+    /**
+     * The move doesn't have to be valid, just well-formed and on-board.
+     * This is not a big set, but it covers every edge case.
+     * @author Olivia, modified by Andrew
+     */
     String[] pass = {
             "a1b1b2c2c3d3d4e4e5f5f6g6g7",
             "a1b1",
             "a1b1a1b1a1b1a1b1a1b1a1b1a1b1a1b1a1b1"
     };
 
+    /**
+     * @author Olivia
+     */
     @Test
     // Since from the previous tests we know that step encoding is valid, we don't need to exhaustively test
     public void moveEncodingTest() {
@@ -62,6 +74,9 @@ public class MoveAndStepTest {
         }
     }
 
+    /**
+     * @author Olivia
+     */
     @Test
     public void getEndingLocTest() {
         Location x; Location y; Location z;
@@ -78,6 +93,9 @@ public class MoveAndStepTest {
         }
     }
 
+    /**
+     * @author Olivia, modified by Andrew
+     */
     @Test
     public void addStepTest() {
         for (String p: pass) {

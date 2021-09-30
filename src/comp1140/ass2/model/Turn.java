@@ -8,6 +8,7 @@ public enum Turn {
 
     /**
      * @return the turn corresponding to the other player
+     * @author Zack
      */
     Turn otherTurn() {
         assert this != GAMEOVER;

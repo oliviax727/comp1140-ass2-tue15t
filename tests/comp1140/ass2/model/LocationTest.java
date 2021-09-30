@@ -10,6 +10,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class LocationTest {
 
+    /**
+     * @author Olivia, modified by Zack
+     */
     @Test
     public void isValidTest() {
         for (int i = 0; i < 7; i++) {
@@ -23,6 +26,9 @@ public class LocationTest {
         }
     }
 
+    /**
+     * @author Olivia
+     */
     @Test
     public void offBoardTest() {
         for (int i = 0; i < 7; i++) {
@@ -37,6 +43,9 @@ public class LocationTest {
         }
     }
 
+    /**
+     * @author Olivia
+     */
     @Test
     public void distanceTest() {
         Location base = new Location(3, 3);
@@ -48,6 +57,9 @@ public class LocationTest {
         }
     }
 
+    /**
+     * @author Olivia
+     */
     @Test
     public void encodingTest() {
         for (int i = 0; i < 7; i++) {
