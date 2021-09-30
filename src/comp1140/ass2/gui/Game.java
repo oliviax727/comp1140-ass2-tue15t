@@ -89,7 +89,7 @@ public class Game extends Application implements UIDelegate {
      * Creates the setting for the scene by placing background.
      */
     private void makeSetting() {
-        Image backgroundImage = new Image(getClass().getResource("assets/viewerBackground.png").toString());
+        Image backgroundImage = new Image(getClass().getResource("assets/gameBackground.png").toString());
         ImageView backgroundIV = new ImageView(backgroundImage);
         backgroundIV.setFitWidth(GAME_WIDTH);
         backgroundIV.setFitHeight(GAME_HEIGHT);
