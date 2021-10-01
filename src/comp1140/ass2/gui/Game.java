@@ -18,6 +18,8 @@ import java.util.Arrays;
  *
  * // TODO Add undo/redo buttons for move so you only have to commit to a move at the end move
  *
+ * TODO have AI objects stored here. Make them null if it's a human player.
+ *
  * @author Andrew and Zack
  */
 public class Game extends Application {

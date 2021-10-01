@@ -10,6 +10,7 @@ import java.util.function.Consumer;
  * A class which is able to make moves in a game of Cublino. In our
  * implementation, this is either a human player represented by a gui class,
  * or an AI.
+ * TODO get rid of this class. See comments in GameScene
  */
 public interface MoveMaker {
     /**
