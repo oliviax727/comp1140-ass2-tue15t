@@ -13,23 +13,24 @@ import javafx.scene.layout.HBox;
  * @author Andrew
  */
 public class PlacementBox extends HBox {
+
     /**
      * Constructs placement field box and refresh button
      *
-     * @param viewer Viewer in which this object lives
+     * @param scene Viewer in which this object lives
      */
-    PlacementBox(Viewer viewer) {
+    PlacementBox(ViewerScene scene) {
         super();
 
         // Text field for placement entry
-        TextField textField = new TextField(viewer.state.toEncoding());
+        TextField textField = new TextField(scene.state.toEncoding());
         textField.setPrefWidth(470);
         textField.setPrefHeight(38);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;");
 
         // Make placement on if ENTER key is pressed.
         textField.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ENTER) viewer.makePlacement(textField.getText());
+            if (event.getCode() == KeyCode.ENTER) scene.makePlacement(textField.getText());
         });
 
         // Give red border to notify that the placement is invalid (see viewer.css)
@@ -44,7 +45,7 @@ public class PlacementBox extends HBox {
         refresh.setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
 
         // Make placement on if button is pressed.
-        refresh.setOnAction(actionEvent -> viewer.makePlacement(textField.getText()));
+        refresh.setOnAction(actionEvent -> scene.makePlacement(textField.getText()));
 
         // Position HBox
         getChildren().addAll(textField, refresh);
