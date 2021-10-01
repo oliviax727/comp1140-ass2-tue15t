@@ -16,7 +16,7 @@ import java.util.function.Consumer;
  * @author Zack and Andrew
  * TODO make abstract class BoardScene
  */
-public class GameScene extends Scene implements MoveMaker, UIDelegate {
+public class GameScene extends Scene implements UIDelegate {
 
     private static final int BOARD_X = 60;
     private static final int BOARD_Y = 40;
@@ -130,13 +130,4 @@ public class GameScene extends Scene implements MoveMaker, UIDelegate {
         updateStateText();
     }
 
-    /**
-     * Called when the UI needs to prompt the user for a move
-     * @param gameState the state to make the move based on
-     * @param callback the function to call with the completed move
-     */
-    @Override
-    public void requestMove(State gameState, Consumer<Move> callback) {
-        // TODO
-    }
 }
