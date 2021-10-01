@@ -1,5 +1,8 @@
 package comp1140.ass2.gui;
 
+import javafx.animation.ScaleTransition;
+import javafx.animation.Transition;
+import javafx.application.Platform;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -102,6 +105,8 @@ public class MenuScene extends Scene {
         viewerButton.setLayoutX(300);
         viewerButton.setLayoutY(500);
         viewerButton.setOnAction(actionEvent -> {
+            // TODO @Andrew maybe you can figure out how to make sure this
+            //  doesn't look like it's stuck for a few seconds.
             game.launchViewer();
         });
         root.getChildren().add(viewerButton);

@@ -1,6 +1,5 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.ai.MoveMaker;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
