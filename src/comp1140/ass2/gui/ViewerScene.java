@@ -29,6 +29,13 @@ public class ViewerScene extends Scene implements UIDelegate {
     // Default state
     protected State state = new State("CGb1Sg1La2Ac2Te2Dc3Jg3gc5cg5qb6bc7bd7ve7vf7");
 
+    /**
+     * Construct a ViewerScene. Takes the same arguments as the superclass, but
+     * also has functionality to draw the game on the board.
+     * @param root the root Group of the scene
+     * @param width the width of the scene
+     * @param height the height of the scene
+     */
     public ViewerScene(Group root, int width, int height) {
         super(root, width, height);
 
