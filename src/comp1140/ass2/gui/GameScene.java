@@ -1,6 +1,7 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Agent;
+import comp1140.ass2.model.Board;
 import comp1140.ass2.model.Die;
 import comp1140.ass2.model.State;
 import javafx.scene.Group;
@@ -21,7 +22,7 @@ public class GameScene extends Scene implements UIDelegate {
 
     /* UI elements */
     private final Group setting = new Group();  // Background elements
-    private BoardUI boardUI = new BoardUI(); // Contains dice on board
+    private BoardUI boardUI; // Contains dice on board
     private DieNet dieNet = new DieNet(); // Dice net on panel
     private StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
@@ -63,13 +64,12 @@ public class GameScene extends Scene implements UIDelegate {
     }
 
     /**
-     * Refreshes the dice on the board (boardUI) using the Viewer's current state.
+     * Refreshes the dice on the board (boardUI) using the current state.
      */
     private void updateBoard() {
-        root.getChildren().remove(boardUI);
-        if (state == null) boardUI = new BoardUI();
-        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic(), this);
-        root.getChildren().add(boardUI);
+        if (state == null) boardUI.setBoard(new Board());
+        else boardUI.setBoard(state.getBoard());
+        boardUI.setIsViewClassic(viewModeButton.getIsViewClassic());
     }
 
     /**

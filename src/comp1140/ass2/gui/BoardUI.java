@@ -1,10 +1,7 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.ai.MoveMaker;
 import comp1140.ass2.model.*;
 import javafx.scene.Group;
-
-import java.util.function.Consumer;
 
 /**
  * Group for the dice on the board. However, this does not render the 'board' itself,
@@ -18,30 +15,46 @@ public class BoardUI extends Group {
     private static final int HOLE_SPACING = 10;
     private static final int DIE_SIZE = 50;
 
-    /**
-     * Constructs an empty board
-     */
-    BoardUI () {
-        super();
+    private Board board;
+    private boolean isViewClassic;
+    private UIDelegate delegate;
+    private int boardX;
+    private int boardY;
+
+    public void setBoard(Board board) {
+        this.board = board;
+        updateAll();
+    }
+
+    public void setIsViewClassic(boolean isViewClassic) {
+        this.isViewClassic = isViewClassic;
+        updateAll();
     }
 
     /**
      * Constructs a board that contains dice on it.
      * @param board the board object to display
-     * @param BOARD_X the x-coordinate to place the board
-     * @param BOARD_Y the y-coordinate to place the board
+     * @param x the x-coordinate to place the board
+     * @param y the y-coordinate to place the board
      * @param isViewClassic true if the dice should be displaced with the
      *                      "classic" view, false otherwise.
-     * @param UIDelegate the delegate to call when die events happen
+     * @param delegate the delegate to call when die events happen
      * @author Andrew
      */
-    BoardUI (Board board, int BOARD_X, int BOARD_Y, boolean isViewClassic, UIDelegate UIDelegate) {
+    BoardUI (Board board, boolean isViewClassic, UIDelegate delegate, int x, int y) {
         super();
-        if (board == null) return;
+        this.board = board;
+        this.isViewClassic = isViewClassic;
+        this.delegate = delegate;
+        boardX = x;
+        boardY = y;
+        updateAll();
+    }
 
-        /**
-         * Loop through positions on the board.
-         */
+    /**
+     * Update every die on the board by looping through the locations
+     */
+    private void updateAll() {
         for (int x = 0; x < 7; x++) {
             for (int y = 0; y < 7; y++) {
                 Location loc = new Location(x, y);
@@ -49,11 +62,11 @@ public class BoardUI extends Group {
                 if (die == null) continue;
 
                 // Create DieUI for position
-                DieUI dieUI = new DieUI(die, UIDelegate, true, DIE_SIZE, isViewClassic);
+                DieUI dieUI = new DieUI(die, delegate, true, DIE_SIZE, isViewClassic);
 
                 // Position dice
-                double xPos = BOARD_EDGE + HOLE_SIZE/2.0 + x*(HOLE_SIZE+HOLE_SPACING)+BOARD_X;
-                double yPos = BOARD_EDGE + HOLE_SIZE/2.0 + (6-y)*(HOLE_SIZE+HOLE_SPACING)+BOARD_Y;
+                double xPos = BOARD_EDGE + HOLE_SIZE/2.0 + x*(HOLE_SIZE+HOLE_SPACING)+boardX;
+                double yPos = BOARD_EDGE + HOLE_SIZE/2.0 + (6-y)*(HOLE_SIZE+HOLE_SPACING)+boardY;
                 dieUI.setTranslateX(xPos);
                 dieUI.setTranslateY(yPos);
                 this.getChildren().add(dieUI);

@@ -1,5 +1,6 @@
 package comp1140.ass2.gui;
 
+import comp1140.ass2.model.Board;
 import comp1140.ass2.model.Die;
 import comp1140.ass2.model.State;
 import javafx.scene.Group;
@@ -21,7 +22,7 @@ public class ViewerScene extends Scene implements UIDelegate {
     /* UI elements */
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
-    private BoardUI boardUI = new BoardUI(); // Contains dice on board
+    private final BoardUI boardUI; // Contains dice on board
     private DieNet dieNet = new DieNet(); // Dice net on panel
     private StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
@@ -45,6 +46,8 @@ public class ViewerScene extends Scene implements UIDelegate {
         String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
         getStylesheets().add(fontURL);
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
+
+        boardUI = new BoardUI(state.getBoard(), viewModeButton.getIsViewClassic(), this, BOARD_X, BOARD_Y);
 
         // Add UI elements
         root.getChildren().addAll(setting, controls, boardUI, dieNet, stateText);
@@ -78,10 +81,9 @@ public class ViewerScene extends Scene implements UIDelegate {
      * Refreshes the dice on the board (boardUI) using the Viewer's current state.
      */
     private void updateBoard() {
-        root.getChildren().remove(boardUI);
-        if (state == null) boardUI = new BoardUI();
-        else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic(), this);
-        root.getChildren().add(boardUI);
+        if (state == null) boardUI.setBoard(new Board());
+        else boardUI.setBoard(state.getBoard());
+        boardUI.setIsViewClassic(viewModeButton.getIsViewClassic());
     }
 
     /**
