@@ -1,16 +1,12 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.ai.MoveMaker;
 import comp1140.ass2.model.Agent;
 import comp1140.ass2.model.Die;
-import comp1140.ass2.model.Move;
 import comp1140.ass2.model.State;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
-import java.util.function.Consumer;
 
 /**
  * @author Zack and Andrew

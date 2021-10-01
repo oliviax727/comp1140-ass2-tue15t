@@ -77,8 +77,6 @@ public class Game extends Application {
         Agent whiteAgent = new Agent(Player.WHITE, null, "White Player");
         Agent blackAgent = new Agent(Player.BLACK, null, "Black Player");
         GameScene scene = new GameScene(new Group(), WINDOW_WIDTH, WINDOW_HEIGHT, whiteAgent, blackAgent, isPur);
-        whiteAgent.setMoveMaker(scene);
-        blackAgent.setMoveMaker(scene);
         stage.setTitle("Cublino");
         stage.setScene(scene);
     }
