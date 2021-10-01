@@ -66,7 +66,9 @@ public class Game extends Application {
      * @param blackMoveMaker the string corresponding to the move maker of
      *                       the black player
      */
-    public void madeMenuSelection(String whiteMoveMaker, String blackMoveMaker) {
-        // TODO
+    public void madeMenuSelection(String whiteMoveMaker, String blackMoveMaker, boolean isPur) {
+        // TODO make this actually get the proper MoveMaker that the user has
+        //  selected. Right now it just implements a Human vs Human game.
+        // TODO What the comment above says is already done.
     }
 }

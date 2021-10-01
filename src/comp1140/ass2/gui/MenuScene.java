@@ -25,10 +25,12 @@ public class MenuScene extends Scene {
 
     private int whiteMMIndex = 0;
     private int blackMMIndex = 0;
+    private boolean isPur = false;
 
     // Buttons for changing the player of each colour
     Button wButton;
     Button bButton;
+    Button modeButton;
 
     /**
      * Constructs a MenuScene to display a menu where a player can chose
@@ -93,11 +95,20 @@ public class MenuScene extends Scene {
         });
         root.getChildren().add(bButton);
 
+        modeButton = new Button(isPur ? "Pur" : "Contra");
+        modeButton.setLayoutX(300);
+        modeButton.setLayoutY(100);
+        modeButton.setOnAction(actionEvent -> {
+            isPur = !isPur;
+            updateButtons();
+        });
+        root.getChildren().add(modeButton);
+
         Button confirmButton = new Button("Play Game");
         confirmButton.setLayoutX(300);
         confirmButton.setLayoutY(300);
         confirmButton.setOnAction(actionEvent -> {
-            game.madeMenuSelection(moveMakers.get(whiteMMIndex), moveMakers.get(blackMMIndex));
+            game.madeMenuSelection(moveMakers.get(whiteMMIndex), moveMakers.get(blackMMIndex), isPur);
         });
         root.getChildren().add(confirmButton);
 
@@ -119,6 +130,7 @@ public class MenuScene extends Scene {
     private void updateButtons() {
         wButton.setText(moveMakers.get(whiteMMIndex));
         bButton.setText(moveMakers.get(blackMMIndex));
+        modeButton.setText(isPur ? "Pur" : "Contra");
     }
 
 }
