@@ -77,7 +77,7 @@ public class ViewerScene extends Scene implements UIDelegate {
     /**
      * Refreshes the dice on the board (boardUI) using the Viewer's current state.
      */
-    public void updateBoard() {
+    private void updateBoard() {
         root.getChildren().remove(boardUI);
         if (state == null) boardUI = new BoardUI();
         else boardUI = new BoardUI(state.getBoard(), BOARD_X, BOARD_Y, viewModeButton.getIsViewClassic(), this);
@@ -138,4 +138,9 @@ public class ViewerScene extends Scene implements UIDelegate {
         root.getChildren().add(dieNet);
     }
 
+    @Override
+    public void update() {
+        updateBoard();
+        updateStateText();
+    }
 }

@@ -37,7 +37,7 @@ public class ViewModeButton extends Button {
         setOnAction(actionEvent -> {
             this.isViewClassic = !this.isViewClassic;
             setText(this.isViewClassic ? "Classic" : "123456");
-            delegate.updateBoard();
+            delegate.update();
         });
     }
 

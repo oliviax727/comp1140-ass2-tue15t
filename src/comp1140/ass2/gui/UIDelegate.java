@@ -25,5 +25,5 @@ public interface UIDelegate {
     /**
      * Called when the UIDelegate should update the game board.
      */
-    void updateBoard();
+    void update();
 }

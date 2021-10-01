@@ -1,5 +1,7 @@
 package comp1140.ass2.gui;
 
+import comp1140.ass2.model.Agent;
+import comp1140.ass2.model.Player;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -43,7 +45,7 @@ public class Game extends Application {
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
         Scene scene = new MenuScene(new Group(), WINDOW_WIDTH, WINDOW_HEIGHT, moveMakers, this);
-        stage.setTitle("Cublino");
+        stage.setTitle("Main Menu");
         stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
@@ -69,6 +71,13 @@ public class Game extends Application {
     public void madeMenuSelection(String whiteMoveMaker, String blackMoveMaker, boolean isPur) {
         // TODO make this actually get the proper MoveMaker that the user has
         //  selected. Right now it just implements a Human vs Human game.
-        // TODO What the comment above says is already done.
+        // TODO Have a better loading thing - it looks like the game stalls at the moment
+        Agent whiteAgent = new Agent(Player.WHITE, null, "White Player");
+        Agent blackAgent = new Agent(Player.BLACK, null, "Black Player");
+        GameScene scene = new GameScene(new Group(), WINDOW_WIDTH, WINDOW_HEIGHT, whiteAgent, blackAgent, isPur);
+        whiteAgent.setMoveMaker(scene);
+        blackAgent.setMoveMaker(scene);
+        stage.setTitle("Cublino");
+        stage.setScene(scene);
     }
 }

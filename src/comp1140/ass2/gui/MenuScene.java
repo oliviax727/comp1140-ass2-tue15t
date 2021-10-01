@@ -1,8 +1,5 @@
 package comp1140.ass2.gui;
 
-import javafx.animation.ScaleTransition;
-import javafx.animation.Transition;
-import javafx.application.Platform;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -15,6 +12,7 @@ import java.util.List;
  * TODO @Andrew - make it pretty :) (and update the author tag(s))
  *   If you make the UI more complicated, it also might be worth putting
  *   some of these things in separate classes.
+ * TODO make it possible to make player names too.
  * @author Zack
  */
 public class MenuScene extends Scene {
@@ -25,7 +23,7 @@ public class MenuScene extends Scene {
 
     private int whiteMMIndex = 0;
     private int blackMMIndex = 0;
-    private boolean isPur = false;
+    private boolean isPur = true;
 
     // Buttons for changing the player of each colour
     Button wButton;
