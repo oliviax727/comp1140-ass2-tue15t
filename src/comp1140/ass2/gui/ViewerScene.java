@@ -54,7 +54,6 @@ public class ViewerScene extends Scene implements UIDelegate {
 
         // Set-up scene
         makeSetting();
-        updateBoard();
         updateStateText();
         makeControls();
 
@@ -73,17 +72,8 @@ public class ViewerScene extends Scene implements UIDelegate {
      */
     protected void makePlacement(String placement) {
         state = State.isValid(placement) ? new State(placement) : null;
-        updateBoard();
+        boardUI.setBoard(state == null ? new Board() : state.getBoard());
         updateStateText();
-    }
-
-    /**
-     * Refreshes the dice on the board (boardUI) using the Viewer's current state.
-     */
-    private void updateBoard() {
-        if (state == null) boardUI.setBoard(new Board());
-        else boardUI.setBoard(state.getBoard());
-        boardUI.setIsViewClassic(viewModeButton.getIsViewClassic());
     }
 
     /**
@@ -142,7 +132,7 @@ public class ViewerScene extends Scene implements UIDelegate {
 
     @Override
     public void update() {
-        updateBoard();
+        boardUI.setBoard(state == null ? new Board() : state.getBoard());
         updateStateText();
     }
 }

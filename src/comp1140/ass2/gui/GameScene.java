@@ -59,17 +59,7 @@ public class GameScene extends Scene implements UIDelegate {
 
         // Set-up scene
         makeSetting();
-        updateBoard();
         updateStateText();
-    }
-
-    /**
-     * Refreshes the dice on the board (boardUI) using the current state.
-     */
-    private void updateBoard() {
-        if (state == null) boardUI.setBoard(new Board());
-        else boardUI.setBoard(state.getBoard());
-        boardUI.setIsViewClassic(viewModeButton.getIsViewClassic());
     }
 
     /**
@@ -122,7 +112,7 @@ public class GameScene extends Scene implements UIDelegate {
      */
     @Override
     public void update() {
-        updateBoard();
+        boardUI.setBoard(state == null ? new Board() : state.getBoard());
         updateStateText();
     }
 
