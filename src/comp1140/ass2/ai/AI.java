@@ -1,6 +1,6 @@
 package comp1140.ass2.ai;
 
-public abstract class AI implements MoveMaker {
+public abstract class AI {
 
     /*
 
@@ -13,9 +13,7 @@ public abstract class AI implements MoveMaker {
       As such, this class is only abstract.
 
       For an AI to be able to successfully make a move, it needs to implement
-      the function defined in the MoveMaker interface. This function takes in
-      a game state and a callback. When a move is decided, it should call the
-      callback with a Move that has been decided.
+      a function that will be called by the GameScene.
 
       Since this class is abstract, it doesn't need to implement the method
       itself.

@@ -71,7 +71,7 @@ public class Game extends Application {
      *                       the black player
      */
     public void madeMenuSelection(String whiteMoveMaker, String blackMoveMaker, boolean isPur) {
-        // TODO make this actually get the proper MoveMaker that the user has
+        // TODO make this actually get the proper AI that the user has
         //  selected. Right now it just implements a Human vs Human game.
         // TODO Have a better loading thing - it looks like the game stalls at the moment
         Agent whiteAgent = new Agent(Player.WHITE, null, "White Player");

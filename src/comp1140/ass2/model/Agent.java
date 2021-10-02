@@ -1,10 +1,10 @@
 package comp1140.ass2.model;
 
-import comp1140.ass2.ai.MoveMaker;
+import comp1140.ass2.ai.AI;
 
 public class Agent {
     private final Player player; // Black or white
-    private MoveMaker moveMaker; // Code used to make a move, e.g. AI5, Human...
+    private AI ai; // Code used to make a move, e.g. AI5, Human...
     private final String name; // Player name
     private int moveTime; // Maximum amount of time per turn. If <= 0, then infinite time is allowed
 
@@ -16,9 +16,9 @@ public class Agent {
      * @param name Name of the player (e.g. AI)
      * @author Olivia
      */
-    public Agent(Player player, MoveMaker moveMaker, String name) {
+    public Agent(Player player, AI ai, String name) {
         this.player = player;
-        this.moveMaker = moveMaker;
+        this.ai = ai;
         this.name = name;
     }
 
@@ -50,7 +50,4 @@ public class Agent {
         return name;
     }
 
-    public void setMoveMaker(MoveMaker moveMaker) {
-        this.moveMaker = moveMaker;
-    }
 }
