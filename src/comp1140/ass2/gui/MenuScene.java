@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -20,10 +21,6 @@ public class MenuScene extends Scene {
     private final Game game;
     private final Group root;
     private final List<String> moveMakers;
-
-    private int whiteMMIndex = 0;
-    private int blackMMIndex = 0;
-    private boolean isPur = true;
 
     // Buttons for changing the player of each colour
     Button wButton;
@@ -75,38 +72,16 @@ public class MenuScene extends Scene {
      */
     private void setupButtons() {
 
-        wButton = new Button(moveMakers.get(whiteMMIndex));
-        wButton.setLayoutX(100);
-        wButton.setLayoutY(190);
-        wButton.setOnAction(actionEvent -> {
-            whiteMMIndex = (whiteMMIndex + 1) % moveMakers.size();
-            updateButtons();
-        });
-        root.getChildren().add(wButton);
-
-        bButton = new Button(moveMakers.get(whiteMMIndex));
-        bButton.setLayoutX(600);
-        bButton.setLayoutY(190);
-        bButton.setOnAction(actionEvent -> {
-            blackMMIndex = (blackMMIndex + 1) % moveMakers.size();
-            updateButtons();
-        });
-        root.getChildren().add(bButton);
-
-        modeButton = new Button(isPur ? "Pur" : "Contra");
-        modeButton.setLayoutX(300);
-        modeButton.setLayoutY(100);
-        modeButton.setOnAction(actionEvent -> {
-            isPur = !isPur;
-            updateButtons();
-        });
-        root.getChildren().add(modeButton);
+        wButton = new SelectionButton(moveMakers, 100, 190);
+        bButton = new SelectionButton(moveMakers, 600, 190);
+        modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 300, 100);
+        root.getChildren().addAll(wButton, bButton, modeButton);
 
         Button confirmButton = new Button("Play Game");
         confirmButton.setLayoutX(300);
         confirmButton.setLayoutY(300);
         confirmButton.setOnAction(actionEvent -> {
-            game.madeMenuSelection(moveMakers.get(whiteMMIndex), moveMakers.get(blackMMIndex), isPur);
+            game.madeMenuSelection(wButton.getText(), wButton.getText(), modeButton.getText().equals("Pur"));
         });
         root.getChildren().add(confirmButton);
 
@@ -120,15 +95,6 @@ public class MenuScene extends Scene {
         });
         root.getChildren().add(viewerButton);
 
-    }
-
-    /**
-     * Update the text on the buttons depending on the MoveMaker selections
-     */
-    private void updateButtons() {
-        wButton.setText(moveMakers.get(whiteMMIndex));
-        bButton.setText(moveMakers.get(blackMMIndex));
-        modeButton.setText(isPur ? "Pur" : "Contra");
     }
 
 }
