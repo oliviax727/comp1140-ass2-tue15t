@@ -70,12 +70,17 @@ public class BoardUI extends Group {
     /**
      * Called when a die has been clicked. Different things will happen
      * depending on the state of the UI.
-     * @param dieUI
+     * @param dieUI the DieUI object that has been clicked
      */
     public void dieClicked(DieUI dieUI) {
+
         if (!isInteractive) return;
+
         Location loc = getLocationOfDie(dieUI);
-        System.out.println("Die was clicked at "+loc);
+        System.out.println("Die was clicked at "+loc); // TODO remove debug message
+
+        deselectAll();
+        dieUI.setSelected(true);
     }
 
     /**
@@ -91,4 +96,14 @@ public class BoardUI extends Group {
                     return new Location(x, y);
         throw new RuntimeException("Could not find the requested DieUI object");
     }
+
+    /**
+     * Deselects all the dice on the board
+     */
+    public void deselectAll() {
+        for (int x = 0; x < 7; x++)
+            for (int y = 0; y < 7; y++)
+                pieces[x][y].setSelected(false);
+    }
+
 }

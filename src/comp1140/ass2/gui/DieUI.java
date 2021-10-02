@@ -7,6 +7,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
@@ -27,6 +28,8 @@ public class DieUI extends Group {
 
     private final BoardUI boardUI;
     private final DieNet net;
+
+    private boolean isSelected = false;
 
     // The base image view for the die. Change this when modifying the die.
     private final ImageView baseIV;
@@ -147,5 +150,12 @@ public class DieUI extends Group {
 
     public void setIsViewClassic(boolean isViewClassic) {
         this.isViewClassic = isViewClassic;
+    }
+
+    public void setSelected(boolean selected) {
+        // TODO @Andrew make this something nicer - perhaps like a yellow border?
+        if (isSelected != selected)
+            baseIV.setEffect(selected ? new Glow(0.7) : null);
+        isSelected = selected;
     }
 }
