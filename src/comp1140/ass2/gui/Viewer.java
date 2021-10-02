@@ -17,11 +17,7 @@ import javafx.stage.Stage;
  */
 public class Viewer extends Application {
 
-    /* Viewer dimensions */
-    private static final int VIEWER_WIDTH = 933;
-    private static final int VIEWER_HEIGHT = 700;
-
-    private final Scene scene = new ViewerScene(new Group(), VIEWER_WIDTH, VIEWER_HEIGHT);
+    private final Scene scene = new ViewerScene(new Group());
 
     /**
      * Start method for this Viewer application.

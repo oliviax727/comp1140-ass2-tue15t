@@ -15,6 +15,9 @@ import javafx.scene.image.ImageView;
  */
 public class GameScene extends Scene implements UIDelegate {
 
+    /* Viewer dimensions */
+    private static final int GAME_WIDTH = 933;
+    private static final int GAME_HEIGHT = 700;
     private static final int BOARD_X = 60;
     private static final int BOARD_Y = 40;
 
@@ -22,9 +25,9 @@ public class GameScene extends Scene implements UIDelegate {
 
     /* UI elements */
     private final Group setting = new Group();  // Background elements
-    private BoardUI boardUI; // Contains dice on board
-    private DieNet dieNet = new DieNet(); // Dice net on panel
-    private StateText stateText = new StateText(); // Group of text that is state-sensitive.
+    private final BoardUI boardUI = new BoardUI(this, BOARD_X, BOARD_Y); // Contains dice on board
+    private final DieNet dieNet = new DieNet(); // Dice net on panel
+    private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     private final State state;
@@ -35,14 +38,12 @@ public class GameScene extends Scene implements UIDelegate {
      * Construct a GameScene. Takes the same arguments as the superclass, but
      * also has functionality to draw the game on the board.
      * @param root the root Group of the scene
-     * @param width the width of the scene
-     * @param height the height of the scene
      * @param whiteAgent the agent for the white player
      * @param blackAgent the agent for the black player
      * @param isPur true if the game is of the Pur variant, false otherwise
      */
-    public GameScene(Group root, int width, int height, Agent whiteAgent, Agent blackAgent, boolean isPur) {
-        super(root, width, height);
+    public GameScene(Group root, Agent whiteAgent, Agent blackAgent, boolean isPur) {
+        super(root, GAME_WIDTH, GAME_HEIGHT);
 
         this.root = root;
         this.whiteAgent = whiteAgent;
@@ -60,15 +61,6 @@ public class GameScene extends Scene implements UIDelegate {
         // Set-up scene
         makeSetting();
         update();
-    }
-
-    /**
-     * Refreshes the state-sensitive text (stateText) on the board using the Viewer's current state.
-     */
-    private void updateStateText() {
-        root.getChildren().remove(stateText);
-        stateText = state == null ? new StateText() : new StateText(state);
-        root.getChildren().add(stateText);
     }
 
     /**
@@ -90,11 +82,7 @@ public class GameScene extends Scene implements UIDelegate {
      * @param die die under the mouse
      */
     @Override
-    public void enteredDie(Die die) {
-        root.getChildren().remove(dieNet);
-        dieNet = new DieNet(die);
-        root.getChildren().add(dieNet);
-    }
+    public void enteredDie(Die die) { dieNet.update(die); }
 
     /**
      * Handles a die being hovered out of. Displays the empty "net" in the
@@ -102,9 +90,7 @@ public class GameScene extends Scene implements UIDelegate {
      */
     @Override
     public void exitedDie() {
-        root.getChildren().remove(dieNet);
-        dieNet = new DieNet();
-        root.getChildren().add(dieNet);
+        dieNet.update(null);
     }
 
     /**
@@ -113,7 +99,7 @@ public class GameScene extends Scene implements UIDelegate {
     @Override
     public void update() {
         boardUI.update();
-        updateStateText();
+        stateText.update(state);
     }
 
     @Override
