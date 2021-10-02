@@ -14,21 +14,19 @@ import javafx.scene.image.ImageView;
  */
 public class ViewerScene extends Scene implements UIDelegate {
 
-    private static final int BOARD_X = 60;
-    private static final int BOARD_Y = 40;
-
     private final Group root;
 
     /* UI elements */
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
-    private final BoardUI boardUI; // Contains dice on board
+    private final BoardUI boardUI = new BoardUI(this, 60, 40); // Contains dice on board
     private DieNet dieNet = new DieNet(); // Dice net on panel
     private StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     // Default state
-    protected State state = new State("CGb1Sg1La2Ac2Te2Dc3Jg3gc5cg5qb6bc7bd7ve7vf7");
+    private State state = new State("CGb1Sg1La2Ac2Te2Dc3Jg3gc5cg5qb6bc7bd7ve7vf7");
+
 
     /**
      * Construct a ViewerScene. Takes the same arguments as the superclass, but
@@ -47,14 +45,12 @@ public class ViewerScene extends Scene implements UIDelegate {
         getStylesheets().add(fontURL);
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
-        boardUI = new BoardUI(state.getBoard(), viewModeButton.getIsViewClassic(), this, BOARD_X, BOARD_Y);
-
         // Add UI elements
         root.getChildren().addAll(setting, controls, boardUI, dieNet, stateText);
 
         // Set-up scene
         makeSetting();
-        updateStateText();
+        update();
         makeControls();
 
         // Deselects placement text field when clicking elsewhere
@@ -72,8 +68,7 @@ public class ViewerScene extends Scene implements UIDelegate {
      */
     protected void makePlacement(String placement) {
         state = State.isValid(placement) ? new State(placement) : null;
-        boardUI.setBoard(state == null ? new Board() : state.getBoard());
-        updateStateText();
+        update();
     }
 
     /**
@@ -132,7 +127,17 @@ public class ViewerScene extends Scene implements UIDelegate {
 
     @Override
     public void update() {
-        boardUI.setBoard(state == null ? new Board() : state.getBoard());
+        boardUI.update();
         updateStateText();
+    }
+
+    @Override
+    public State getState() {
+        return state;
+    }
+
+    @Override
+    public boolean isViewClassic() {
+        return viewModeButton.getIsViewClassic();
     }
 }

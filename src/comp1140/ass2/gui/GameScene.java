@@ -59,7 +59,7 @@ public class GameScene extends Scene implements UIDelegate {
 
         // Set-up scene
         makeSetting();
-        updateStateText();
+        update();
     }
 
     /**
@@ -112,8 +112,18 @@ public class GameScene extends Scene implements UIDelegate {
      */
     @Override
     public void update() {
-        boardUI.setBoard(state == null ? new Board() : state.getBoard());
+        boardUI.update();
         updateStateText();
+    }
+
+    @Override
+    public State getState() {
+        return state;
+    }
+
+    @Override
+    public boolean isViewClassic() {
+        return viewModeButton.getIsViewClassic();
     }
 
 }

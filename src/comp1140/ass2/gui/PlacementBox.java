@@ -23,7 +23,7 @@ public class PlacementBox extends HBox {
         super();
 
         // Text field for placement entry
-        TextField textField = new TextField(scene.state.toEncoding());
+        TextField textField = new TextField(scene.getState().toEncoding());
         textField.setPrefWidth(470);
         textField.setPrefHeight(38);
         textField.setStyle("-fx-font-family: Nunito; -fx-font-size: 16;");
