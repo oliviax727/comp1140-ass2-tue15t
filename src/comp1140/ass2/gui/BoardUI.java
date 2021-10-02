@@ -55,10 +55,12 @@ public class BoardUI extends Group {
     }
 
     /**
-     * Update every die on the board by looping through the locations
+     * Update every die on the board by looping through the locations.
+     * This will also remove any current selection by calling deselectAll()
      * @author Andrew, modified by Zack
      */
     public void update() {
+        deselectAll();
         State state = delegate.getState();
         Board board = state == null ? new Board() : state.getBoard();
         for (int x = 0; x < 7; x++) {
