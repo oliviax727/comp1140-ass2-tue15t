@@ -3,6 +3,9 @@ package comp1140.ass2.gui;
 import comp1140.ass2.model.*;
 import javafx.scene.Group;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * Group for the dice on the board. However, this does not render the 'board' itself,
  * which is instead apart of the background.
@@ -62,7 +65,6 @@ public class BoardUI extends Group {
             for (int y = 0; y < 7; y++) {
                 pieces[x][y].setDie(board.getPieceAt(new Location(x, y)));
                 pieces[x][y].setIsViewClassic(delegate.isViewClassic());
-                pieces[x][y].update();
             }
         }
     }
@@ -76,11 +78,26 @@ public class BoardUI extends Group {
 
         if (!isInteractive) return;
 
-        Location loc = getLocationOfDie(dieUI);
-        System.out.println("Die was clicked at "+loc); // TODO remove debug message
+        // Get the steps from that location
+        Location clickedLoc = getLocationOfDie(dieUI);
+        State state = delegate.getState();
+        Set<Step> steps = new HashSet<Step>();
+        state.addLegalStepsFromLoc(steps, clickedLoc);
+
+        if (steps.size() == 0) return;
 
         deselectAll();
         dieUI.setSelected(true);
+
+        // For each possible step, display it on the board as a possibility
+        for (Step step: steps) {
+            Location loc = step.getEndLoc();
+            Die dieCopy = dieUI.getDie().deepCopy();
+            if (step.getType() == Step.StepType.TIP) dieCopy.tipTo(step.getDir());
+            pieces[loc.x][loc.y].setDie(dieCopy);
+            pieces[loc.x][loc.y].setPossibility(true);
+        }
+
     }
 
     /**
@@ -98,12 +115,18 @@ public class BoardUI extends Group {
     }
 
     /**
-     * Deselects all the dice on the board
+     * Deselects all the dice on the board and removed the "possibility" dice
      */
     public void deselectAll() {
-        for (int x = 0; x < 7; x++)
-            for (int y = 0; y < 7; y++)
+        for (int x = 0; x < 7; x++) {
+            for (int y = 0; y < 7; y++) {
+                if (pieces[x][y].isPossibility()) {
+                    pieces[x][y].setPossibility(false);
+                    pieces[x][y].setDie(null);
+                }
                 pieces[x][y].setSelected(false);
+            }
+        }
     }
 
 }

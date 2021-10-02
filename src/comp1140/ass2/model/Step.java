@@ -13,7 +13,7 @@ public class Step {
      * Enum for step types.
      * @author Olivia, modified by Andrew
      */
-    enum StepType {
+    public enum StepType {
         TIP, JUMP, END;
         public boolean isEnd() { return this == END; }
         public boolean isTip() { return this == TIP; }

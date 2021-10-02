@@ -29,7 +29,10 @@ public class DieUI extends Group {
     private final BoardUI boardUI;
     private final DieNet net;
 
+    // Whether the die is currently selected
     private boolean isSelected = false;
+    // Whether the die is just a potential move
+    private boolean isPossibility = false;
 
     // The base image view for the die. Change this when modifying the die.
     private final ImageView baseIV;
@@ -61,15 +64,8 @@ public class DieUI extends Group {
         baseIV.setSmooth(true);
 
         // Create drop-shadow
-        if (shadow) {
-            DropShadow dropShadow = new DropShadow();
-            dropShadow.setRadius(15);
-            dropShadow.setOffsetX(8);
-            dropShadow.setOffsetY(8);
-            dropShadow.setSpread(0.5);
-            dropShadow.setColor(Color.color(52.0/255.0, 26.0/255, 0.0, 0.4));
-            baseIV.setEffect(dropShadow);
-        }
+        if (shadow) baseIV.setEffect(dropShadow());
+
         this.getChildren().add(baseIV);
 
         if (boardUI != null) {
@@ -77,6 +73,20 @@ public class DieUI extends Group {
         }
 
         update();
+    }
+
+    /**
+     * @return The drop shadow effect for the dice
+     * @author Andrew
+     */
+    private static DropShadow dropShadow() {
+        DropShadow dropShadow = new DropShadow();
+        dropShadow.setRadius(15);
+        dropShadow.setOffsetX(8);
+        dropShadow.setOffsetY(8);
+        dropShadow.setSpread(0.5);
+        dropShadow.setColor(Color.color(52.0/255.0, 26.0/255, 0.0, 0.4));
+        return dropShadow;
     }
 
     /**
@@ -104,6 +114,11 @@ public class DieUI extends Group {
 
     public void setDie(Die die) {
         this.die = die;
+        update();
+    }
+
+    public Die getDie() {
+        return die;
     }
 
     public void update() {
@@ -150,12 +165,22 @@ public class DieUI extends Group {
 
     public void setIsViewClassic(boolean isViewClassic) {
         this.isViewClassic = isViewClassic;
+        update();
     }
 
     public void setSelected(boolean selected) {
         // TODO @Andrew make this something nicer - perhaps like a yellow border?
-        if (isSelected != selected)
-            baseIV.setEffect(selected ? new Glow(0.7) : null);
+        baseIV.setEffect(selected ? new Glow(0.7) : dropShadow());
         isSelected = selected;
+    }
+
+    public boolean isPossibility() {
+        return isPossibility;
+    }
+
+    public void setPossibility(boolean possibility) {
+        // TODO @Andrew probably make this nicer
+        baseIV.setOpacity(possibility ? 0.5 : 1.0);
+        isPossibility = possibility;
     }
 }

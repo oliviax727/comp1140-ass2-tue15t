@@ -131,7 +131,7 @@ public class State {
      * @param startLoc Starting location of the steps to be generated.
      * @author Andrew
      */
-    private void addLegalStepsFromLoc(Set<Step> legalSteps, Location startLoc) {
+    public void addLegalStepsFromLoc(Set<Step> legalSteps, Location startLoc) {
         Die startDie = board.getPieceAt(startLoc);
 
         // Condition #1: Check die exists at location
