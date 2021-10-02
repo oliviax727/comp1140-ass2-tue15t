@@ -14,30 +14,29 @@ import javafx.scene.image.ImageView;
  */
 public class ViewerScene extends Scene implements UIDelegate {
 
-    private final Group root;
+    /* Viewer dimensions */
+    private static final int VIEWER_WIDTH = 933;
+    private static final int VIEWER_HEIGHT = 700;
 
     /* UI elements */
+    private final Group root;
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
     private final BoardUI boardUI = new BoardUI(this, 60, 40); // Contains dice on board
-    private DieNet dieNet = new DieNet(); // Dice net on panel
-    private StateText stateText = new StateText(); // Group of text that is state-sensitive.
+    private final DieNet dieNet = new DieNet(); // Dice net on panel
+    private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     // Default state
     private State state = new State("CGb1Sg1La2Ac2Te2Dc3Jg3gc5cg5qb6bc7bd7ve7vf7");
 
-
     /**
      * Construct a ViewerScene. Takes the same arguments as the superclass, but
      * also has functionality to draw the game on the board.
      * @param root the root Group of the scene
-     * @param width the width of the scene
-     * @param height the height of the scene
      */
-    public ViewerScene(Group root, int width, int height) {
-        super(root, width, height);
-
+    public ViewerScene(Group root) {
+        super(root, VIEWER_WIDTH, VIEWER_HEIGHT);
         this.root = root;
 
         // Pre-load fonts and CSS
@@ -72,15 +71,6 @@ public class ViewerScene extends Scene implements UIDelegate {
     }
 
     /**
-     * Refreshes the state-sensitive text (stateText) on the board using the Viewer's current state.
-     */
-    private void updateStateText() {
-        root.getChildren().remove(stateText);
-        stateText = state == null ? new StateText() : new StateText(state);
-        root.getChildren().add(stateText);
-    }
-
-    /**
      * Creates the setting for the scene by placing background.
      */
     private void makeSetting() {
@@ -108,11 +98,7 @@ public class ViewerScene extends Scene implements UIDelegate {
      * @param die die under the mouse
      */
     @Override
-    public void enteredDie(Die die) {
-        root.getChildren().remove(dieNet);
-        dieNet = new DieNet(die);
-        root.getChildren().add(dieNet);
-    }
+    public void enteredDie(Die die) { dieNet.update(die); }
 
     /**
      * Handles a die being hovered out of. Displays the empty "net" in the
@@ -120,15 +106,13 @@ public class ViewerScene extends Scene implements UIDelegate {
      */
     @Override
     public void exitedDie() {
-        root.getChildren().remove(dieNet);
-        dieNet = new DieNet();
-        root.getChildren().add(dieNet);
+        dieNet.update(null);
     }
 
     @Override
     public void update() {
         boardUI.update();
-        updateStateText();
+        stateText.update(state);
     }
 
     @Override

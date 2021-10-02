@@ -15,43 +15,51 @@ import javafx.scene.paint.Color;
 public class StateText extends Group {
     private final int TURN_Y_POSITION = 172; // y-position of the Turn heading & text
     private final PanelHeadingLabel turnHeading = new PanelHeadingLabel("Turn", TURN_Y_POSITION);
-    private final PanelDataLabel turnText;
+    private PanelDataLabel turnText;
 
     /**
      * Default constructor for when state is invalid or not given.
      */
     StateText() {
         super();
-
-        turnText = new PanelDataLabel("None ", TURN_Y_POSITION-2);
-        getChildren().addAll(turnHeading, turnText);
+        update(null);
     }
 
-    /**
-     * Constructs a StateText object given a certain state
-     * @param state the state
-     */
-    StateText(State state) {
-        super();
+//    /**
+//     * Constructs a StateText object given a certain state
+//     * @param state the state
+//     */
+//    StateText(State state) {
+//        super();
+//        update(state);
+//    }
 
-        // The game mode text (i.e. Pur/Contra)
-        Label gameModeText = new Label(state.isPur?"Pur":"Contra");
-        gameModeText.setPrefWidth(100);
-        gameModeText.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200; -fx-font-style: italic;");
-        gameModeText.setTextFill(Color.WHITE);
-        gameModeText.setLayoutX(760);
-        gameModeText.setLayoutY(90);
-        gameModeText.setAlignment(Pos.CENTER);
+    void update(State state) {
+        getChildren().clear();
 
-        // The current turn text
-        String curTurn = "";
-        switch (state.getCurrentTurn()) {
-            case WHITE_TURN -> curTurn = "White (Player 1)";
-            case BLACK_TURN -> curTurn = "Black (Player 2)";
-            case GAMEOVER   -> curTurn = "Game Over";
+        if (state == null) {
+            turnText = new PanelDataLabel("None ", TURN_Y_POSITION-2);
+            getChildren().addAll(turnHeading, turnText);
+        } else {
+            // The game mode text (i.e. Pur/Contra)
+            Label gameModeText = new Label(state.isPur?"Pur":"Contra");
+            gameModeText.setPrefWidth(100);
+            gameModeText.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200; -fx-font-style: italic;");
+            gameModeText.setTextFill(Color.WHITE);
+            gameModeText.setLayoutX(760);
+            gameModeText.setLayoutY(90);
+            gameModeText.setAlignment(Pos.CENTER);
+
+            // The current turn text
+            String curTurn = "";
+            switch (state.getCurrentTurn()) {
+                case WHITE_TURN -> curTurn = "White (Player 1)";
+                case BLACK_TURN -> curTurn = "Black (Player 2)";
+                case GAMEOVER   -> curTurn = "Game Over";
+            }
+            turnText = new PanelDataLabel(curTurn, TURN_Y_POSITION-2);
+
+            getChildren().addAll(gameModeText, turnHeading, turnText);
         }
-        turnText = new PanelDataLabel(curTurn, TURN_Y_POSITION-2);
-
-        getChildren().addAll(gameModeText, turnHeading, turnText);
     }
 }

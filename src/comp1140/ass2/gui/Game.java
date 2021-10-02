@@ -57,7 +57,7 @@ public class Game extends Application {
      * Launches the Cublino viewer
      */
     public void launchViewer() {
-        Scene scene = new ViewerScene(new Group(), WINDOW_WIDTH, WINDOW_HEIGHT);
+        Scene scene = new ViewerScene(new Group());
         stage.setTitle("Cublino Viewer");
         stage.setScene(scene);
     }
@@ -76,7 +76,7 @@ public class Game extends Application {
         // TODO Have a better loading thing - it looks like the game stalls at the moment
         Agent whiteAgent = new Agent(Player.WHITE, null, "White Player");
         Agent blackAgent = new Agent(Player.BLACK, null, "Black Player");
-        GameScene scene = new GameScene(new Group(), WINDOW_WIDTH, WINDOW_HEIGHT, whiteAgent, blackAgent, isPur);
+        GameScene scene = new GameScene(new Group(), whiteAgent, blackAgent, isPur);
         stage.setTitle("Cublino");
         stage.setScene(scene);
     }

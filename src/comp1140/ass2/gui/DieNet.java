@@ -69,50 +69,51 @@ public class DieNet extends Group {
      */
     DieNet() {
         super();
-        empty = true;
-        getChildren().add(heading);
-
-        this.placeDie(new Node[]{
-                new Outline("Top"),
-                new Outline("North"),
-                new Outline("East"),
-                new Outline("South"),
-                new Outline("West"),
-                new Outline("Under")
-        });
+        update(null);
     }
 
-    /**
-     * Constructor for DieNet given a selected die
-     * @param die The dice which the mouse is hovering over
-     */
-    DieNet(Die die) {
-        super();
-        empty = false;
-        getChildren().add(heading);
+    void update(Die die) {
+        getChildren().clear();
 
-        // Die representing for each face of the net
-        Die north = die.deepCopy();
-        north.tipTo(Direction.SOUTH);
-        Die east = die.deepCopy();
-        east.tipTo(Direction.WEST);
-        Die south = die.deepCopy();
-        south.tipTo(Direction.NORTH);
-        Die west = die.deepCopy();
-        west.tipTo(Direction.EAST);
-        Die bottom = south.deepCopy();
-        bottom.tipTo(Direction.NORTH);
+        if (die == null) {
+            empty = true;
+            getChildren().add(heading);
 
-        // List of die in canonical order (see Direction Enum)
-        Die[] dice = new Die[]{die, north, east, south, west, bottom};
+            this.placeDie(new Node[]{
+                    new Outline("Top"),
+                    new Outline("North"),
+                    new Outline("East"),
+                    new Outline("South"),
+                    new Outline("West"),
+                    new Outline("Under")
+            });
+        } else {
+            empty = false;
+            getChildren().add(heading);
 
-        // Convert to Die objects to DieUI
-        DieUI[] diceUI = new DieUI[6];
-        for (int i = 0; i < 6; i++) {
-            diceUI[i] = new DieUI(dice[i], null, false, DIE_SIZE, true);
+            // Die representing for each face of the net
+            Die north = die.deepCopy();
+            north.tipTo(Direction.SOUTH);
+            Die east = die.deepCopy();
+            east.tipTo(Direction.WEST);
+            Die south = die.deepCopy();
+            south.tipTo(Direction.NORTH);
+            Die west = die.deepCopy();
+            west.tipTo(Direction.EAST);
+            Die bottom = south.deepCopy();
+            bottom.tipTo(Direction.NORTH);
+
+            // List of die in canonical order (see Direction Enum)
+            Die[] dice = new Die[]{die, north, east, south, west, bottom};
+
+            // Convert to Die objects to DieUI
+            DieUI[] diceUI = new DieUI[6];
+            for (int i = 0; i < 6; i++) {
+                diceUI[i] = new DieUI(dice[i], null, false, DIE_SIZE, true);
+            }
+
+            placeDie(diceUI);
         }
-
-        placeDie(diceUI);
     }
 
     /**
