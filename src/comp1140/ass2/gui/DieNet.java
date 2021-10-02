@@ -109,7 +109,7 @@ public class DieNet extends Group {
             // Convert to Die objects to DieUI
             DieUI[] diceUI = new DieUI[6];
             for (int i = 0; i < 6; i++) {
-                diceUI[i] = new DieUI(dice[i], null, false, DIE_SIZE, true);
+                diceUI[i] = new DieUI(dice[i], null, false, DIE_SIZE, true, null);
             }
 
             placeDie(diceUI);

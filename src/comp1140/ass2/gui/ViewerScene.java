@@ -23,8 +23,8 @@ public class ViewerScene extends Scene implements UIDelegate {
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
-    private final BoardUI boardUI = new BoardUI(this, 60, 40); // Contains dice on board
     private final DieNet dieNet = new DieNet(); // Dice net on panel
+    private final BoardUI boardUI = new BoardUI(this, 60, 40, dieNet); // Contains dice on board
     private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
 
     // Default state
@@ -89,24 +89,6 @@ public class ViewerScene extends Scene implements UIDelegate {
         controls.getChildren().add(new PlacementBox(this));
         controls.getChildren().add(viewModeButton);
         controls.getChildren().add(new PanelHeadingLabel("View Mode", 125));
-    }
-
-    /**
-     * Handles a die being hovered over. Displays the net of this die in the
-     * relevant UI element.
-     *
-     * @param die die under the mouse
-     */
-    @Override
-    public void enteredDie(Die die) { dieNet.update(die); }
-
-    /**
-     * Handles a die being hovered out of. Displays the empty "net" in the
-     * relevant UI element
-     */
-    @Override
-    public void exitedDie() {
-        dieNet.update(null);
     }
 
     @Override

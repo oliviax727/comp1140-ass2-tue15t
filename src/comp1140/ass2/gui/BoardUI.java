@@ -26,9 +26,10 @@ public class BoardUI extends Group {
      * @param x the x-coordinate to place the board
      * @param y the y-coordinate to place the board
      * @param delegate the delegate to call when die events happen
+     * @param net the DieNet that the dice should update
      * @author Andrew, modified by Zack
      */
-    BoardUI (UIDelegate delegate, int x, int y) {
+    BoardUI (UIDelegate delegate, int x, int y, DieNet net) {
         super();
         this.delegate = delegate;
         boardX = x;
@@ -37,7 +38,7 @@ public class BoardUI extends Group {
         // Set up the dice
         for (int col = 0; col < 7; col++) {
             for (int row = 0; row < 7; row++) {
-                DieUI dieUI = new DieUI(null, delegate, true, DIE_SIZE, true);
+                DieUI dieUI = new DieUI(null, delegate, true, DIE_SIZE, true, net);
                 dieUI.setTranslateX(BOARD_EDGE + HOLE_SIZE/2.0 + col*(HOLE_SIZE+HOLE_SPACING)+boardX);
                 dieUI.setTranslateY(BOARD_EDGE + HOLE_SIZE/2.0 + (6-row)*(HOLE_SIZE+HOLE_SPACING)+boardY);
                 pieces[col][row] = dieUI;

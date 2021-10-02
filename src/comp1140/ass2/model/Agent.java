@@ -12,7 +12,7 @@ public class Agent {
      * Given a player, moveMaker, and name, construct the corresponding Agent.
      *
      * @param player Black or white
-     * @param moveMaker Part that decides the move
+     * @param ai AI class that decides the move
      * @param name Name of the player (e.g. AI)
      * @author Olivia
      */
