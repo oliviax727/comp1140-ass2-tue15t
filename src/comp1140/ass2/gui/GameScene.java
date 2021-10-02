@@ -24,7 +24,7 @@ public class GameScene extends Scene implements UIDelegate {
     private final Group setting = new Group();  // Background elements
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
     private final DieNet dieNet = new DieNet(); // Dice net on panel
-    private final BoardUI boardUI = new BoardUI(this, 60, 40, dieNet); // Contains dice on board
+    private final BoardUI boardUI = new BoardUI(this, 60, 40, dieNet, true); // Contains dice on board
     private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
 
     private final State state;

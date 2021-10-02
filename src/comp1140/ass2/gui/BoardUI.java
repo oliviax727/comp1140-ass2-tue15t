@@ -18,6 +18,7 @@ public class BoardUI extends Group {
     private final UIDelegate delegate;
     private final int boardX;
     private final int boardY;
+    private boolean isInteractive;
 
     private final DieUI[][] pieces = new DieUI[7][7];
 
@@ -27,13 +28,15 @@ public class BoardUI extends Group {
      * @param y the y-coordinate to place the board
      * @param delegate the delegate to call when die events happen
      * @param net the DieNet that the dice should update
+     * @param isInteractive whether or not the board should respond to clicks
      * @author Andrew, modified by Zack
      */
-    BoardUI (UIDelegate delegate, int x, int y, DieNet net) {
+    BoardUI (UIDelegate delegate, int x, int y, DieNet net, boolean isInteractive) {
         super();
         this.delegate = delegate;
         boardX = x;
         boardY = y;
+        this.isInteractive = isInteractive;
 
         // Set up the dice
         for (int col = 0; col < 7; col++) {
@@ -65,6 +68,7 @@ public class BoardUI extends Group {
     }
 
     public void dieClicked(DieUI dieUI) {
+        if (!isInteractive) return;
         System.out.println("Die was clicked.");
     }
 }
