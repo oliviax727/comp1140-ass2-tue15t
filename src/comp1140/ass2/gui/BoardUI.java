@@ -19,44 +19,46 @@ public class BoardUI extends Group {
     private final int boardX;
     private final int boardY;
 
+    private final DieUI[][] pieces = new DieUI[7][7];
+
     /**
      * Constructs a board that contains dice on it.
      * @param x the x-coordinate to place the board
      * @param y the y-coordinate to place the board
      * @param delegate the delegate to call when die events happen
-     * @author Andrew
+     * @author Andrew, modified by Zack
      */
     BoardUI (UIDelegate delegate, int x, int y) {
         super();
         this.delegate = delegate;
         boardX = x;
         boardY = y;
+
+        // Set up the dice
+        for (int col = 0; col < 7; col++) {
+            for (int row = 0; row < 7; row++) {
+                DieUI dieUI = new DieUI(null, delegate, true, DIE_SIZE, true);
+                dieUI.setTranslateX(BOARD_EDGE + HOLE_SIZE/2.0 + col*(HOLE_SIZE+HOLE_SPACING)+boardX);
+                dieUI.setTranslateY(BOARD_EDGE + HOLE_SIZE/2.0 + (6-row)*(HOLE_SIZE+HOLE_SPACING)+boardY);
+                pieces[col][row] = dieUI;
+                getChildren().add(dieUI);
+            }
+        }
+        update();
     }
 
     /**
      * Update every die on the board by looping through the locations
+     * @author Andrew, modified by Zack
      */
     public void update() {
         State state = delegate.getState();
         Board board = state == null ? new Board() : state.getBoard();
-
-        getChildren().clear();
-
         for (int x = 0; x < 7; x++) {
             for (int y = 0; y < 7; y++) {
-                Location loc = new Location(x, y);
-                Die die = board.getPieceAt(loc);
-                if (die == null) continue;
-
-                // Create DieUI for position
-                DieUI dieUI = new DieUI(die, delegate, true, DIE_SIZE, delegate.isViewClassic());
-
-                // Position dice
-                double xPos = BOARD_EDGE + HOLE_SIZE/2.0 + x*(HOLE_SIZE+HOLE_SPACING)+boardX;
-                double yPos = BOARD_EDGE + HOLE_SIZE/2.0 + (6-y)*(HOLE_SIZE+HOLE_SPACING)+boardY;
-                dieUI.setTranslateX(xPos);
-                dieUI.setTranslateY(yPos);
-                getChildren().add(dieUI);
+                pieces[x][y].setDie(board.getPieceAt(new Location(x, y)));
+                pieces[x][y].setIsViewClassic(delegate.isViewClassic());
+                pieces[x][y].update();
             }
         }
     }

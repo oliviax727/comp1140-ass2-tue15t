@@ -22,10 +22,10 @@ public class GameScene extends Scene implements UIDelegate {
 
     /* UI elements */
     private final Group setting = new Group();  // Background elements
+    private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
     private BoardUI boardUI = new BoardUI(this, 60, 40); // Contains dice on board
     private DieNet dieNet = new DieNet(); // Dice net on panel
     private StateText stateText = new StateText(); // Group of text that is state-sensitive.
-    private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     private final State state;
     private final Agent whiteAgent;
@@ -53,7 +53,8 @@ public class GameScene extends Scene implements UIDelegate {
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
         // Add UI elements
-        root.getChildren().addAll(setting, boardUI, dieNet, stateText);
+        root.getChildren().addAll(setting, boardUI, dieNet, stateText, viewModeButton,
+                new PanelHeadingLabel("View Mode", 125));
 
         // Set-up scene
         makeSetting();

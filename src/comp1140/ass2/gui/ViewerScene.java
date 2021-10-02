@@ -22,10 +22,10 @@ public class ViewerScene extends Scene implements UIDelegate {
     private final Group root;
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
+    private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
     private final BoardUI boardUI = new BoardUI(this, 60, 40); // Contains dice on board
     private final DieNet dieNet = new DieNet(); // Dice net on panel
     private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
-    private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
 
     // Default state
     private State state = new State("CGb1Sg1La2Ac2Te2Dc3Jg3gc5cg5qb6bc7bd7ve7vf7");

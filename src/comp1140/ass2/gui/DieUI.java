@@ -7,6 +7,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 
@@ -19,8 +20,15 @@ import javafx.scene.paint.Color;
  * @author Andrew
  */
 public class DieUI extends Group {
-    private final Die die;
+
+    private Die die;
+    private boolean isViewClassic;
+    private double size;
+
     private final UIDelegate delegate;
+
+    // The base image view for the die. Change this when modifying the die.
+    private final ImageView baseIV;
 
     /**
      * Constructs new DieUI node
@@ -35,9 +43,11 @@ public class DieUI extends Group {
         super();
         this.die = die;
         this.delegate = delegate;
+        this.isViewClassic = isViewClassic;
+        this.size = size;
 
-        // Dice image
-        ImageView baseIV = new ImageView(getAsset(die, isViewClassic));
+        // Create the ImageView
+        baseIV = new ImageView();
         baseIV.setFitWidth(size*2.0);
         baseIV.setFitHeight(size*2.0);
         baseIV.setX(-size);
@@ -56,8 +66,45 @@ public class DieUI extends Group {
         }
         this.getChildren().add(baseIV);
 
+        update();
+    }
+
+    /**
+     * Returns associated image URL of a die.
+     * Note that if isViewClassic is false, then the numbers need to be drawn
+     * onto the die face elsewhere. This just returns a blank background.
+     *
+     * TODO make this return an Image instead
+     *
+     * @param die the die to draw
+     * @param isViewClassic true if the view should be classic, false otherwise
+     * @return Asset URL from the colour, top digit, and orientation type
+     */
+    private String getAsset(Die die, boolean isViewClassic) {
+        String player = die.owner == Player.BLACK ? "black" : "white";
+        int top = die.getValueAt(Direction.UP);
+        int north = die.getValueAt(Direction.NORTH);
+        String orientation = "";
+        if (top == 2) orientation = (north == 3 || north == 4) ? "A" : "B";
+        if (top == 3) orientation = (north == 1 || north == 6) ? "A" : "B";
+        if (top == 6) orientation = (north == 3 || north == 4) ? "A" : "B";
+        String name = player + (isViewClassic?top + orientation:"");
+        return DieUI.class.getResource("assets/dice/" + name + ".png").toString();
+    }
+
+    public void setDie(Die die) {
+        this.die = die;
+    }
+
+    public void update() {
+
+        // Clear everything except for the ImageView
+        this.getChildren().clear();
+        this.getChildren().add(baseIV);
+        baseIV.setImage(die == null ? null : new Image(getAsset(die, isViewClassic)));
+
         // Draw digits onto die
-        if (!isViewClassic) {
+        if (!isViewClassic && die != null) {
             // Note, the faces below are indexed by the canonical ordering of the Direction Enum.
             // That is, UP, NORTH, EAST, SOUTH, WEST, DOWN
 
@@ -89,27 +136,9 @@ public class DieUI extends Group {
             setOnMouseEntered(e -> delegate.enteredDie(die));
             setOnMouseExited(e -> delegate.exitedDie());
         }
-
     }
 
-    /**
-     * Returns associated image URL of a die.
-     * Note that if isViewClassic is false, then the numbers need to be drawn
-     * onto the die face elsewhere. This just returns a blank background.
-     *
-     * @param die the die to draw
-     * @param isViewClassic true if the view should be classic, false otherwise
-     * @return Asset URL from the colour, top digit, and orientation type
-     */
-    private String getAsset(Die die, boolean isViewClassic) {
-        String player = die.owner == Player.BLACK ? "black" : "white";
-        int top = die.getValueAt(Direction.UP);
-        int north = die.getValueAt(Direction.NORTH);
-        String orientation = "";
-        if (top == 2) orientation = (north == 3 || north == 4) ? "A" : "B";
-        if (top == 3) orientation = (north == 1 || north == 6) ? "A" : "B";
-        if (top == 6) orientation = (north == 3 || north == 4) ? "A" : "B";
-        String name = player + (isViewClassic?top + orientation:"");
-        return DieUI.class.getResource("assets/dice/" + name + ".png").toString();
+    public void setIsViewClassic(boolean isViewClassic) {
+        this.isViewClassic = isViewClassic;
     }
 }

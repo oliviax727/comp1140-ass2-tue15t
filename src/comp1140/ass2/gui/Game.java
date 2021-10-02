@@ -30,9 +30,8 @@ public class Game extends Application {
 
     // Constant storing the available MoveMakers
     private final ArrayList<String> moveMakers = new ArrayList<>(Arrays.asList(
-            "MoveMaker 1",
-            "MoveMaker 2",
-            "MoveMaker 3"
+            "Human 1",
+            "Human 2"
     ));
 
     // The application stage
