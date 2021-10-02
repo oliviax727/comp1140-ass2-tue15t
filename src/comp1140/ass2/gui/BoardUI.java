@@ -38,7 +38,7 @@ public class BoardUI extends Group {
         // Set up the dice
         for (int col = 0; col < 7; col++) {
             for (int row = 0; row < 7; row++) {
-                DieUI dieUI = new DieUI(null, delegate, true, DIE_SIZE, true, net);
+                DieUI dieUI = new DieUI(null, this, true, DIE_SIZE, true, net);
                 dieUI.setTranslateX(BOARD_EDGE + HOLE_SIZE/2.0 + col*(HOLE_SIZE+HOLE_SPACING)+boardX);
                 dieUI.setTranslateY(BOARD_EDGE + HOLE_SIZE/2.0 + (6-row)*(HOLE_SIZE+HOLE_SPACING)+boardY);
                 pieces[col][row] = dieUI;
@@ -64,4 +64,7 @@ public class BoardUI extends Group {
         }
     }
 
+    public void dieClicked(DieUI dieUI) {
+        System.out.println("Die was clicked.");
+    }
 }

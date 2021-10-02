@@ -25,7 +25,7 @@ public class DieUI extends Group {
     private boolean isViewClassic;
     private double size;
 
-    private final UIDelegate delegate;
+    private final BoardUI boardUI;
     private final DieNet net;
 
     // The base image view for the die. Change this when modifying the die.
@@ -35,16 +35,16 @@ public class DieUI extends Group {
      * Constructs new DieUI node
      *
      * @param die Die that the DieUI is based upon
-     * @param delegate the net group that the die should be drawn on when it is hovered over
+     * @param boardUI the boardUI object that the Die should communicate with
      * @param shadow Whether the DieUI should have a drop-shadow
      * @param size Side-length of the die
      * @param isViewClassic Whether the style should be classic (opposed to 123456)
      * @param net the net to update when this die is hovered over
      */
-    DieUI (Die die, UIDelegate delegate, boolean shadow, double size, boolean isViewClassic, DieNet net) {
+    DieUI (Die die, BoardUI boardUI, boolean shadow, double size, boolean isViewClassic, DieNet net) {
         super();
         this.die = die;
-        this.delegate = delegate;
+        this.boardUI = boardUI;
         this.isViewClassic = isViewClassic;
         this.size = size;
         this.net = net;
@@ -68,6 +68,10 @@ public class DieUI extends Group {
             baseIV.setEffect(dropShadow);
         }
         this.getChildren().add(baseIV);
+
+        if (boardUI != null) {
+            setOnMouseClicked(e -> boardUI.dieClicked(this));
+        }
 
         update();
     }
@@ -135,7 +139,7 @@ public class DieUI extends Group {
         }
 
         // Handle the event of being hovered into and out of
-        if (delegate != null) {
+        if (net != null) {
             setOnMouseEntered(e -> net.update(die));
             setOnMouseExited(e -> net.update(null));
         }
