@@ -67,8 +67,28 @@ public class BoardUI extends Group {
         }
     }
 
+    /**
+     * Called when a die has been clicked. Different things will happen
+     * depending on the state of the UI.
+     * @param dieUI
+     */
     public void dieClicked(DieUI dieUI) {
         if (!isInteractive) return;
-        System.out.println("Die was clicked.");
+        Location loc = getLocationOfDie(dieUI);
+        System.out.println("Die was clicked at "+loc);
+    }
+
+    /**
+     * Get the location of a die by searching through the array.
+     * @param die the die to determine the location of
+     * @return the location of the die
+     * @author Zack
+     */
+    private Location getLocationOfDie(DieUI die) {
+        for (int x = 0; x < 7; x++)
+            for (int y = 0; y < 7; y++)
+                if (pieces[x][y] == die)
+                    return new Location(x, y);
+        throw new RuntimeException("Could not find the requested DieUI object");
     }
 }
