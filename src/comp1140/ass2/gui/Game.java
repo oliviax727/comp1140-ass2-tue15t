@@ -73,8 +73,8 @@ public class Game extends Application {
         // TODO make this actually get the proper AI that the user has
         //  selected. Right now it just implements a Human vs Human game.
         // TODO Have a better loading thing - it looks like the game stalls at the moment
-        Agent whiteAgent = new Agent(Player.WHITE, null, "White Player");
-        Agent blackAgent = new Agent(Player.BLACK, null, "Black Player");
+        Agent whiteAgent = new Agent(Player.WHITE, null);
+        Agent blackAgent = new Agent(Player.BLACK, null);
         GameScene scene = new GameScene(new Group(), whiteAgent, blackAgent, isPur);
         stage.setTitle("Cublino");
         stage.setScene(scene);
