@@ -159,7 +159,7 @@ public class BoardUI extends Group {
     }
 
     /**
-     * Deselects all the dice on the board and removes the "possibility" dice
+     * Deselects all the dice on the board and removes the "potential" dice
      */
     public void deselectAll() {
         for (int x = 0; x < 7; x++) {
