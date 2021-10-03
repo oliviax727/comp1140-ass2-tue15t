@@ -24,6 +24,7 @@ public class GameScene extends Scene implements UIDelegate {
     private final DieNet dieNet = new DieNet(); // Dice net on panel
     private final BoardUI boardUI = new BoardUI(this, 60, 40, dieNet, false); // Contains dice on board
     private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
+    private final StatusLabel statusLabel = new StatusLabel(null); // Label that displays the status of the turn
 
     private final State state;
     private final Agent whiteAgent;
@@ -50,8 +51,8 @@ public class GameScene extends Scene implements UIDelegate {
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
         // Add UI elements
-        root.getChildren().addAll(setting, boardUI, dieNet, stateText, viewModeButton,
-                new PanelHeadingLabel("View Mode", 125));
+        root.getChildren().addAll(setting, boardUI, dieNet, stateText, statusLabel,
+                viewModeButton, new PanelHeadingLabel("View Mode", 125));
 
         // Set-up scene
         makeSetting();
@@ -88,8 +89,11 @@ public class GameScene extends Scene implements UIDelegate {
         Agent agent = agentForTurn(state.getCurrentTurn());
 
         if (agent.getAi() == null) { // Human player
-            throw new UnsupportedOperationException("GameScene does not yet support" +
-                    " human players.");
+
+            statusLabel.updateForAgent(agent);
+
+            // TODO have actual code to make a turn here
+
         } else { // AI player
             throw new UnsupportedOperationException("GameScene does not yet support" +
                     " AI players.");

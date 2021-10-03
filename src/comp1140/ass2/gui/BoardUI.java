@@ -72,6 +72,17 @@ public class BoardUI extends Group {
     }
 
     /**
+     * Sets whether or not the board should respond to clicks from the user.
+     * @param interactive true if the board should be interactive, false
+     *                    otherwise
+     * @author Zack
+     */
+    public void setInteractive(boolean interactive) {
+        isInteractive = interactive;
+        deselectAll();
+    }
+
+    /**
      * Called when a die has been clicked. Different things will happen
      * depending on the state of the UI.
      * @param dieUI the DieUI object that has been clicked

@@ -1,0 +1,43 @@
+package comp1140.ass2.gui;
+
+import comp1140.ass2.model.Agent;
+import javafx.geometry.Pos;
+import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
+
+/**
+ * Label that will display the status of the Cublino game
+ * TODO @Andrew - make it nice :)
+ * @author Zack
+ */
+public class StatusLabel extends Label {
+
+    /**
+     * Constructs new StatusLabel
+     * @param agent the agent to write the status for, or null for an empty
+     *              label
+     */
+    StatusLabel(Agent agent) {
+        super("");
+        if (agent != null) updateForAgent(agent);
+        setStyle("-fx-font-family: Nunito; -fx-font-size: 24; -fx-font-weight: bold;");
+        setTextFill(Color.WHITE);
+        setLayoutX(84);
+        setLayoutY(608);
+        setAlignment(Pos.BOTTOM_LEFT);
+    }
+
+    /**
+     * Updates the label for a given agent by displaying a message appropriate
+     * to the fact that it is that agent's turn.
+     * @param agent the agent to update text for
+     */
+    public void updateForAgent(Agent agent) {
+        if (agent.getAi() == null)
+            setText(agent.getPlayer() + ", please make a move");
+        else
+            setText("AI is making a move for " + agent.getPlayer());
+    }
+
+}
+
