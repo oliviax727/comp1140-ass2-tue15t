@@ -1,7 +1,6 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Agent;
-import comp1140.ass2.model.Die;
 import comp1140.ass2.model.State;
 import javafx.scene.Group;
 import javafx.scene.Scene;

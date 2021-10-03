@@ -1,7 +1,5 @@
 package comp1140.ass2.model;
 
-import java.security.InvalidParameterException;
-
 /**
  * @author Olivia
  */
@@ -133,7 +131,7 @@ public class Die {
      */
     public void tipTo(Direction dir) {
         if (dir == Direction.UP || dir == Direction.DOWN) {
-            throw new InvalidParameterException("The tipTo method does not allow Direction.UP and Direction.DOWN as inputs");
+            throw new IllegalArgumentException("The tipTo method does not allow Direction.UP and Direction.DOWN as inputs");
         } else {
             rotate(dir);
         }

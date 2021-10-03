@@ -1,6 +1,5 @@
 package comp1140.ass2.model;
 
-import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
@@ -178,7 +177,7 @@ public class State {
                 if (stepType.isJump() && board.getPieceAt(step.getMidLoc()) == null) continue;
 
                 legalSteps.add(step);
-            } catch (InvalidParameterException ignored) {
+            } catch (IllegalArgumentException ignored) {
                 // Condition #1: End location is off-board
             }
         }
@@ -346,7 +345,7 @@ public class State {
             // Condition #1
             try {
                 step = new Step(str);
-            } catch (InvalidParameterException e) {
+            } catch (IllegalArgumentException e) {
                 return false;
             }
 

@@ -1,6 +1,5 @@
 package comp1140.ass2.model;
 
-import java.security.InvalidParameterException;
 import java.util.Objects;
 
 import static comp1140.ass2.model.Step.StepType.END;
@@ -36,7 +35,7 @@ public class Step {
      */
     public Step(String encoding) {
         if (!isStepWellFormed(encoding))
-            throw new InvalidParameterException("The encoding "+encoding+" is not well-formed.");
+            throw new IllegalArgumentException("The encoding "+encoding+" is not well-formed.");
 
         Location startLoc = new Location(encoding.substring(0, 2));
         Location endLoc = new Location(encoding.substring(2, 4));
@@ -66,15 +65,15 @@ public class Step {
      * @author Zack and Andrew
      */
     Step(Location startLoc, Direction dir, StepType type) {
-        if (type == END) throw new InvalidParameterException("The 'type' parameter cannot be END.");
-        if (!startLoc.onBoard()) throw new InvalidParameterException(
+        if (type == END) throw new IllegalArgumentException("The 'type' parameter cannot be END.");
+        if (!startLoc.onBoard()) throw new IllegalArgumentException(
                 "The 'startLoc' location is not on the board.");
 
         this.startLoc = startLoc;
         this.dir = dir;
         this.type = type;
 
-        if (!getEndLoc().onBoard()) throw new InvalidParameterException(
+        if (!getEndLoc().onBoard()) throw new IllegalArgumentException(
                 "The end location is not on the board.");
     }
 
@@ -88,9 +87,9 @@ public class Step {
      */
     public Step(Location start, Location end) {
 
-        if (!start.onBoard()) throw new InvalidParameterException(
+        if (!start.onBoard()) throw new IllegalArgumentException(
                 "The 'start' location is not on the board.");
-        if (!end.onBoard()) throw new InvalidParameterException(
+        if (!end.onBoard()) throw new IllegalArgumentException(
                 "The 'end' is not on the board.");
 
         startLoc = start;
@@ -99,7 +98,7 @@ public class Step {
         int ydist = start.distance(end, false);
 
         if (xdist != 0 && ydist != 0)
-            throw new InvalidParameterException(
+            throw new IllegalArgumentException(
                     "Cannot construct a step between the given locations");
 
         switch (xdist) {
@@ -110,14 +109,14 @@ public class Step {
                     case 2 -> { type = StepType.JUMP; dir = Direction.NORTH; }
                     case -1 -> { type = StepType.TIP; dir = Direction.SOUTH; }
                     case -2 -> { type = StepType.JUMP; dir = Direction.SOUTH; }
-                    default -> throw new InvalidParameterException(
+                    default -> throw new IllegalArgumentException(
                             "Cannot construct a step between the given locations");
                 } break;
             case 1: type = StepType.TIP; dir = Direction.EAST; break;
             case 2: type = StepType.JUMP; dir = Direction.EAST; break;
             case -1: type = StepType.TIP; dir = Direction.WEST; break;
             case -2: type = StepType.JUMP; dir = Direction.WEST; break;
-            default: throw new InvalidParameterException(
+            default: throw new IllegalArgumentException(
                     "Cannot construct a step between the given locations");
         }
     }
@@ -159,7 +158,7 @@ public class Step {
         int move = type.isTip()?1:2;
 
         switch (dir) {
-            case UP, DOWN -> throw new InvalidParameterException(
+            case UP, DOWN -> throw new IllegalArgumentException(
                     "The Step class does not allow Direction.UP and Direction.DOWN as directions"
             );
             case WEST -> x -= move;
