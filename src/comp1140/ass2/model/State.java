@@ -120,6 +120,20 @@ public class State {
     }
 
     /**
+     * A public wrapper around the method below. It also has a return type
+     * rather than modifying a parameter and also checks that the right die
+     * is in play.
+     * @param startLoc the location for steps to originate from
+     * @author Zack
+     */
+    public Set<Step> getLegalStepsFromLoc(Location startLoc) {
+        Set<Step> steps = new HashSet<Step>();
+        if (locationOfDieInPlay == null || locationOfDieInPlay.equals(startLoc))
+            addLegalStepsFromLoc(steps, startLoc);
+        return steps;
+    }
+
+    /**
      * Helper method of getLegalSteps() that generates all the legal steps starting
      * at a given location, and then adds them to the legalSteps set.
      *
@@ -131,7 +145,7 @@ public class State {
      * @param startLoc Starting location of the steps to be generated.
      * @author Andrew
      */
-    public void addLegalStepsFromLoc(Set<Step> legalSteps, Location startLoc) {
+    private void addLegalStepsFromLoc(Set<Step> legalSteps, Location startLoc) {
         Die startDie = board.getPieceAt(startLoc);
 
         // Condition #1: Check die exists at location

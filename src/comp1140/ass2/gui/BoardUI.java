@@ -116,8 +116,7 @@ public class BoardUI extends Group {
 
             // Get the steps from that location
             Location clickedLoc = getLocationOfDie(dieUI);
-            Set<Step> steps = new HashSet<Step>();
-            state.addLegalStepsFromLoc(steps, clickedLoc);
+            Set<Step> steps = state.getLegalStepsFromLoc(clickedLoc);
 
             // Remove the END steps
             steps.removeIf(step -> step.getType().isEnd());
