@@ -18,8 +18,6 @@ public class GameScene extends Scene implements UIDelegate {
     private static final int GAME_WIDTH = 933;
     private static final int GAME_HEIGHT = 700;
 
-    private final Group root;
-
     /* UI elements */
     private final Group setting = new Group();  // Background elements
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
@@ -42,7 +40,6 @@ public class GameScene extends Scene implements UIDelegate {
     public GameScene(Group root, Agent whiteAgent, Agent blackAgent, boolean isPur) {
         super(root, GAME_WIDTH, GAME_HEIGHT);
 
-        this.root = root;
         this.whiteAgent = whiteAgent;
         this.blackAgent = blackAgent;
         this.state = new State(isPur);
