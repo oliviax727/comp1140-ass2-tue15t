@@ -116,16 +116,10 @@ public class DieUI extends Group {
         return DieUI.class.getResource("assets/dice/" + name + ".png").toString();
     }
 
-    public void setDie(Die die) {
-        this.die = die;
-        update();
-    }
-
-    public Die getDie() {
-        return die;
-    }
-
-    public void update() {
+    /**
+     * Update the display of the die based on this classes fields
+     */
+    private void update() {
 
         // Clear everything except for the ImageView
         this.getChildren().clear();
@@ -167,21 +161,53 @@ public class DieUI extends Group {
         }
     }
 
+    /**
+     * Sets the die for this view to display
+     * @param die the die to display
+     */
+    public void setDie(Die die) {
+        this.die = die;
+        update();
+    }
+
+    /**
+     * @return the die this view is displaying
+     */
+    public Die getDie() {
+        return die;
+    }
+
+    /**
+     * Set whether the die should be displayed in classic view or 123456 view
+     * @param isViewClassic true if the view should be classic, false otherwise
+     */
     public void setIsViewClassic(boolean isViewClassic) {
         this.isViewClassic = isViewClassic;
         update();
     }
 
+    /**
+     * @return true if the die is selected, false otherwise
+     */
     public boolean isSelected() {
         return isSelected;
     }
 
+    /**
+     * Set whether or not the die is selected by the user. This changes the
+     * appearance.
+     * @param selected true if the die should appear selected, false otherwise
+     */
     public void setSelected(boolean selected) {
         // TODO @Andrew make this something nicer - perhaps like a yellow border?
         baseIV.setEffect(selected ? new Glow(0.7) : dropShadow());
         isSelected = selected;
     }
 
+    /**
+     * @return true if the die is a placeholder for a potential step, false
+     * otherwise
+     */
     public boolean isPotential() {
         return potentialStep != null;
     }
