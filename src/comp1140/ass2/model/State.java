@@ -81,6 +81,7 @@ public class State {
             locationOfDieInPlay = step.getEndLoc();
         }
         // TODO Implement Contra battles to pass applyMoveContra
+        // TODO detect end of the game
     }
 
     /**

@@ -117,7 +117,7 @@ public class DieUI extends Group {
     }
 
     /**
-     * Update the display of the die based on this classes fields
+     * Update the display of the die based on this object's fields
      */
     private void update() {
 
@@ -222,4 +222,16 @@ public class DieUI extends Group {
         this.potentialStep = potentialStep;
         baseIV.setOpacity(isPotential() ? 0.5 : 1.0);
     }
+
+    /**
+     * @return The potential Step
+     * @throws IllegalStateException if this object is not a potential step display
+     */
+    public Step getPotentialStep() {
+        if (!isPotential())
+            throw new IllegalStateException("Cannot get the potential step" +
+                    "because this DieUI object is not a placeholder for a step.");
+        return potentialStep;
+    }
+
 }

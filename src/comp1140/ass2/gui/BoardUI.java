@@ -97,7 +97,18 @@ public class BoardUI extends Group {
             deselectAll();
         } else if (dieUI.isPotential()) { // They have selected a step to make
 
+            // Apply the step to the state
+            Step step = dieUI.getPotentialStep();
+            delegate.getState().applyStep(step);
 
+            // Make the potential die an actual die
+            dieUI.setPotentialStep(null);
+
+            // Remove the die where the move originated
+            Location initialLoc = step.getStartLoc();
+            pieces[initialLoc.x][initialLoc.y].setDie(null);
+
+            deselectAll(); // Reset all the board's contents
 
         } else {
 
@@ -107,6 +118,9 @@ public class BoardUI extends Group {
             Location clickedLoc = getLocationOfDie(dieUI);
             Set<Step> steps = new HashSet<Step>();
             state.addLegalStepsFromLoc(steps, clickedLoc);
+
+            // Remove the END steps
+            steps.removeIf(step -> step.getType().isEnd());
 
             // Don't do anything if they can't make any steps
             if (steps.size() == 0) return;
