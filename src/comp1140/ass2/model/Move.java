@@ -39,7 +39,7 @@ public class Move {
      * @author Olivia, modified by Andrew and Zack
      */
     public Move(String move) {
-        assert move.length() % 2 == 0;
+        assert isWellFormed(move);
 
         ArrayList<Step> steps = new ArrayList<>();
         for (int i = 0; i < move.length()-2; i+=2) {
@@ -73,11 +73,28 @@ public class Move {
     }
 
     /**
-     * @return The size of the move
+     * @return The size of the move, including the ending step
      * @author Zack
      */
     public int getMoveLength() {
         return steps.size();
+    }
+
+    /**
+     * @return the start location of the move
+     * @author Zack
+     */
+    public Location startLoc() {
+        return getStep(0).getStartLoc();
+    }
+
+    /**
+     * @return the end location of the move
+     * @author Zack
+     */
+    public Location endLoc() {
+        // This is -2 because we don't want the END step
+        return getStep(getMoveLength() - 2).getEndLoc();
     }
 
     /**

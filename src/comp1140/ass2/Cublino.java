@@ -117,7 +117,7 @@ public class Cublino {
      * 2. All steps in the move are valid.
      * 3. The move contains at least one step.
      * 4. Only the first step may be a tipping step.
-     * 5. The starting and ending positions of the moved dice are different. //TODO Interesting, need to investigate / fix elsewhere
+     * 5. The starting and ending positions of the moved dice are different.
      *
      * You may assume that all states input into this method will be of the Pur variant and that the state will be
      * valid.
@@ -127,7 +127,8 @@ public class Cublino {
      * @return true if the move is valid for the given state, otherwise false
      */
     public static Boolean isValidMovePur(String state, String move) {
-        return false; //FIXME Task 8 (P)
+        State st = new State(state);
+        return st.isMoveValid(move);
     }
 
     /**

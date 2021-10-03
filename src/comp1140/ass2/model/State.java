@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
-import static comp1140.ass2.model.Player.BLACK;
-import static comp1140.ass2.model.Player.WHITE;
+import static comp1140.ass2.model.Player.*;
 import static comp1140.ass2.model.Turn.*;
 
 // Represents a game state
@@ -342,6 +341,48 @@ public class State {
         }
 
         return true;
+    }
+
+    /**
+     * Check if a move is valid, meaning it must satisfy:
+     *  1. The starting position of the move contains a dice belonging to the player who's turn it is.
+     *  2. All steps in the move are valid.
+     *  3. The move contains at least one step.
+     *  4. Only the first step may be a tipping step.
+     *  5. The starting and ending positions of the moved dice are different.
+     * @param str the string to check validity of
+     * @return true if the move is valid, false otherwise
+     * @author Zack
+     */
+    public boolean isMoveValid(String str) {
+
+        if (isPur) {
+
+            // Covers condition #3
+            if (!Move.isWellFormed(str)) return false;
+
+            Move move = new Move(str);
+
+            // Condition #1
+            Die piece = board.getPieceAt(move.getStep(0).getStartLoc());
+            if (piece == null || piece.owner != toPlayer(currentTurn)) return false;
+
+            // Condition #2
+            for (int i = 0; i < move.getMoveLength() - 1; i++)
+                if (!isStepValid(move.getStep(i).toEncoding())) return false;
+
+            // Condition #4
+            for (int i = 1; i < move.getMoveLength() - 1; i++)
+                if (move.getStep(i).getType().isTip()) return false;
+
+            // Condition #5
+            if (move.startLoc() == move.endLoc()) return false;
+
+            return true;
+        } else
+            throw new UnsupportedOperationException(
+                    "isMoveValid does not support the Contra variant."
+            );
     }
 
     /** Determines if a step is valid and asserts that the step is well-formed.
