@@ -87,12 +87,12 @@ public class GameScene extends Scene implements UIDelegate {
             throw new IllegalArgumentException("Cannot enact a turn; the game is over.");
 
         Agent agent = agentForTurn(state.getCurrentTurn());
+        statusLabel.updateForAgent(agent);
 
         if (agent.getAi() == null) { // Human player
 
-            statusLabel.updateForAgent(agent);
+            boardUI.setInteractive(true);
 
-            // TODO have actual code to make a turn here
 
         } else { // AI player
             throw new UnsupportedOperationException("GameScene does not yet support" +
