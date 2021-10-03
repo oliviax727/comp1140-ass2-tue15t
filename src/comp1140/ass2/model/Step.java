@@ -52,7 +52,7 @@ public class Step {
      * Constructs an ending step.
      * @author Zack
      */
-    Step() {
+    public Step() {
         type = END;
     }
 

@@ -2,6 +2,7 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Agent;
 import comp1140.ass2.model.State;
+import comp1140.ass2.model.Step;
 import comp1140.ass2.model.Turn;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -82,6 +83,8 @@ public class GameScene extends Scene implements UIDelegate {
      * Enact the next turn of the game. This will either involve setting up
      * BoardUI to receive a move or getting a move from the AI and enacting
      * it on the board.
+     * FIXME force the player to pass (I think this is correct behaviour)
+     *  when no move is available.
      */
     private void enactTurn() {
 
@@ -109,7 +112,13 @@ public class GameScene extends Scene implements UIDelegate {
      * Called when the user has selected the done button on the scene.
      */
     public void doneClicked() {
-
+        boardUI.setInteractive(false);
+        state.applyStep(new Step());
+        smallUpdate();
+        if (!state.isGameOver()) enactTurn();
+        else {
+            // TODO Stuff for when the game has finished
+        }
     }
 
     /**
