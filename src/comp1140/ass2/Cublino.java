@@ -147,6 +147,7 @@ public class Cublino {
     public static String applyMovePur(String stateEncoding, String move) {
         State state = new State(stateEncoding);
         state.applyMove(new Move(move));
+        // FIXME I think this doesn't work for the GameOver case, though no tests pick it up
         return state.toEncoding();
     }
 
@@ -165,7 +166,7 @@ public class Cublino {
      */
     public static String generateMovePur(String state) {
         return new State(state).firstLegalStep().toEncoding();
-        //FIXME Task 13 (HD): Implement a "smart" generateMove()
+        // FIXME Task 13 (HD): Implement a "smart" generateMove()
     }
 
     /**
@@ -202,7 +203,7 @@ public class Cublino {
     public static String applyMoveContra(String stateEncoding, String move) {
         State state = new State(stateEncoding);
         state.applyMove(new Move(move));
-        return state.toEncoding();  //FIXME Task 14b (HD) Implement Contra Battles
+        return state.toEncoding();  // FIXME Task 14b (HD) Implement Contra Battles
     }
 
     /**
