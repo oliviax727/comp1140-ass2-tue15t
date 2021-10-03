@@ -3,6 +3,7 @@ package comp1140.ass2.gui;
 import comp1140.ass2.model.Die;
 import comp1140.ass2.model.Direction;
 import comp1140.ass2.model.Player;
+import comp1140.ass2.model.Step;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
@@ -31,8 +32,8 @@ public class DieUI extends Group {
 
     // Whether the die is currently selected
     private boolean isSelected = false;
-    // Whether the die is just a potential move
-    private boolean isPossibility = false;
+    // If the die is a potential step, this stores the corresponding step
+    private Step potentialStep = null;
 
     // The base image view for the die. Change this when modifying the die.
     private final ImageView baseIV;
@@ -181,13 +182,18 @@ public class DieUI extends Group {
         isSelected = selected;
     }
 
-    public boolean isPossibility() {
-        return isPossibility;
+    public boolean isPotential() {
+        return potentialStep != null;
     }
 
-    public void setPossibility(boolean possibility) {
+    /**
+     * Set the die to be a placeholder for a potential step
+     * @param potentialStep the potential step, or null if the die is not
+     *                      a potential step
+     */
+    public void setPotentialStep(Step potentialStep) {
         // TODO @Andrew probably make this nicer
-        baseIV.setOpacity(possibility ? 0.5 : 1.0);
-        isPossibility = possibility;
+        this.potentialStep = potentialStep;
+        baseIV.setOpacity(isPotential() ? 0.5 : 1.0);
     }
 }

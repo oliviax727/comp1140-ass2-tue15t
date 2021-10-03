@@ -89,32 +89,40 @@ public class BoardUI extends Group {
      */
     public void dieClicked(DieUI dieUI) {
 
+        State state = delegate.getState();
+
         if (!isInteractive) return;
 
-        // If the die is already selected, deselect everything
-        if (dieUI.isSelected()) {
+        if (dieUI.isSelected()) { // If the die is already selected, deselect everything
             deselectAll();
-            return;
-        }
+        } else if (dieUI.isPotential()) { // They have selected a step to make
 
-        // Get the steps from that location
-        Location clickedLoc = getLocationOfDie(dieUI);
-        State state = delegate.getState();
-        Set<Step> steps = new HashSet<Step>();
-        state.addLegalStepsFromLoc(steps, clickedLoc);
 
-        if (steps.size() == 0) return;
 
-        deselectAll();
-        dieUI.setSelected(true);
+        } else {
 
-        // For each possible step, display it on the board as a possibility
-        for (Step step: steps) {
-            Location loc = step.getEndLoc();
-            Die dieCopy = dieUI.getDie().deepCopy();
-            if (step.getType() == Step.StepType.TIP) dieCopy.tipTo(step.getDir());
-            pieces[loc.x][loc.y].setDie(dieCopy);
-            pieces[loc.x][loc.y].setPossibility(true);
+            deselectAll(); // Deselect everything first
+
+            // Get the steps from that location
+            Location clickedLoc = getLocationOfDie(dieUI);
+            Set<Step> steps = new HashSet<Step>();
+            state.addLegalStepsFromLoc(steps, clickedLoc);
+
+            // Don't do anything if they can't make any steps
+            if (steps.size() == 0) return;
+
+            // Select the die
+            dieUI.setSelected(true);
+
+            // For each possible step, display it on the board as a possibility
+            for (Step step : steps) {
+                Location loc = step.getEndLoc();
+                Die dieCopy = dieUI.getDie().deepCopy();
+                if (step.getType() == Step.StepType.TIP) dieCopy.tipTo(step.getDir());
+                pieces[loc.x][loc.y].setDie(dieCopy);
+                pieces[loc.x][loc.y].setPotentialStep(step);
+            }
+
         }
 
     }
@@ -139,8 +147,8 @@ public class BoardUI extends Group {
     public void deselectAll() {
         for (int x = 0; x < 7; x++) {
             for (int y = 0; y < 7; y++) {
-                if (pieces[x][y].isPossibility()) {
-                    pieces[x][y].setPossibility(false);
+                if (pieces[x][y].isPotential()) {
+                    pieces[x][y].setPotentialStep(null);
                     pieces[x][y].setDie(null);
                 }
                 pieces[x][y].setSelected(false);
