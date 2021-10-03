@@ -2,6 +2,7 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Agent;
 import comp1140.ass2.model.State;
+import comp1140.ass2.model.Turn;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -21,7 +22,7 @@ public class GameScene extends Scene implements UIDelegate {
     private final Group setting = new Group();  // Background elements
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
     private final DieNet dieNet = new DieNet(); // Dice net on panel
-    private final BoardUI boardUI = new BoardUI(this, 60, 40, dieNet, true); // Contains dice on board
+    private final BoardUI boardUI = new BoardUI(this, 60, 40, dieNet, false); // Contains dice on board
     private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
 
     private final State state;
@@ -58,6 +59,8 @@ public class GameScene extends Scene implements UIDelegate {
 
         // If a click is not consumed and reaches this point, deselect everything
         setOnMouseClicked(e -> boardUI.deselectAll());
+
+        enactTurn();
     }
 
     /**
@@ -70,6 +73,33 @@ public class GameScene extends Scene implements UIDelegate {
         backgroundIV.setFitHeight(getHeight());
         backgroundIV.setSmooth(true);
         setting.getChildren().add(backgroundIV);
+    }
+
+    /**
+     * Enact the next turn of the game. This will either involve setting up
+     * BoardUI to receive a move or getting a move from the AI and enacting
+     * it on the board.
+     */
+    private void enactTurn() {
+
+        if (state.isGameOver())
+            throw new IllegalArgumentException("Cannot enact a turn; the game is over.");
+
+        Agent agent = agentForTurn(state.getCurrentTurn());
+
+        if (agent.getAi() == null) { // Human player
+            throw new UnsupportedOperationException("GameScene does not yet support" +
+                    " human players.");
+        } else { // AI player
+            throw new UnsupportedOperationException("GameScene does not yet support" +
+                    " AI players.");
+        }
+
+    }
+
+    private Agent agentForTurn(Turn turn) {
+        if (turn == Turn.GAMEOVER) throw new IllegalArgumentException("The game is over.");
+        return turn == Turn.WHITE_TURN ? whiteAgent : blackAgent;
     }
 
     /**
