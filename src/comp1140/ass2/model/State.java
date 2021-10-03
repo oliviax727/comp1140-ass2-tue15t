@@ -134,6 +134,17 @@ public class State {
     }
 
     /**
+     * @return whether an ending step is a valid move for this state
+     * @author Zack
+     */
+    public boolean canEnd() {
+        Set<Step> steps = getLegalSteps();
+        for (Step step : steps)
+            if (step.getType().isEnd()) return true;
+        return false;
+    }
+
+    /**
      * Helper method of getLegalSteps() that generates all the legal steps starting
      * at a given location, and then adds them to the legalSteps set.
      *

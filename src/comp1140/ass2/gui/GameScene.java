@@ -25,6 +25,7 @@ public class GameScene extends Scene implements UIDelegate {
     private final BoardUI boardUI = new BoardUI(this, 60, 40, dieNet, false); // Contains dice on board
     private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final StatusLabel statusLabel = new StatusLabel(null); // Label that displays the status of the turn
+    private final DoneButton doneButton = new DoneButton(this);
 
     private final State state;
     private final Agent whiteAgent;
@@ -51,8 +52,9 @@ public class GameScene extends Scene implements UIDelegate {
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
         // Add UI elements
-        root.getChildren().addAll(setting, boardUI, dieNet, stateText, statusLabel,
-                viewModeButton, new PanelHeadingLabel("View Mode", 125));
+        root.getChildren().addAll(setting, boardUI, dieNet, stateText,
+                statusLabel, doneButton, viewModeButton,
+                new PanelHeadingLabel("View Mode", 125));
 
         // Set-up scene
         makeSetting();
@@ -104,6 +106,13 @@ public class GameScene extends Scene implements UIDelegate {
     }
 
     /**
+     * Called when the user has selected the done button on the scene.
+     */
+    public void doneClicked() {
+
+    }
+
+    /**
      * Update the full UI for the game.
      */
     @Override
@@ -118,7 +127,7 @@ public class GameScene extends Scene implements UIDelegate {
      */
     public void smallUpdate() {
         stateText.update(state);
-        // TODO update the "done" button
+        doneButton.setDisable(!state.canEnd());
     }
 
     @Override
