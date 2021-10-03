@@ -110,6 +110,9 @@ public class BoardUI extends Group {
 
             deselectAll(); // Reset all the board's contents
 
+            // Update the GameScene, noting that the board has already been updated
+            ((GameScene) delegate).smallUpdate();
+
         } else {
 
             deselectAll(); // Deselect everything first

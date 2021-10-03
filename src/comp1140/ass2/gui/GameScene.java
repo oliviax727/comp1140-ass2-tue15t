@@ -90,10 +90,7 @@ public class GameScene extends Scene implements UIDelegate {
         statusLabel.updateForAgent(agent);
 
         if (agent.getAi() == null) { // Human player
-
             boardUI.setInteractive(true);
-
-
         } else { // AI player
             throw new UnsupportedOperationException("GameScene does not yet support" +
                     " AI players.");
@@ -107,12 +104,21 @@ public class GameScene extends Scene implements UIDelegate {
     }
 
     /**
-     * Update the UI for the game
+     * Update the full UI for the game.
      */
     @Override
     public void update() {
         boardUI.update();
+        smallUpdate();
+    }
+
+    /**
+     * Update the UI for the game, but avoid refreshing the whole board.
+     * This is used because it is less costly than a full update.
+     */
+    public void smallUpdate() {
         stateText.update(state);
+        // TODO update the "done" button
     }
 
     @Override
