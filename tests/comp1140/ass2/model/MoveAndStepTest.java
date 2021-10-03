@@ -3,6 +3,10 @@ package comp1140.ass2.model;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.List;
+
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -102,6 +106,18 @@ public class MoveAndStepTest {
             Move m = new Move(p); m.addStep(new Step(pass[1]));
             assertEquals(p+pass[1].substring(2, 4), m.toEncoding());
         }
+    }
+
+    /**
+     * Test the well-formed checker by testing all the cases and edge cases.
+     * @author Zack
+     */
+    @Test
+    public void moveWellFormedTest() {
+        List<String> valid = Arrays.asList("a1a1", "g7g7", "a1a2a3a4a5a6", "b5c5g2");
+        List<String> invalid = Arrays.asList("", "1", "a", "a1", "a0a0", "h1h1", "a1a2a", "1a1a1");
+        for (String str : valid) assertTrue(Move.isWellFormed(str));
+        for (String str : invalid) assertFalse(Move.isWellFormed(str));
     }
 
 }

@@ -50,6 +50,21 @@ public class Move {
     }
 
     /**
+     * Determines if a move string is well formed according to the readme. That
+     * is, it is made up of a sequence of valid steps.
+     * @param move the string to check
+     * @return true if the move is valid, false otherwise
+     * @author Zack
+     */
+    public static boolean isWellFormed(String move) {
+        if (move.length() < 4) return false;
+        if (move.length() % 2 != 0) return false;
+        for (int i = 0; i < move.length() - 2; i += 2)
+            if (!Step.isStepWellFormed(move.substring(i, i+4))) return false;
+        return true;
+    }
+
+    /**
      * @return A step at a specified point
      * @author Zack
      */

@@ -394,7 +394,7 @@ public class State {
             return true;
         } else
             throw new UnsupportedOperationException(
-                    "isStepValid does not yet support the Contra variant."
+                    "isStepValid does not support the Contra variant."
             );
     }
 
