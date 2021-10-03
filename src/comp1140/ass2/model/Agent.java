@@ -34,4 +34,11 @@ public class Agent {
      */
     public Player getPlayer() { return player; }
 
+    /**
+     * @return The AI of the agent
+     * @author Zack
+     */
+    public AI getAi() {
+        return ai;
+    }
 }
