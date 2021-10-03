@@ -69,7 +69,10 @@ public class DieUI extends Group {
         this.getChildren().add(baseIV);
 
         if (boardUI != null) {
-            setOnMouseClicked(e -> boardUI.dieClicked(this));
+            setOnMouseClicked(e -> {
+                boardUI.dieClicked(this);
+                e.consume();
+            });
         }
 
         update();
@@ -166,6 +169,10 @@ public class DieUI extends Group {
     public void setIsViewClassic(boolean isViewClassic) {
         this.isViewClassic = isViewClassic;
         update();
+    }
+
+    public boolean isSelected() {
+        return isSelected;
     }
 
     public void setSelected(boolean selected) {

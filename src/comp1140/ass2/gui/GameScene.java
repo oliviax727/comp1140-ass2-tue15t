@@ -60,11 +60,8 @@ public class GameScene extends Scene implements UIDelegate {
         makeSetting();
         update();
 
-        // If an image gets clicked that isn't a die on the board, deselect everything
-        setOnMouseClicked(e -> {
-            if (!(e.getPickResult().getIntersectedNode().getParent() instanceof DieUI))
-                boardUI.deselectAll();
-        });
+        // If a click is not consumed and reaches this point, deselect everything
+        setOnMouseClicked(e -> boardUI.deselectAll());
     }
 
     /**

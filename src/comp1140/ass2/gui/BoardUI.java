@@ -80,6 +80,12 @@ public class BoardUI extends Group {
 
         if (!isInteractive) return;
 
+        // If the die is already selected, deselect everything
+        if (dieUI.isSelected()) {
+            deselectAll();
+            return;
+        }
+
         // Get the steps from that location
         Location clickedLoc = getLocationOfDie(dieUI);
         State state = delegate.getState();
