@@ -111,6 +111,7 @@ public class BoardUI extends Group {
             deselectAll(); // Reset all the board's contents
 
             // Update the GameScene, noting that the board has already been updated
+            // The cast is safe because ViewerScene will never make the board interactive
             ((GameScene) delegate).smallUpdate();
 
         } else {
