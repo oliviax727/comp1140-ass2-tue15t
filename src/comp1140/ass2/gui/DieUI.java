@@ -63,6 +63,7 @@ public class DieUI extends Group {
         private final double HOVER_GROWTH_FACTOR = 1.04;
         private final Duration GROW_IN_DURATION = new Duration(100);
         private final Duration SHRINK_OUT_DURATION = new Duration(200);
+        @SuppressWarnings("FieldCanBeLocal")
         private final double SHRINK_OUT_FACTOR = 0.5;
 
 
