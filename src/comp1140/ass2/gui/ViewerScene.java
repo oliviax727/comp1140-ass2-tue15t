@@ -106,4 +106,10 @@ public class ViewerScene extends Scene implements UIDelegate {
     public boolean isViewClassic() {
         return viewModeButton.getIsViewClassic();
     }
+
+    @Override
+    public void setIsClassic(boolean isClassic) {
+        stateText.update(state);
+        boardUI.setIsClassic(isClassic);
+    }
 }

@@ -17,5 +17,6 @@ public interface UIDelegate {
 
     State getState();
 
+    void setIsClassic(boolean isClassic);
     boolean isViewClassic();
 }

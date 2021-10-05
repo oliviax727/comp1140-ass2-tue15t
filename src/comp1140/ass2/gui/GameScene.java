@@ -149,4 +149,9 @@ public class GameScene extends Scene implements UIDelegate {
         return viewModeButton.getIsViewClassic();
     }
 
+    @Override
+    public void setIsClassic(boolean isClassic) {
+        stateText.update(state);
+        boardUI.setIsClassic(isClassic);
+    }
 }

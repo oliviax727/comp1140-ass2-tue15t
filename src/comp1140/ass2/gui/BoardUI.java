@@ -173,4 +173,9 @@ public class BoardUI extends Group {
         }
     }
 
+    public void setIsClassic(boolean isClassic) {
+        for (int x = 0; x < 7; x++)
+            for (int y = 0; y < 7; y++)
+                pieces[x][y].setIsViewClassic(isClassic);
+    }
 }
