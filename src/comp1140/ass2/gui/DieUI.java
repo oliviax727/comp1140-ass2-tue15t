@@ -118,16 +118,15 @@ public class DieUI extends Group {
                     e.consume();
                 }
             });
+            setOnMouseEntered(e -> {
+                handler.setMouseOver(true);
+                if (this.net != null) this.net.update(this.die);
+            });
+            setOnMouseExited(e -> {
+                handler.setMouseOver(false);
+                if (this.net != null) this.net.update(null);
+            });
         }
-
-        setOnMouseEntered(e -> {
-            handler.setMouseOver(true);
-            if (this.net != null) this.net.update(this.die);
-        });
-        setOnMouseExited(e -> {
-            handler.setMouseOver(false);
-            if (this.net != null) this.net.update(null);
-        });
 
         update();
     }
