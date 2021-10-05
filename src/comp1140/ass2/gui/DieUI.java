@@ -12,7 +12,6 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
@@ -40,6 +39,45 @@ public class DieUI extends Group {
 
     // The base image view for the die. Change this when modifying the die.
     private final ImageView baseIV;
+
+    // The animation handler. See below
+    private AnimationHandler handler = this.new AnimationHandler();
+
+    /**
+     * A private class designed to handle the animation status of the
+     * DieUI object.
+     */
+    private class AnimationHandler {
+
+        private boolean mouseDown;
+        private boolean mouseOver;
+
+        /**
+         * Responds mouse button being depressed or released over the die
+         * @author Zack
+         */
+        public void setMouseDown(boolean mouseDown) {
+            if (this.mouseDown == mouseDown) return;
+            this.mouseDown = mouseDown;
+            ScaleTransition t = new ScaleTransition(new Duration(170), DieUI.this);
+            t.setToX(mouseDown ? 1 : 1.05);
+            t.setToY(mouseDown ? 1 : 1.05);
+            t.play();
+        }
+
+        /**
+         * Responds to the die being hovered out of or in to
+         * @author Zack
+         */
+        public void setMouseOver(boolean mouseOver) {
+            if (this.mouseOver == mouseOver) return;
+            this.mouseOver = mouseOver;
+            ScaleTransition t = new ScaleTransition(new Duration(170), DieUI.this);
+            t.setToX(mouseOver ? 1.05 : 1);
+            t.setToY(mouseOver ? 1.05 : 1);
+            t.play();
+        }
+    }
 
     /**
      * Constructs new DieUI node
@@ -79,36 +117,16 @@ public class DieUI extends Group {
             });
         }
 
-        setOnMouseEntered(this::hoveredIn);
-        setOnMouseExited(this::hoveredOut);
+        setOnMouseEntered(e -> {
+            handler.setMouseOver(true);
+            if (this.net != null) this.net.update(this.die);
+        });
+        setOnMouseExited(e -> {
+            handler.setMouseOver(false);
+            if (this.net != null) this.net.update(null);
+        });
 
         update();
-    }
-
-    /**
-     * Responds to the die being hovered into.
-     * @param e the event
-     * @author Zack
-     */
-    private void hoveredIn(MouseEvent e) {
-        ScaleTransition t = new ScaleTransition(new Duration(170), this);
-        t.setToX(1.05);
-        t.setToY(1.05);
-        t.play();
-        if (net != null) net.update(die);
-    }
-
-    /**
-     * Responds to the die being hovered out of.
-     * @param e the event
-     * @author Zack
-     */
-    private void hoveredOut(MouseEvent e) {
-        ScaleTransition t = new ScaleTransition(new Duration(170), this);
-        t.setToX(1);
-        t.setToY(1);
-        t.play();
-        if (net != null) net.update(null);
     }
 
     /**
