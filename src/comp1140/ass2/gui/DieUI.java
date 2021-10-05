@@ -279,7 +279,7 @@ public class DieUI extends Group {
                 handler.transitionInProgress = t;
                 t.play();
             } else {
-                Transition t = handler.animateIn(200);
+                Transition t = handler.animateIn(100);
                 this.die = die;
                 update();
                 handler.transitionInProgress = t;
