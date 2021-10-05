@@ -80,7 +80,9 @@ public class State {
             locationOfDieInPlay = step.getEndLoc();
         }
         // TODO Implement Contra battles to pass applyMoveContra
-        // TODO detect end of the game
+        //  we probably want an "adjacent" method in Location for this.
+        // TODO detect end of the game (careful - this might break the tests,
+        //  since the tests want this to do what it currently does)
     }
 
     /**
