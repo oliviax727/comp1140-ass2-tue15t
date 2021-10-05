@@ -44,6 +44,7 @@ public class DieUI extends Group {
     // will still respond to hovering) If you don't want that, make sure no
     // dieUI is assigned
     private boolean isInteractive = false;
+    private final boolean isAnimated;
 
     // The base image view for the die. Change this when modifying the die.
     private final ImageView baseIV;
@@ -125,14 +126,16 @@ public class DieUI extends Group {
      * @param size Side-length of the die
      * @param isViewClassic Whether the style should be classic (opposed to 123456)
      * @param net the net to update when this die is hovered over
+     * @param isAnimated whether the die should be animated every time it is updated
      */
-    DieUI (Die die, BoardUI boardUI, boolean shadow, double size, boolean isViewClassic, DieNet net) {
+    DieUI (Die die, BoardUI boardUI, boolean shadow, double size, boolean isViewClassic, DieNet net, boolean isAnimated) {
         super();
         this.die = die;
         this.boardUI = boardUI;
         this.isViewClassic = isViewClassic;
         this.size = size;
         this.net = net;
+        this.isAnimated = isAnimated;
 
         // Create the ImageView
         baseIV = new ImageView();
@@ -254,12 +257,11 @@ public class DieUI extends Group {
 
     /**
      * Sets the die for this view to display
+     *
      * @param die the die to display
-     * @param animate true if the die should animate the change, false otherwise
-     *                 - this is used by DieNet
      */
-    public void setDie(Die die, boolean animate) {
-        if (!animate) {
+    public void setDie(Die die) {
+        if (!isAnimated) {
             this.die = die;
             update();
         } else {

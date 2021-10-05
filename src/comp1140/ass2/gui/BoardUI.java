@@ -41,7 +41,7 @@ public class BoardUI extends Group {
         // Set up the dice
         for (int col = 0; col < 7; col++) {
             for (int row = 0; row < 7; row++) {
-                DieUI dieUI = new DieUI(null, this, true, DIE_SIZE, true, net);
+                DieUI dieUI = new DieUI(null, this, true, DIE_SIZE, true, net, true);
                 dieUI.setTranslateX(BOARD_EDGE + HOLE_SIZE/2.0 + col*(HOLE_SIZE+HOLE_SPACING)+boardX);
                 dieUI.setTranslateY(BOARD_EDGE + HOLE_SIZE/2.0 + (6-row)*(HOLE_SIZE+HOLE_SPACING)+boardY);
                 pieces[col][row] = dieUI;
@@ -62,7 +62,7 @@ public class BoardUI extends Group {
         Board board = state == null ? new Board() : state.getBoard();
         for (int x = 0; x < 7; x++) {
             for (int y = 0; y < 7; y++) {
-                pieces[x][y].setDie(board.getPieceAt(new Location(x, y)), true);
+                pieces[x][y].setDie(board.getPieceAt(new Location(x, y)));
                 pieces[x][y].setIsViewClassic(delegate.isViewClassic());
             }
         }
@@ -121,7 +121,7 @@ public class BoardUI extends Group {
 
             // Remove the die where the move originated
             Location initialLoc = step.getStartLoc();
-            pieces[initialLoc.x][initialLoc.y].setDie(null, true);
+            pieces[initialLoc.x][initialLoc.y].setDie(null);
 
             deselectAll(); // Reset all the board's contents
 
@@ -151,7 +151,7 @@ public class BoardUI extends Group {
                 Location loc = step.getEndLoc();
                 Die dieCopy = dieUI.getDie().deepCopy();
                 if (step.getType() == Step.StepType.TIP) dieCopy.tipTo(step.getDir());
-                pieces[loc.x][loc.y].setDie(dieCopy, true);
+                pieces[loc.x][loc.y].setDie(dieCopy);
                 pieces[loc.x][loc.y].setPotentialStep(step);
             }
 
@@ -186,7 +186,7 @@ public class BoardUI extends Group {
             for (int y = 0; y < 7; y++) {
                 if (pieces[x][y].isPotential()) {
                     pieces[x][y].setPotentialStep(null);
-                    pieces[x][y].setDie(null, true);
+                    pieces[x][y].setDie(null);
                 }
                 pieces[x][y].setSelected(false);
             }

@@ -84,7 +84,7 @@ public class DieNet extends Group {
         });
         // Put the dice in (just null at the moment)
         for (int i = 0; i < 6; i++)
-            diceUI[i] = new DieUI(null, null, false, DIE_SIZE, true, null);
+            diceUI[i] = new DieUI(null, null, false, DIE_SIZE, true, null, true);
 
         placeDie(diceUI);
     }
@@ -93,7 +93,7 @@ public class DieNet extends Group {
 
         if (die == null) {
             for (int i = 0; i < 6; i++)
-                diceUI[i].setDie(null, true);
+                diceUI[i].setDie(null);
         } else {
 
             // Die representing for each face of the net
@@ -113,7 +113,7 @@ public class DieNet extends Group {
 
             // Adjust the object for each die, animating them in
             for (int i = 0; i < 6; i++) {
-                diceUI[i].setDie(dice[i], true);
+                diceUI[i].setDie(dice[i]);
             }
 
         }
