@@ -61,8 +61,8 @@ public class DieUI extends Group {
             if (this.mouseDown == mouseDown) return;
             this.mouseDown = mouseDown;
             ScaleTransition t = new ScaleTransition(new Duration(170), DieUI.this);
-            t.setToX(mouseDown ? 1 : 1.05);
-            t.setToY(mouseDown ? 1 : 1.05);
+            t.setToX(mouseDown || !mouseOver ? 1 : 1.05);
+            t.setToY(mouseDown || !mouseOver ? 1 : 1.05);
             t.play();
         }
 
@@ -125,6 +125,14 @@ public class DieUI extends Group {
             setOnMouseExited(e -> {
                 handler.setMouseOver(false);
                 if (this.net != null) this.net.update(null);
+            });
+            setOnMousePressed(e -> {
+                if (e.getButton() == MouseButton.PRIMARY)
+                    handler.setMouseDown(true);
+            });
+            setOnMouseReleased(e -> {
+                if (e.getButton() == MouseButton.PRIMARY)
+                    handler.setMouseDown(false);
             });
         }
 
