@@ -17,7 +17,6 @@ import javafx.scene.control.Label;
  * @author Andrew
  */
 public class DieNet extends Group {
-    public boolean empty; // Is the net empty, i.e. no dice is being displayed
 
     /* Dimensions */
     private static final int DIE_SIZE = 55;
@@ -42,8 +41,8 @@ public class DieNet extends Group {
             super();
             double size = DIE_SIZE-OUTLINE_WEIGHT;
             Rectangle outline = new Rectangle(size, size);
-            outline.setArcHeight(OUTLINE_WEIGHT*6.0);
-            outline.setArcWidth(OUTLINE_WEIGHT*6.0);
+            outline.setArcHeight(OUTLINE_WEIGHT*10.0);
+            outline.setArcWidth(OUTLINE_WEIGHT*10.0);
             outline.setFill(Color.TRANSPARENT);
             outline.setStroke(Color.WHITE);
             outline.setStrokeWidth(OUTLINE_WEIGHT);
@@ -75,21 +74,19 @@ public class DieNet extends Group {
     void update(Die die) {
         getChildren().clear();
 
-        if (die == null) {
-            empty = true;
-            getChildren().add(heading);
+        getChildren().add(heading);
 
-            this.placeDie(new Node[]{
-                    new Outline("Top"),
-                    new Outline("North"),
-                    new Outline("East"),
-                    new Outline("South"),
-                    new Outline("West"),
-                    new Outline("Under")
-            });
-        } else {
-            empty = false;
-            getChildren().add(heading);
+        // Put the placeholders in
+        this.placeDie(new Node[]{
+                new Outline("Top"),
+                new Outline("North"),
+                new Outline("East"),
+                new Outline("South"),
+                new Outline("West"),
+                new Outline("Under")
+        });
+
+        if (die != null) {
 
             // Die representing for each face of the net
             Die north = die.deepCopy();
