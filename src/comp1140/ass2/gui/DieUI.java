@@ -4,7 +4,10 @@ import comp1140.ass2.model.Die;
 import comp1140.ass2.model.Direction;
 import comp1140.ass2.model.Player;
 import comp1140.ass2.model.Step;
+import javafx.animation.FadeTransition;
+import javafx.animation.ParallelTransition;
 import javafx.animation.ScaleTransition;
+import javafx.animation.Transition;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
@@ -56,6 +59,7 @@ public class DieUI extends Group {
 
         private boolean mouseDown;
         private boolean mouseOver;
+        private Transition transitionInProgress; // The fade in/out animation happening
 
         /**
          * Responds mouse button being depressed or released over the die
@@ -83,6 +87,33 @@ public class DieUI extends Group {
             t.setToY(mouseOver ? 1.05 : 1);
             t.play();
         }
+
+        /**
+         * @param duration how long the animation should take in milliseconds
+         * @return an animation that fades the die in
+         */
+        private ParallelTransition animateIn(double duration) {
+            FadeTransition fade = new FadeTransition(new Duration(duration), DieUI.this);
+            ScaleTransition scale = new ScaleTransition(new Duration(duration), DieUI.this);
+            fade.setToValue(1);
+            scale.setToX(1);
+            scale.setToY(1);
+            return new ParallelTransition(fade, scale);
+        }
+
+        /**
+         * @param duration how long the animation should take in milliseconds
+         * @return an animation that fades the die out
+         */
+        private ParallelTransition animateOut(double duration) {
+            FadeTransition fade = new FadeTransition(new Duration(duration), DieUI.this);
+            ScaleTransition scale = new ScaleTransition(new Duration(duration), DieUI.this);
+            fade.setToValue(0);
+            scale.setToX(0.5);
+            scale.setToY(0.5);
+            return new ParallelTransition(fade, scale);
+        }
+
     }
 
     /**
@@ -224,10 +255,38 @@ public class DieUI extends Group {
     /**
      * Sets the die for this view to display
      * @param die the die to display
+     * @param animate true if the die should animate the change, false otherwise
+     *                 - this is used by DieNet
      */
-    public void setDie(Die die) {
-        this.die = die;
-        update();
+    public void setDie(Die die, boolean animate) {
+        if (!animate) {
+            this.die = die;
+            update();
+        } else {
+
+            // Set the starting state for the animation
+            if (handler.transitionInProgress != null) handler.transitionInProgress.stop();
+            if (this.die == null) handler.animateOut(0).play();
+            else handler.animateIn(0).play();
+
+            //noinspection IfStatementWithIdenticalBranches
+            if (die == null) {
+                Transition t = handler.animateOut(200);
+                t.setOnFinished(e -> {
+                    this.die = null;
+                    update();
+                });
+                handler.transitionInProgress = t;
+                t.play();
+            } else {
+                Transition t = handler.animateIn(200);
+                this.die = die;
+                update();
+                handler.transitionInProgress = t;
+                t.play();
+            }
+
+        }
     }
 
     /**

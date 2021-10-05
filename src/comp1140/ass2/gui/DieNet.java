@@ -2,12 +2,14 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Die;
 import comp1140.ass2.model.Direction;
+import javafx.animation.*;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.Label;
+import javafx.util.Duration;
 
 /**
  * Group for the dice net. This group renders
@@ -91,7 +93,7 @@ public class DieNet extends Group {
 
         if (die == null) {
             for (int i = 0; i < 6; i++)
-                diceUI[i].setDie(null);
+                diceUI[i].setDie(null, true);
         } else {
 
             // Die representing for each face of the net
@@ -109,9 +111,10 @@ public class DieNet extends Group {
             // List of die in canonical order (see Direction Enum)
             Die[] dice = new Die[]{die, north, east, south, west, bottom};
 
-            // Adjust the object for each die
-            for (int i = 0; i < 6; i++)
-                diceUI[i].setDie(dice[i]);
+            // Adjust the object for each die, animating them in
+            for (int i = 0; i < 6; i++) {
+                diceUI[i].setDie(dice[i], true);
+            }
 
         }
     }
