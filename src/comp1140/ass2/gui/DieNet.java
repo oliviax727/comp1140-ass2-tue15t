@@ -66,7 +66,7 @@ public class DieNet extends Group {
 
 
     /**
-     * Constructor for DieNet for when no die is selected
+     * Constructs a DieNet which initially doesn't display anything
      */
     DieNet() {
         super();
