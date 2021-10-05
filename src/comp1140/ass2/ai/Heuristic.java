@@ -5,16 +5,28 @@ import comp1140.ass2.model.State;
 
 import java.util.Arrays;
 
-public abstract class Heuristic {
+public  class Heuristic {
     /**
      * Heuristic class
      * @author Olivia
      */
 
-    protected final int[][] boardWeights = new int[7][7];
+    protected final int[][] boardWeights;
 
     //32-bit signed integer limit
     protected static int infinity = 2147483647;
+
+    protected int weightFunction(int x, int y) { return 0; }
+
+    Heuristic() {
+        int[][] weights = new int[7][7];
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                weights[i][j] = weightFunction(i, j);
+            }
+        }
+        boardWeights = weights;
+    }
 
     public int getHeuristic(State currentState, Player currentPlayer) { return 0; }
 

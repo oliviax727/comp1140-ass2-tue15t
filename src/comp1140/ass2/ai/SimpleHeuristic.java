@@ -7,18 +7,13 @@ import comp1140.ass2.model.State;
  * @author Olivia
  */
 public class SimpleHeuristic extends Heuristic {
-    protected final int[][] boardWeights;
-
     // Simple Heuristic with constant weighting
     SimpleHeuristic() {
-        int[][] weights = new int[7][7];
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                weights[i][j] = 10;
-            }
-        }
-        boardWeights = weights;
+        super();
     }
+
+    @Override
+    protected int weightFunction(int x, int y) { return 10; }
 
     // Simple heuristic multiplication - constant state
     @Override
@@ -28,6 +23,6 @@ public class SimpleHeuristic extends Heuristic {
             else if (Player.toPlayer(currentState.getResult()) == currentPlayer) { return Heuristic.infinity; }
             else { return - 1 * Heuristic.infinity; }
         }
-        return Heuristic.avgBoard(boardWeights); //* currentState.getBoard().getScore(currentPlayer);
+        return Heuristic.avgBoard(boardWeights);
     }
 }

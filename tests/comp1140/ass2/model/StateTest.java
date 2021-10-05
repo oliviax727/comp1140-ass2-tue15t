@@ -314,18 +314,6 @@ public class StateTest {
         }
     }
 
-    @Test
-    public void gameOverAndResultsTest() {
-        // TODO
-        // Covered by isGameOverPurTest and isGameOverContraTest.
-    }
-
-    @Test
-    public void scoreTest() {
-        // TODO
-        // Covered by isGameOverPurTest.
-    }
-
     /**
      * Test of toEncoding().
      * @author Andrew
