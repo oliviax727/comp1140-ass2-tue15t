@@ -21,7 +21,6 @@ public class BoardUI extends Group {
     private final UIDelegate delegate;
     private final int boardX;
     private final int boardY;
-    private boolean isInteractive;
 
     private final DieUI[][] pieces = new DieUI[7][7];
 
@@ -31,15 +30,13 @@ public class BoardUI extends Group {
      * @param y the y-coordinate to place the board
      * @param delegate the delegate to call when die events happen
      * @param net the DieNet that the dice should update
-     * @param isInteractive whether or not the board should respond to clicks
      * @author Andrew, modified by Zack
      */
-    BoardUI (UIDelegate delegate, int x, int y, DieNet net, boolean isInteractive) {
+    BoardUI (UIDelegate delegate, int x, int y, DieNet net) {
         super();
         this.delegate = delegate;
         boardX = x;
         boardY = y;
-        this.isInteractive = isInteractive;
 
         // Set up the dice
         for (int col = 0; col < 7; col++) {
@@ -72,26 +69,35 @@ public class BoardUI extends Group {
     }
 
     /**
-     * Sets whether or not the board should respond to clicks from the user.
+     * Sets whether or not the dice on the board should respond to clicks
+     * from the user. This will set all the dice to be interactive that
+     * are owned by the player who's turn it is if the value passed is true.
+     * If it is false, then all the dice will be made non-interactive.
      * @param interactive true if the board should be interactive, false
      *                    otherwise
      * @author Zack
      */
     public void setInteractive(boolean interactive) {
-        isInteractive = interactive;
         deselectAll();
+        State state = delegate.getState();
+        for (int x = 0; x < 7; x++)
+            for (int y = 0; y < 7; y++)
+                if (pieces[x][y].getDie() != null)
+                    pieces[x][y].setInteractive(
+                            interactive &&
+                            pieces[x][y].getDie().owner == Player.toPlayer(state.getCurrentTurn())
+                    );
     }
 
     /**
-     * Called when a die has been clicked. Different things will happen
+     * Called when a die has been clicked. This will only
+     * be called by an interactive die. Different things will happen
      * depending on the state of the UI.
      * @param dieUI the DieUI object that has been clicked
      */
     public void dieClicked(DieUI dieUI) {
 
         State state = delegate.getState();
-
-        if (!isInteractive) return;
 
         if (dieUI.isSelected()) { // If the die is already selected, deselect everything
             deselectAll();

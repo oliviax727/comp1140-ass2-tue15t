@@ -37,6 +37,10 @@ public class DieUI extends Group {
     private boolean isSelected = false;
     // If the die is a potential step, this stores the corresponding step
     private Step potentialStep = null;
+    // Whether or not the die should respond to CLICKS (if this is false, it
+    // will still respond to hovering) If you don't want that, make sure no
+    // dieUI is assigned
+    private boolean isInteractive = false;
 
     // The base image view for the die. Change this when modifying the die.
     private final ImageView baseIV;
@@ -113,10 +117,18 @@ public class DieUI extends Group {
 
         if (boardUI != null) {
             setOnMouseClicked(e -> {
-                if (e.getButton() == MouseButton.PRIMARY) {
+                if (e.getButton() == MouseButton.PRIMARY && isInteractive) {
                     boardUI.dieClicked(this);
                     e.consume();
                 }
+            });
+            setOnMousePressed(e -> {
+                if (e.getButton() == MouseButton.PRIMARY && isInteractive)
+                    handler.setMouseDown(true);
+            });
+            setOnMouseReleased(e -> {
+                if (e.getButton() == MouseButton.PRIMARY && isInteractive)
+                    handler.setMouseDown(false);
             });
             setOnMouseEntered(e -> {
                 handler.setMouseOver(true);
@@ -125,14 +137,6 @@ public class DieUI extends Group {
             setOnMouseExited(e -> {
                 handler.setMouseOver(false);
                 if (this.net != null) this.net.update(null);
-            });
-            setOnMousePressed(e -> {
-                if (e.getButton() == MouseButton.PRIMARY)
-                    handler.setMouseDown(true);
-            });
-            setOnMouseReleased(e -> {
-                if (e.getButton() == MouseButton.PRIMARY)
-                    handler.setMouseDown(false);
             });
         }
 
@@ -289,4 +293,7 @@ public class DieUI extends Group {
         return potentialStep;
     }
 
+    public void setInteractive(boolean interactive) {
+        isInteractive = interactive;
+    }
 }
