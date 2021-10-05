@@ -25,6 +25,8 @@ public class DieNet extends Group {
     private static final int SPACING = 8;
     private static final int OUTLINE_WEIGHT = 3;
 
+    private final DieUI[] diceUI = new DieUI[6];
+
     // Heading for the Dice Net
     private final PanelHeadingLabel heading = new PanelHeadingLabel("Dice Net", 220);
 
@@ -68,15 +70,8 @@ public class DieNet extends Group {
      */
     DieNet() {
         super();
-        update(null);
-    }
-
-    void update(Die die) {
-        getChildren().clear();
-
         getChildren().add(heading);
-
-        // Put the placeholders in
+        // Put the outlines in
         this.placeDie(new Node[]{
                 new Outline("Top"),
                 new Outline("North"),
@@ -85,8 +80,19 @@ public class DieNet extends Group {
                 new Outline("West"),
                 new Outline("Under")
         });
+        // Put the dice in (just null at the moment)
+        for (int i = 0; i < 6; i++)
+            diceUI[i] = new DieUI(null, null, false, DIE_SIZE, true, null);
 
-        if (die != null) {
+        placeDie(diceUI);
+    }
+
+    void update(Die die) {
+
+        if (die == null) {
+            for (int i = 0; i < 6; i++)
+                diceUI[i].setDie(null);
+        } else {
 
             // Die representing for each face of the net
             Die north = die.deepCopy();
@@ -103,13 +109,10 @@ public class DieNet extends Group {
             // List of die in canonical order (see Direction Enum)
             Die[] dice = new Die[]{die, north, east, south, west, bottom};
 
-            // Convert to Die objects to DieUI
-            DieUI[] diceUI = new DieUI[6];
-            for (int i = 0; i < 6; i++) {
-                diceUI[i] = new DieUI(dice[i], null, false, DIE_SIZE, true, null);
-            }
+            // Adjust the object for each die
+            for (int i = 0; i < 6; i++)
+                diceUI[i].setDie(dice[i]);
 
-            placeDie(diceUI);
         }
     }
 
