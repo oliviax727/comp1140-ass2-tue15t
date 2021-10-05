@@ -64,7 +64,7 @@ public class DieUI extends Group {
         public void setMouseDown(boolean mouseDown) {
             if (this.mouseDown == mouseDown) return;
             this.mouseDown = mouseDown;
-            ScaleTransition t = new ScaleTransition(new Duration(170), DieUI.this);
+            ScaleTransition t = new ScaleTransition(new Duration(80), DieUI.this);
             t.setToX(mouseDown || !mouseOver ? 1 : 1.05);
             t.setToY(mouseDown || !mouseOver ? 1 : 1.05);
             t.play();
@@ -77,6 +77,7 @@ public class DieUI extends Group {
         public void setMouseOver(boolean mouseOver) {
             if (this.mouseOver == mouseOver) return;
             this.mouseOver = mouseOver;
+            if (this.mouseDown && mouseOver) return; // Cancel if the mouse was already down
             ScaleTransition t = new ScaleTransition(new Duration(170), DieUI.this);
             t.setToX(mouseOver ? 1.05 : 1);
             t.setToY(mouseOver ? 1.05 : 1);

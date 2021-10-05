@@ -69,23 +69,32 @@ public class BoardUI extends Group {
     }
 
     /**
-     * Sets whether or not the dice on the board should respond to clicks
-     * from the user. This will set all the dice to be interactive that
-     * are owned by the player who's turn it is if the value passed is true.
-     * If it is false, then all the dice will be made non-interactive.
+     * Deselects all the dice and then updates the interactivity of the dice.
      * @param interactive true if the board should be interactive, false
      *                    otherwise
      * @author Zack
      */
     public void setInteractive(boolean interactive) {
         deselectAll();
+        updateInteractivity(interactive);
+    }
+
+    /**
+     * Sets whether or not the dice on the board should respond to clicks
+     * from the user. This will set all the dice to be interactive that
+     * are owned by the player who's turn it is if the value passed is true.
+     * If it is false, then all the dice will be made non-interactive
+     * @param interactive true if the dice with the right owners should be
+     *                    interactive, false otherwise
+     */
+    private void updateInteractivity(boolean interactive) {
         State state = delegate.getState();
         for (int x = 0; x < 7; x++)
             for (int y = 0; y < 7; y++)
                 if (pieces[x][y].getDie() != null)
                     pieces[x][y].setInteractive(
                             interactive &&
-                            pieces[x][y].getDie().owner == Player.toPlayer(state.getCurrentTurn())
+                                    pieces[x][y].getDie().owner == Player.toPlayer(state.getCurrentTurn())
                     );
     }
 
@@ -120,7 +129,7 @@ public class BoardUI extends Group {
             // The cast is safe because ViewerScene will never make the board interactive
             ((GameScene) delegate).smallUpdate();
 
-        } else {
+        } else { // They have picked a new die to move
 
             deselectAll(); // Deselect everything first
 
@@ -145,6 +154,11 @@ public class BoardUI extends Group {
                 pieces[loc.x][loc.y].setDie(dieCopy);
                 pieces[loc.x][loc.y].setPotentialStep(step);
             }
+
+            // This sets all the dice that have just been created to be interactive.
+            // This just refreshes the status. Note that the board must have been
+            // in interactive mode as one of the dice got clicked.
+            updateInteractivity(true);
 
         }
 
