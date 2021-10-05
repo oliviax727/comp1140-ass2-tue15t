@@ -4,6 +4,7 @@ import comp1140.ass2.model.Die;
 import comp1140.ass2.model.Direction;
 import comp1140.ass2.model.Player;
 import comp1140.ass2.model.Step;
+import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
@@ -11,7 +12,9 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
+import javafx.util.Duration;
 
 /**
  * UI object for dice.
@@ -76,7 +79,36 @@ public class DieUI extends Group {
             });
         }
 
+        setOnMouseEntered(this::hoveredIn);
+        setOnMouseExited(this::hoveredOut);
+
         update();
+    }
+
+    /**
+     * Responds to the die being hovered into.
+     * @param e the event
+     * @author Zack
+     */
+    private void hoveredIn(MouseEvent e) {
+        ScaleTransition t = new ScaleTransition(new Duration(170), this);
+        t.setToX(1.05);
+        t.setToY(1.05);
+        t.play();
+        if (net != null) net.update(die);
+    }
+
+    /**
+     * Responds to the die being hovered out of.
+     * @param e the event
+     * @author Zack
+     */
+    private void hoveredOut(MouseEvent e) {
+        ScaleTransition t = new ScaleTransition(new Duration(170), this);
+        t.setToX(1);
+        t.setToY(1);
+        t.play();
+        if (net != null) net.update(null);
     }
 
     /**
@@ -154,11 +186,6 @@ public class DieUI extends Group {
 
         }
 
-        // Handle the event of being hovered into and out of
-        if (net != null) {
-            setOnMouseEntered(e -> net.update(die));
-            setOnMouseExited(e -> net.update(null));
-        }
     }
 
     /**
