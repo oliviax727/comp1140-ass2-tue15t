@@ -31,9 +31,8 @@ public class DieUI extends Group {
 
     private Die die;
     private boolean isViewClassic;
-    private double size;
+    private final double size;
 
-    private final BoardUI boardUI;
     private final DieNet net;
 
     // Whether the die is currently selected
@@ -131,7 +130,6 @@ public class DieUI extends Group {
     DieUI (Die die, BoardUI boardUI, boolean shadow, double size, boolean isViewClassic, DieNet net, boolean isAnimated) {
         super();
         this.die = die;
-        this.boardUI = boardUI;
         this.isViewClassic = isViewClassic;
         this.size = size;
         this.net = net;
