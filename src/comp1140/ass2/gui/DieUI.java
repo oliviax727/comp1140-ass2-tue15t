@@ -57,6 +57,15 @@ public class DieUI extends Group {
      */
     private class AnimationHandler {
 
+        // Animation Constants
+        private final Duration CLICK_DURATION = new Duration(80);
+        private final Duration HOVER_DURATION = new Duration(170);
+        private final double HOVER_GROWTH_FACTOR = 1.04;
+        private final Duration GROW_IN_DURATION = new Duration(100);
+        private final Duration SHRINK_OUT_DURATION = new Duration(200);
+        private final double SHRINK_OUT_FACTOR = 0.5;
+
+
         private boolean mouseDown;
         private boolean mouseOver;
         private Transition transitionInProgress; // The fade in/out animation happening
@@ -68,9 +77,9 @@ public class DieUI extends Group {
         public void setMouseDown(boolean mouseDown) {
             if (this.mouseDown == mouseDown) return;
             this.mouseDown = mouseDown;
-            ScaleTransition t = new ScaleTransition(new Duration(80), DieUI.this);
-            t.setToX(mouseDown || !mouseOver ? 1 : 1.04);
-            t.setToY(mouseDown || !mouseOver ? 1 : 1.04);
+            ScaleTransition t = new ScaleTransition(CLICK_DURATION, DieUI.this);
+            t.setToX(mouseDown || !mouseOver ? 1 : HOVER_GROWTH_FACTOR);
+            t.setToY(mouseDown || !mouseOver ? 1 : HOVER_GROWTH_FACTOR);
             t.play();
         }
 
@@ -82,19 +91,20 @@ public class DieUI extends Group {
             if (this.mouseOver == mouseOver) return;
             this.mouseOver = mouseOver;
             if (this.mouseDown && mouseOver) return; // Cancel if the mouse was already down
-            ScaleTransition t = new ScaleTransition(new Duration(170), DieUI.this);
-            t.setToX(mouseOver ? 1.04 : 1);
-            t.setToY(mouseOver ? 1.04 : 1);
+            ScaleTransition t = new ScaleTransition(HOVER_DURATION, DieUI.this);
+            t.setToX(mouseOver ? HOVER_GROWTH_FACTOR : 1);
+            t.setToY(mouseOver ? HOVER_GROWTH_FACTOR : 1);
             t.play();
         }
 
         /**
-         * @param duration how long the animation should take in milliseconds
+         * @param isInstant true if the animation should happen instantly, false otherwise
          * @return an animation that fades the die in
          */
-        private ParallelTransition animateIn(double duration) {
-            FadeTransition fade = new FadeTransition(new Duration(duration), DieUI.this);
-            ScaleTransition scale = new ScaleTransition(new Duration(duration), DieUI.this);
+        private ParallelTransition animateIn(boolean isInstant) {
+            Duration duration = isInstant ? Duration.ZERO : GROW_IN_DURATION;
+            FadeTransition fade = new FadeTransition(duration, DieUI.this);
+            ScaleTransition scale = new ScaleTransition(duration, DieUI.this);
             fade.setToValue(1);
             scale.setToX(1);
             scale.setToY(1);
@@ -102,15 +112,16 @@ public class DieUI extends Group {
         }
 
         /**
-         * @param duration how long the animation should take in milliseconds
+         * @param isInstant true if the animation should happen instantly, false otherwise
          * @return an animation that fades the die out
          */
-        private ParallelTransition animateOut(double duration) {
-            FadeTransition fade = new FadeTransition(new Duration(duration), DieUI.this);
-            ScaleTransition scale = new ScaleTransition(new Duration(duration), DieUI.this);
+        private ParallelTransition animateOut(boolean isInstant) {
+            Duration duration = isInstant ? Duration.ZERO : SHRINK_OUT_DURATION;
+            FadeTransition fade = new FadeTransition(duration, DieUI.this);
+            ScaleTransition scale = new ScaleTransition(duration, DieUI.this);
             fade.setToValue(0);
-            scale.setToX(0.5);
-            scale.setToY(0.5);
+            scale.setToX(SHRINK_OUT_FACTOR);
+            scale.setToY(SHRINK_OUT_FACTOR);
             return new ParallelTransition(fade, scale);
         }
 
@@ -266,14 +277,14 @@ public class DieUI extends Group {
 
             // Set the starting state for the animation
             if (handler.transitionInProgress != null) handler.transitionInProgress.stop();
-            if (this.die == null) handler.animateOut(0).play();
-            else handler.animateIn(0).play();
+            if (this.die == null) handler.animateOut(true).play();
+            else handler.animateIn(true).play();
 
             // For fade out, the update happens after, for a fade in, the update
             //  happens before
             //noinspection IfStatementWithIdenticalBranches
             if (die == null) {
-                Transition t = handler.animateOut(200);
+                Transition t = handler.animateOut(false);
                 t.setOnFinished(e -> {
                     this.die = null;
                     update();
@@ -281,7 +292,7 @@ public class DieUI extends Group {
                 handler.transitionInProgress = t;
                 t.play();
             } else {
-                Transition t = handler.animateIn(100);
+                Transition t = handler.animateIn(false);
                 this.die = die;
                 update();
                 handler.transitionInProgress = t;
