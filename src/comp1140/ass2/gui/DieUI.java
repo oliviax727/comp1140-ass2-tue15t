@@ -50,7 +50,7 @@ public class DieUI extends Group {
     private final ImageView baseIV;
 
     // The animation handler. See below
-    private AnimationHandler handler = this.new AnimationHandler();
+    private final AnimationHandler handler = this.new AnimationHandler();
 
     /**
      * A private class designed to handle the animation status of the
