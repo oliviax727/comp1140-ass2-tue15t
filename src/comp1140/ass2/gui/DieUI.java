@@ -12,6 +12,7 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseButton;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
@@ -112,8 +113,10 @@ public class DieUI extends Group {
 
         if (boardUI != null) {
             setOnMouseClicked(e -> {
-                boardUI.dieClicked(this);
-                e.consume();
+                if (e.getButton() == MouseButton.PRIMARY) {
+                    boardUI.dieClicked(this);
+                    e.consume();
+                }
             });
         }
 
