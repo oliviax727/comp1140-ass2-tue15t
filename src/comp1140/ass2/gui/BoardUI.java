@@ -62,7 +62,7 @@ public class BoardUI extends Group {
         Board board = state == null ? new Board() : state.getBoard();
         for (int x = 0; x < 7; x++) {
             for (int y = 0; y < 7; y++) {
-                pieces[x][y].setDie(board.getPieceAt(new Location(x, y)), false);
+                pieces[x][y].setDie(board.getPieceAt(new Location(x, y)), true);
                 pieces[x][y].setIsViewClassic(delegate.isViewClassic());
             }
         }
@@ -121,7 +121,7 @@ public class BoardUI extends Group {
 
             // Remove the die where the move originated
             Location initialLoc = step.getStartLoc();
-            pieces[initialLoc.x][initialLoc.y].setDie(null, false);
+            pieces[initialLoc.x][initialLoc.y].setDie(null, true);
 
             deselectAll(); // Reset all the board's contents
 
@@ -151,7 +151,7 @@ public class BoardUI extends Group {
                 Location loc = step.getEndLoc();
                 Die dieCopy = dieUI.getDie().deepCopy();
                 if (step.getType() == Step.StepType.TIP) dieCopy.tipTo(step.getDir());
-                pieces[loc.x][loc.y].setDie(dieCopy, false);
+                pieces[loc.x][loc.y].setDie(dieCopy, true);
                 pieces[loc.x][loc.y].setPotentialStep(step);
             }
 
@@ -186,7 +186,7 @@ public class BoardUI extends Group {
             for (int y = 0; y < 7; y++) {
                 if (pieces[x][y].isPotential()) {
                     pieces[x][y].setPotentialStep(null);
-                    pieces[x][y].setDie(null, false);
+                    pieces[x][y].setDie(null, true);
                 }
                 pieces[x][y].setSelected(false);
             }
