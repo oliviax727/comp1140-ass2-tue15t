@@ -266,14 +266,21 @@ public class DieUI extends Group {
     }
 
     /**
-     * Sets the die for this view to display
+     * Sets the die for this view to display. It animates the die into and out
+     * of the screen if this die object has the isAnimated property. If that
+     * is the case, it returns the Transition object so that it can be
+     * optionally called and played at another time by the caller. Generally,
+     * this shouldn't be done. It may be necessary if the caller wants to
+     * synchronise transitions.
      *
      * @param die the die to display
+     * @return the transition object
      */
-    public void setDie(Die die) {
+    public Transition setDie(Die die) {
         if (!isAnimated) {
             this.die = die;
             update();
+            return null;
         } else {
 
             // Set the starting state for the animation
@@ -283,22 +290,21 @@ public class DieUI extends Group {
 
             // For fade out, the update happens after, for a fade in, the update
             //  happens before
-            //noinspection IfStatementWithIdenticalBranches
+            Transition t;
             if (die == null) {
-                Transition t = handler.animateOut(false);
+                t = handler.animateOut(false);
                 t.setOnFinished(e -> {
                     this.die = null;
                     update();
                 });
-                handler.transitionInProgress = t;
-                t.play();
             } else {
-                Transition t = handler.animateIn(false);
+                t = handler.animateIn(false);
                 this.die = die;
                 update();
-                handler.transitionInProgress = t;
-                t.play();
             }
+            handler.transitionInProgress = t;
+            t.play();
+            return t;
 
         }
     }

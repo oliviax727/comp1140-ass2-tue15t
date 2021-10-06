@@ -89,11 +89,16 @@ public class DieNet extends Group {
         placeDie(diceUI);
     }
 
+    /**
+     * Update the dieNet based on a certain die to display.
+     * This either clears each DieUI object or sets them to the corresponding
+     * rotated die to get the net view
+     * @param die the die to update with
+     */
     void update(Die die) {
 
         if (die == null) {
-            for (int i = 0; i < 6; i++)
-                diceUI[i].setDie(null);
+            setDiceSynchronised(new Die[]{null, null, null, null, null, null});
         } else {
 
             // Die representing for each face of the net
@@ -110,13 +115,26 @@ public class DieNet extends Group {
 
             // List of die in canonical order (see Direction Enum)
             Die[] dice = new Die[]{die, north, east, south, west, bottom};
-
-            // Adjust the object for each die, animating them in
-            for (int i = 0; i < 6; i++) {
-                diceUI[i].setDie(dice[i]);
-            }
-
+            setDiceSynchronised(dice);
         }
+    }
+
+    /**
+     * This updates the DieUI objects, but pauses the transitions
+     * after they are created and then plays them all afterwards
+     * this makes them more synchronised, as one transition won't
+     * be playing while the other dice are being updated.
+     * @param dice the dice to set, must be an array of length 6
+     */
+    private void setDiceSynchronised(Die[] dice) {
+        assert (dice.length == 6);
+
+        Transition[] transitions = new Transition[6];
+        for (int i = 0; i < 6; i++) {
+            transitions[i] = diceUI[i].setDie(dice[i]);
+            transitions[i].pause();
+        }
+        for (int i = 0; i < 6; i++) transitions[i].play();
     }
 
     /**
