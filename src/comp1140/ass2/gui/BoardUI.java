@@ -185,9 +185,11 @@ public class BoardUI extends Group {
         for (int x = 0; x < 7; x++) {
             for (int y = 0; y < 7; y++) {
                 if (pieces[x][y].isPotential()) {
-                    // TODO stop this making the dice briefly flash
-                    pieces[x][y].setPotentialStep(null);
+                    // The die needs to be set first so that the opacity change
+                    //  gets done after the animation - see the EDGE CASE
+                    // comment in setPotentialStep.
                     pieces[x][y].setDie(null);
+                    pieces[x][y].setPotentialStep(null);
                 }
                 pieces[x][y].setSelected(false);
             }

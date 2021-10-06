@@ -4,10 +4,9 @@ import comp1140.ass2.model.Die;
 import comp1140.ass2.model.Direction;
 import comp1140.ass2.model.Player;
 import comp1140.ass2.model.Step;
-import javafx.animation.FadeTransition;
-import javafx.animation.ParallelTransition;
-import javafx.animation.ScaleTransition;
-import javafx.animation.Transition;
+import javafx.animation.*;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
@@ -359,7 +358,22 @@ public class DieUI extends Group {
     public void setPotentialStep(Step potentialStep) {
         // TODO @Andrew probably make this nicer
         this.potentialStep = potentialStep;
-        baseIV.setOpacity(isPotential() ? 0.5 : 1.0);
+        if (handler.transitionInProgress.getStatus() == Animation.Status.RUNNING && !isPotential()) {
+            /*
+             EDGE CASE: We don't want this to mess with an animation that is in progress
+              In the case that we are making the die opaque. Otherwise, this
+              makes the dice briefly flash. This is a way to get around that -
+              it sets a new handler which calls the existing handler and then
+              does the change.
+            */
+            Transition transition = handler.transitionInProgress;
+            EventHandler<ActionEvent> current = transition.getOnFinished();
+            transition.setOnFinished(e -> {
+                if (current != null) current.handle(e);
+                baseIV.setOpacity(isPotential() ? 0.5 : 1.0);
+            });
+        } else
+            baseIV.setOpacity(isPotential() ? 0.5 : 1.0);
     }
 
     /**
