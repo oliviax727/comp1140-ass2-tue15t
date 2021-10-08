@@ -169,6 +169,15 @@ public class Board {
     }
 
     /**
+     * Remove the die at a particular location
+     * @param loc the location of the die to remove
+     * @author Zack
+     */
+    public void removeDieAt(Location loc) {
+        pieces[loc.x][loc.y] = null;
+    }
+
+    /**
      * Prints the board - for debugging purposes.
      * @param showValues true if the top-facing values of the dice should be
      *                   displayed, false if the char encoding should be

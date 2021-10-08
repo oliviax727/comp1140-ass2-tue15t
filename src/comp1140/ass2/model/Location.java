@@ -83,6 +83,15 @@ public class Location {
     }
 
     /**
+     * Note that the space is small, so this is a perfect hash over 49 values
+     * @return a "hash" ob the location object
+     */
+    @Override
+    public int hashCode() {
+        return x * 7 + y;
+    }
+
+    /**
      * If the value is negative, then the parameterised location is to the east.
      *
      * @param location Other location

@@ -79,10 +79,51 @@ public class State {
             board.makeStep(step);
             locationOfDieInPlay = step.getEndLoc();
         }
-        // TODO Implement Contra battles to pass applyMoveContra
-        //  we probably want an "adjacent" method in Location for this.
+        if (!isPur && step.getType().isTip()) {
+            Set<Location> locationsToRemove = new HashSet<Location>();
+            for (Location adjLoc : step.getEndLoc().adjacentLocations()) {
+                if (board.getPieceAt(adjLoc) == null) continue;
+                if (getBattleOutcome(step.getEndLoc(), adjLoc)) locationsToRemove.add(adjLoc);
+                if (getBattleOutcome(adjLoc, step.getEndLoc())) locationsToRemove.add(step.getEndLoc());
+            }
+            for (Location loc : locationsToRemove) board.removeDieAt(loc);
+        }
         // TODO detect end of the game (careful - this might break the tests,
         //  since the tests want this to do what it currently does)
+    }
+
+    /**
+     * Determines if a battle is won (i.e. the attacker wins)
+     * @param attacker the location of the attacking die
+     * @param defender the location of the defending die
+     * @return true if the attacker wins, or false if the defneder wins or the battle is a draw
+     */
+    private boolean getBattleOutcome(Location attacker, Location defender) {
+        if (!attacker.adjacentLocations().contains(defender))
+            throw new IllegalArgumentException("Cannot calculate a battle when two dice aren't adjacent");
+        return scoreAgainst(defender) > scoreAgainst(attacker);
+    }
+
+    /**
+     * Calculate the score against the die at a particular location. This
+     * is part of the calculation of a battle.
+     * @param location the location of the die to score against
+     * @return the score against the die at the location given
+     * @throws IllegalStateException if either the location isn't on the board
+     * or there is no die there
+     */
+    private int scoreAgainst(Location location) {
+        if (!location.onBoard())
+            throw new IllegalArgumentException("The location is either off the board.");
+        if (board.getPieceAt(location) == null)
+            throw new IllegalArgumentException("There is no die at the given location.");
+
+        Die die = board.getPieceAt(location);
+        int score = 0;
+        for (Location adjLoc : location.adjacentLocations())
+            if (board.getPieceAt(adjLoc) != null && board.getPieceAt(adjLoc).owner != die.owner)
+                score += board.getPieceAt(adjLoc).getValueAt(Direction.UP);
+        return score;
     }
 
     /**
