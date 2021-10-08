@@ -80,7 +80,7 @@ public class State {
             locationOfDieInPlay = step.getEndLoc();
         }
         if (!isPur && step.getType().isTip()) {
-            Set<Location> locationsToRemove = new HashSet<Location>();
+            Set<Location> locationsToRemove = new HashSet<>();
             for (Location adjLoc : step.getEndLoc().adjacentLocations()) {
                 if (board.getPieceAt(adjLoc) == null) continue;
                 if (getBattleOutcome(step.getEndLoc(), adjLoc)) locationsToRemove.add(adjLoc);
@@ -169,7 +169,7 @@ public class State {
      * @author Zack
      */
     public Set<Step> getLegalStepsFromLoc(Location startLoc) {
-        Set<Step> steps = new HashSet<Step>();
+        Set<Step> steps = new HashSet<>();
         if (locationOfDieInPlay == null || locationOfDieInPlay.equals(startLoc))
             addLegalStepsFromLoc(steps, startLoc);
         return steps;
@@ -201,6 +201,9 @@ public class State {
     private void addLegalStepsFromLoc(Set<Step> legalSteps, Location startLoc) {
         Die startDie = board.getPieceAt(startLoc);
 
+        if (!isFirstStep()) // Moved up for Contra battles.
+            legalSteps.add(new Step()); // End Move Step
+
         // Condition #1: Check die exists at location
         if (startDie == null) return;
 
@@ -209,8 +212,6 @@ public class State {
 
         if (isFirstStep())
             addLegalStepsOfType(legalSteps, Step.StepType.TIP, startLoc); // Tipping Steps
-        else
-             legalSteps.add(new Step()); // End Move Step
 
         // Jumping Steps (Pur only)
         if (isPur) addLegalStepsOfType(legalSteps, Step.StepType.JUMP, startLoc);
