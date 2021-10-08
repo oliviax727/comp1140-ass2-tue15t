@@ -1,5 +1,10 @@
 package comp1140.ass2.model;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class Location {
     // Coordinate on Board (Values between 0 and 6 are on-board)
     public int x;
@@ -65,12 +70,16 @@ public class Location {
     }
 
     /**
-     * @param location Other location
+     * Zack: I've changed this so that it takes in any object and overrides the
+     * existing implementation.
+     * @param obj Other object, must be a location to be equal
      * @return Checks that this location is the same position as the other location.
-     * @author Andrew
+     * @author Andrew, modified by Zack
      */
-    public boolean equals(Location location) {
-        return location.x == x && location.y == y;
+    @Override
+    public boolean equals(Object obj) {
+        return (obj instanceof Location &&
+                ((Location) obj).x == x && ((Location) obj).y == y);
     }
 
     /**
@@ -83,6 +92,26 @@ public class Location {
      */
     public int distance(Location location, boolean horizontal) {
         return horizontal? location.x - x: location.y - y;
+    }
+
+    /**
+     * adjacent locations are defined as being vertically or horizontally one
+     * step away.
+     * @return a list of locations adjacent to this one
+     * @throws IllegalStateException when the location given is not on the board
+     */
+    public List<Location> adjacentLocations() {
+        if (!onBoard())
+            throw new IllegalStateException("Cannot request adjacent locations" +
+                    " for a location not on the board.");
+        ArrayList<Location> locations = new ArrayList<>(Arrays.asList(
+                new Location(x - 1, y),
+                new Location(x + 1, y),
+                new Location(x, y - 1),
+                new Location(x, y + 1)
+        ));
+        locations.removeIf(l -> !l.onBoard());
+        return locations;
     }
 
     /**
