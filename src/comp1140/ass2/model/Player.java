@@ -1,8 +1,5 @@
 package comp1140.ass2.model;
 
-import static comp1140.ass2.model.Turn.BLACK_TURN;
-import static comp1140.ass2.model.Turn.WHITE_TURN;
-
 // Represents the Black and White players of the game.
 public enum Player {
     BLACK,
@@ -13,17 +10,6 @@ public enum Player {
      * @author Olivia
      */
     Player otherPlayer() { return (this == BLACK) ? WHITE : BLACK; }
-
-    /**
-     * @param turn The given turn
-     * @return The player corresponding to the result
-     * @author Andrew, moved here by Zack
-     */
-    public static Player toPlayer(Turn turn) {
-        if (turn == WHITE_TURN) return WHITE;
-        if (turn == BLACK_TURN) return BLACK;
-        return null;
-    }
 
     /**
      * @param result The given turn

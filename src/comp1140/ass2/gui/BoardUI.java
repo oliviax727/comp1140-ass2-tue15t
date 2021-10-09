@@ -94,7 +94,7 @@ public class BoardUI extends Group {
                 if (pieces[x][y].getDie() != null)
                     pieces[x][y].setInteractive(
                             interactive &&
-                                    pieces[x][y].getDie().owner == Player.toPlayer(state.getCurrentTurn())
+                                    pieces[x][y].getDie().owner == state.getCurrentPlayer()
                     );
     }
 

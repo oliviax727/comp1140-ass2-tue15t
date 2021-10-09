@@ -1,9 +1,9 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Agent;
+import comp1140.ass2.model.Player;
 import comp1140.ass2.model.State;
 import comp1140.ass2.model.Step;
-import comp1140.ass2.model.Turn;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -91,7 +91,7 @@ public class GameScene extends Scene implements UIDelegate {
         if (state.isGameOver())
             throw new IllegalArgumentException("Cannot enact a turn; the game is over.");
 
-        Agent agent = agentForTurn(state.getCurrentTurn());
+        Agent agent = agentForPlayer(state.getCurrentPlayer());
         statusLabel.updateForAgent(agent);
 
         if (agent.getAi() == null) { // Human player
@@ -103,9 +103,12 @@ public class GameScene extends Scene implements UIDelegate {
 
     }
 
-    private Agent agentForTurn(Turn turn) {
-        if (turn == Turn.GAMEOVER) throw new IllegalArgumentException("The game is over.");
-        return turn == Turn.WHITE_TURN ? whiteAgent : blackAgent;
+    /**
+     * @param player the player to get the agent for
+     * @return the agent for that player
+     */
+    private Agent agentForPlayer(Player player) {
+        return player == Player.WHITE ? whiteAgent : blackAgent;
     }
 
     /**

@@ -52,10 +52,10 @@ public class StateText extends Group {
 
             // The current turn text
             String curTurn = "";
-            switch (state.getCurrentTurn()) {
-                case WHITE_TURN -> curTurn = "White (Player 1)";
-                case BLACK_TURN -> curTurn = "Black (Player 2)";
-                case GAMEOVER   -> curTurn = "Game Over";
+            // TODO Deal with the game over case
+            switch (state.getCurrentPlayer()) {
+                case WHITE -> curTurn = "White (Player 1)";
+                case BLACK -> curTurn = "Black (Player 2)";
             }
             turnText = new PanelDataLabel(curTurn, TURN_Y_POSITION-2);
 

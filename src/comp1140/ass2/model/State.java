@@ -5,13 +5,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static comp1140.ass2.model.Player.*;
-import static comp1140.ass2.model.Turn.*;
 
 // Represents a game state
 public class State {
 
     private final Board board; // Game board
-    private Turn currentTurn; // Current turn
+    private Player currentPlayer; // The player who's turn it is
     public final boolean isPur; // Is the game Cublino Pur or Contra?
 
     // Before the first step, this is null. Otherwise, it is the location of the dice being used.
@@ -26,7 +25,7 @@ public class State {
      */
     public State(boolean isPur) {
         this.isPur = isPur;
-        currentTurn = WHITE_TURN;
+        currentPlayer = WHITE;
         this.board = Board.initialBoard();
     }
 
@@ -41,12 +40,7 @@ public class State {
 
         this.isPur = isCharPur(encoding.charAt(0));
         board = new Board(encoding.substring(1));
-
-        // Set the current turn. Note that it should be changed to GAMEOVER in
-        //  in some cases, regardless of the capitalisation of the first
-        //  character.
-        currentTurn = Character.isUpperCase(encoding.charAt(0)) ? WHITE_TURN : Turn.BLACK_TURN;
-        if (isGameOver()) currentTurn = GAMEOVER;
+        currentPlayer = Character.isUpperCase(encoding.charAt(0)) ? WHITE : BLACK;
     }
 
     /**
@@ -58,11 +52,11 @@ public class State {
     }
 
     /**
-     * @return The current turn
+     * @return The player who's turn it is
      * @author Andrew
      */
-    public Turn getCurrentTurn() {
-        return currentTurn;
+    public Player getCurrentPlayer() {
+        return currentPlayer;
     }
 
     /**
@@ -73,7 +67,7 @@ public class State {
      */
     public void applyStep(Step step) {
         if (step.getType().isEnd()) {
-            currentTurn = currentTurn.otherTurn();
+            currentPlayer = currentPlayer.otherPlayer();
             locationOfDieInPlay = null;
         } else {
             board.makeStep(step);
@@ -96,7 +90,7 @@ public class State {
      * Determines if a battle is won (i.e. the attacker wins)
      * @param attacker the location of the attacking die
      * @param defender the location of the defending die
-     * @return true if the attacker wins, or false if the defneder wins or the battle is a draw
+     * @return true if the attacker wins, or false if the defender wins or the battle is a draw
      */
     private boolean getBattleOutcome(Location attacker, Location defender) {
         if (!attacker.adjacentLocations().contains(defender))
@@ -141,16 +135,15 @@ public class State {
      * Generates all legal steps that can be made from the current state.
      * This method can be used by the Game UI, and a 'smart' move-making AI, and to generally generate moves.
      *
-     * If the state is GameOver, then getLegalSteps() will return an empty set.
-     * getLegalSteps, useful for viewer and smart move generators
+     * This does not consider whether the game is already finished. The
+     * determination of whether a game is finished is actually dependent on
+     * whether there are legal moves.
      *
      * @return A set of all legal steps available from 'this' state.
      * @author Andrew
      */
     public Set<Step> getLegalSteps() {
         Set<Step> legalSteps = new HashSet<>();
-
-        if (currentTurn == GAMEOVER) return legalSteps;
 
         if (isFirstStep())
             for (Location startLoc : Location.allLocations()) // Can move 'any' die.
@@ -208,7 +201,7 @@ public class State {
         if (startDie == null) return;
 
         // Condition #2: Check that the owner matches the currentTurn
-        if (!isTurn(startDie.owner)) return;
+        if (startDie.owner != currentPlayer) return;
 
         if (isFirstStep())
             addLegalStepsOfType(legalSteps, Step.StepType.TIP, startLoc); // Tipping Steps
@@ -409,7 +402,7 @@ public class State {
 
             // Condition #1
             Die piece = board.getPieceAt(move.getStep(0).getStartLoc());
-            if (piece == null || piece.owner != toPlayer(currentTurn)) return false;
+            if (piece == null || piece.owner != currentPlayer) return false;
 
             // Condition #2
             for (int i = 0; i < move.getMoveLength() - 1; i++)
@@ -467,9 +460,8 @@ public class State {
             if (board.getPieceAt(step.getEndLoc()) != null) return false;
 
             // Condition #3 (plus checking that it isn't game over)
-            if (currentTurn == GAMEOVER) return false;
-            if ((step.getDir() == Direction.NORTH && currentTurn == BLACK_TURN)) return false;
-            if ((step.getDir() == Direction.SOUTH && currentTurn == WHITE_TURN)) return false;
+            if ((step.getDir() == Direction.NORTH && currentPlayer == WHITE)) return false;
+            if ((step.getDir() == Direction.SOUTH && currentPlayer == BLACK)) return false;
 
             // Condition #4
             if (step.getType() == Step.StepType.JUMP &&
@@ -499,16 +491,6 @@ public class State {
     }
 
     /**
-     * @return Is the current turn 'player's Turn.
-     * @author Andrew
-     */
-    public boolean isTurn(Player player) {
-        if (player == BLACK && currentTurn == BLACK_TURN) return true;
-        if (player == WHITE && currentTurn == WHITE_TURN) return true;
-        return false;
-    }
-
-    /**
      * @return The result of the game if the game has finished
      * @author Zack, modified by Andrew
      */
@@ -529,7 +511,7 @@ public class State {
      */
     public String toEncoding() {
         char first = isPur?'P':'C';
-        if (currentTurn == BLACK_TURN) first = (char)(first + 32);
+        if (currentPlayer == BLACK) first = (char)(first + 32);
         return first + board.toEncoding();
     }
 
@@ -539,7 +521,7 @@ public class State {
      */
     @Override
     public String toString() {
-        return "Game state with current player: " + getCurrentTurn()
+        return "Game state with current player: " + currentPlayer
                 + ", and scores: WHITE - " + board.getScore(WHITE) + "; BLACK - " + board.getScore(BLACK) + ";";
     }
 
