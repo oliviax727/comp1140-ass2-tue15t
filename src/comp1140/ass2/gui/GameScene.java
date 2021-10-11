@@ -88,7 +88,7 @@ public class GameScene extends Scene implements UIDelegate {
      */
     private void enactTurn() {
 
-        if (state.isGameOver())
+        if (state.getCurrentTurn() == Turn.GAMEOVER)
             throw new IllegalArgumentException("Cannot enact a turn; the game is over.");
 
         Agent agent = agentForTurn(state.getCurrentTurn());
@@ -115,7 +115,7 @@ public class GameScene extends Scene implements UIDelegate {
         boardUI.setInteractive(false);
         state.applyStep(new Step());
         smallUpdate();
-        if (!state.isGameOver()) enactTurn();
+        if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
         else {
             // TODO Stuff for when the game has finished
         }

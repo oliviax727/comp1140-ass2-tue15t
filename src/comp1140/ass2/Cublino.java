@@ -3,6 +3,7 @@ package comp1140.ass2;
 import comp1140.ass2.model.Move;
 import comp1140.ass2.model.State;
 import comp1140.ass2.model.Step;
+import comp1140.ass2.model.Turn;
 
 public class Cublino {
 
@@ -76,7 +77,7 @@ public class Cublino {
      */
     public static int isGameOverPur(String state) {
         State objState = new State(state);
-        return objState.isGameOver() ? objState.getResult().number : 0;
+        return objState.getCurrentTurn() == Turn.GAMEOVER ? objState.getResult().number : 0;
     }
 
     /**
@@ -183,7 +184,7 @@ public class Cublino {
      */
     public static int isGameOverContra(String state) {
         State objState = new State(state);
-        return objState.isGameOver() ? objState.getResult().number : 0;
+        return objState.getCurrentTurn() == Turn.GAMEOVER ? objState.getResult().number : 0;
     }
 
     /**

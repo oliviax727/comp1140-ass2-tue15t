@@ -12,6 +12,8 @@ public class State {
 
     private final Board board; // Game board
     private Turn currentTurn; // Current turn
+    private Turn endTurn; // If the game is over, the turn of the player who
+                          //  would go next
     public final boolean isPur; // Is the game Cublino Pur or Contra?
 
     // Before the first step, this is null. Otherwise, it is the location of the dice being used.
@@ -46,7 +48,10 @@ public class State {
         //  in some cases, regardless of the capitalisation of the first
         //  character.
         currentTurn = Character.isUpperCase(encoding.charAt(0)) ? WHITE_TURN : Turn.BLACK_TURN;
-        if (isGameOver()) currentTurn = GAMEOVER;
+        if (isGameOver()) {
+            endTurn = currentTurn;
+            currentTurn = GAMEOVER;
+        }
     }
 
     /**
@@ -75,6 +80,10 @@ public class State {
         if (step.getType().isEnd()) {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
+            if (isGameOver()) {
+                endTurn = currentTurn;
+                currentTurn = GAMEOVER;
+            }
         } else {
             board.makeStep(step);
             locationOfDieInPlay = step.getEndLoc();
@@ -88,8 +97,6 @@ public class State {
             }
             for (Location loc : locationsToRemove) board.removeDieAt(loc);
         }
-        // TODO detect end of the game (careful - this might break the tests,
-        //  since the tests want this to do what it currently does)
     }
 
     /**
@@ -489,10 +496,13 @@ public class State {
     }
 
     /**
+     * This was changed to private because this information is stored in the
+     * currentTurn field which should be accessed by getCurrentTurn.
+     * This function is only to be used internally.
      * @return true if the game is over, false otherwise
      * @author Zack, modified by Andrew
      */
-    public boolean isGameOver() {
+    private boolean isGameOver() {
 
         ArrayList<Die> whiteEndDice = board.getEndDiceFor(WHITE);
         ArrayList<Die> blackEndDice = board.getEndDiceFor(BLACK);
@@ -518,7 +528,7 @@ public class State {
      * @author Zack, modified by Andrew
      */
     public Result getResult() {
-        assert isGameOver();
+        assert getCurrentTurn() == GAMEOVER;
 
         // Works for both Pur and Contra
         if (board.getScore(WHITE) > board.getScore(BLACK)) return Result.WHITE_WIN;
@@ -530,11 +540,12 @@ public class State {
      * Returns a state as an placement string.
      *
      * @return a string that encodes the game state
-     * @author Olivia, modified by Andrew
+     * @author Olivia, modified by Andrew and Zack
      */
     public String toEncoding() {
         char first = isPur?'P':'C';
-        if (currentTurn == BLACK_TURN) first = (char)(first + 32);
+        if ((currentTurn == GAMEOVER ? endTurn : currentTurn) == BLACK_TURN)
+            first = (char)(first + 32);
         return first + board.toEncoding();
     }
 
