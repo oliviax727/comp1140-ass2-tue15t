@@ -1,6 +1,7 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.Agent;
+import comp1140.ass2.model.Result;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
@@ -41,5 +42,9 @@ public class StatusLabel extends Label {
             setText("AI is making a move for " + agent.getPlayer());
     }
 
+    public void updateForResult(Result result) {
+        // TODO Make this more user-friendly
+        setText(result.toString());
+    }
 }
 
