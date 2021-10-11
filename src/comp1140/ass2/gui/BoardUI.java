@@ -1,6 +1,7 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
+import javafx.animation.Transition;
 import javafx.scene.Group;
 
 import java.util.HashSet;
@@ -124,6 +125,7 @@ public class BoardUI extends Group {
             pieces[initialLoc.x][initialLoc.y].setDie(null);
 
             // Update the moved dice and those adjacent for when Contra battles happen
+            // TODO - make this more graceful and clear in the UI
             Location endLoc = step.getEndLoc();
             for (Location loc : endLoc.adjacentLocations())
                 pieces[loc.x][loc.y].setDie(delegate.getState().getBoard().getPieceAt(loc));
