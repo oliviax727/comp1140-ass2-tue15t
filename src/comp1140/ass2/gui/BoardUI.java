@@ -123,6 +123,8 @@ public class BoardUI extends Group {
             Location initialLoc = step.getStartLoc();
             pieces[initialLoc.x][initialLoc.y].setDie(null);
 
+            // TODO update adjacent dice for when Contra battles happen
+
             deselectAll(); // Reset all the board's contents
 
             // Update the GameScene, noting that the board has already been updated
