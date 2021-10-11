@@ -130,11 +130,16 @@ public class State {
      * Updates the game state after a move is made.
      *
      * @param move The move that is made.
-     * @author Andrew
+     * @author Andrew, modified by Zack
      */
     public void applyMove(Move move) {
-        for (int i = 0; i < move.getMoveLength(); i++)
-            this.applyStep(move.getStep(i));
+        if (move.isPass()) {
+            currentTurn = currentTurn.otherTurn();
+            locationOfDieInPlay = null;
+        } else {
+            for (int i = 0; i < move.getMoveLength(); i++)
+                this.applyStep(move.getStep(i));
+        }
     }
 
     /**

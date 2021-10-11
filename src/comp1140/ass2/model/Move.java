@@ -6,6 +6,7 @@ import java.util.List;
 
 public class Move {
     // List of steps comprising the move
+    // If this has no steps in it, that means that the Move is a pass move
     protected ArrayList<Step> steps;
 
     /**
@@ -62,6 +63,13 @@ public class Move {
         for (int i = 0; i < move.length() - 2; i += 2)
             if (!Step.isStepWellFormed(move.substring(i, i+4))) return false;
         return true;
+    }
+
+    /**
+     * @return true if the move represents a pass, false otherwise
+     */
+    public boolean isPass() {
+        return steps.size() == 0;
     }
 
     /**
