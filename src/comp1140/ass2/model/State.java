@@ -160,6 +160,10 @@ public class State {
      * @author Andrew
      */
     public Set<Step> getLegalSteps() {
+        // TODO make sure that the "END" step isn't legal if that's where they
+        //  started. We need to investigate if this is allowed since the Cublino
+        //  file says it is, but I can't find a corresponding comment in the
+        //  README.
         Set<Step> legalSteps = new HashSet<>();
 
         if (currentTurn == GAMEOVER) return legalSteps;
