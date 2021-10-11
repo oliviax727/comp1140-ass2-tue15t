@@ -13,7 +13,7 @@ public class DoneButton extends Button {
      * @param delegate the GameScene to call when the button is clicked
      */
     DoneButton(GameScene delegate) {
-        super("Done");
+        super();
         setLayoutX(780);
         setLayoutY(608);
         setDisable(true);

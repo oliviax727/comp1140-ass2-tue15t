@@ -64,6 +64,8 @@ public class GameScene extends Scene implements UIDelegate {
         // If a click is not consumed and reaches this point, deselect everything
         setOnMouseClicked(e -> boardUI.deselectAll());
 
+        doneButton.setText(isPur ? "Done" : "Pass");
+
         enactTurn();
     }
 
