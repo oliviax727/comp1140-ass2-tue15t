@@ -499,18 +499,35 @@ public class State {
      * This was changed to private because this information is stored in the
      * currentTurn field which should be accessed by getCurrentTurn.
      * This function is only to be used internally.
+     * DON'T MAKE THIS PUBLIC!
      * @return true if the game is over, false otherwise
      * @author Zack, modified by Andrew
      */
     private boolean isGameOver() {
 
+        if (currentTurn == null || currentTurn == GAMEOVER)
+            throw new IllegalStateException("Cannot determine if a game is over" +
+                            "when currentTurn is null or GAMEOVER");
+
         ArrayList<Die> whiteEndDice = board.getEndDiceFor(WHITE);
         ArrayList<Die> blackEndDice = board.getEndDiceFor(BLACK);
+
+        if (getLegalSteps().size() == 0) { // Check if the game is over by a draw
+            // This should be null because if the die was moved then an END
+            //  step would be valid.
+            assert locationOfDieInPlay == null;
+            // Determine if the other player would have any legal moves
+            currentTurn = currentTurn.otherTurn();
+            boolean gameStale = getLegalSteps().size() == 0;
+            currentTurn = currentTurn.otherTurn(); // Set the turn back
+            if (gameStale) return true;
+        }
 
         if (isPur)
             return whiteEndDice.size() == 7 || blackEndDice.size() == 7;
         else
             return whiteEndDice.size() > 0 || blackEndDice.size() > 0;
+
     }
 
     /**
@@ -528,7 +545,9 @@ public class State {
      * @author Zack, modified by Andrew
      */
     public Result getResult() {
-        assert getCurrentTurn() == GAMEOVER;
+        if (getCurrentTurn() != GAMEOVER)
+            throw new IllegalStateException("Cannot determine the result of" +
+                "a game if it is not over.");
 
         // Works for both Pur and Contra
         if (board.getScore(WHITE) > board.getScore(BLACK)) return Result.WHITE_WIN;
