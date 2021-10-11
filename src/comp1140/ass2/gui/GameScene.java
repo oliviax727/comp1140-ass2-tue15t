@@ -109,9 +109,10 @@ public class GameScene extends Scene implements UIDelegate {
     }
 
     /**
-     * Called when the user has selected the done button on the scene.
+     * Called when the user has selected the done button on the scene or when
+     * the UI automatically finishes a move for the user
      */
-    public void doneClicked() {
+    public void finishMove() {
         boardUI.setInteractive(false);
         state.applyStep(new Step());
         smallUpdate();

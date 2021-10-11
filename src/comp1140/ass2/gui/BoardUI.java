@@ -129,6 +129,11 @@ public class BoardUI extends Group {
             // The cast is safe because ViewerScene will never make the board interactive
             ((GameScene) delegate).smallUpdate();
 
+            // If there is only the END step left, apply it automatically
+            // The cast is safe because ViewerScene will never make the board interactive
+            if (delegate.getState().getLegalSteps().size() == 1)
+                ((GameScene) delegate).finishMove();
+
         } else { // They have picked a new die to move
 
             deselectAll(); // Deselect everything first
