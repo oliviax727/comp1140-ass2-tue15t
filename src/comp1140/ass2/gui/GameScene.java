@@ -1,13 +1,12 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.model.Agent;
-import comp1140.ass2.model.State;
-import comp1140.ass2.model.Step;
-import comp1140.ass2.model.Turn;
+import comp1140.ass2.model.*;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import java.util.ArrayList;
 
 /**
  * @author Zack and Andrew
@@ -93,12 +92,14 @@ public class GameScene extends Scene implements UIDelegate {
         if (state.getCurrentTurn() == Turn.GAMEOVER)
             throw new IllegalArgumentException("Cannot enact a turn; the game is over.");
 
-        // TODO handle case where there are no legal steps
-
         Agent agent = agentForTurn(state.getCurrentTurn());
         statusLabel.updateForAgent(agent);
 
         if (agent.getAi() == null) { // Human player
+            if (state.getLegalSteps().size() == 0) {
+                doneButton.setText("Pass");
+                doneButton.setDisable(false);
+            }
             boardUI.setInteractive(true);
         } else { // AI player
             throw new UnsupportedOperationException("GameScene does not yet support" +
@@ -114,11 +115,14 @@ public class GameScene extends Scene implements UIDelegate {
 
     /**
      * Called when the user has selected the done button on the scene or when
-     * the UI automatically finishes a move for the user
+     * the UI automatically finishes a move for the user. In this case, the
+     * user is either passing (if they haven't made a move yet) or finishing
+     * a move with the END step.
      */
     public void finishMove() {
         boardUI.setInteractive(false);
-        state.applyStep(new Step());
+        if (state.isFirstStep()) state.applyMove(Move.PASS);
+        else state.applyStep(new Step());
         smallUpdate();
         if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
         else {
@@ -142,6 +146,7 @@ public class GameScene extends Scene implements UIDelegate {
     public void smallUpdate() {
         stateText.update(state);
         doneButton.setDisable(!state.canEnd());
+        doneButton.setText(state.isPur ? "Done" : "Pass");
     }
 
     @Override

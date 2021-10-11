@@ -65,6 +65,8 @@ public class Move {
         return true;
     }
 
+    public static Move PASS = new Move(new Step[0]);
+
     /**
      * @return true if the move represents a pass, false otherwise
      */
