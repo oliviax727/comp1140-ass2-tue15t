@@ -88,6 +88,7 @@ public class Move {
      * @return whether the move is complete or not
      */
     public boolean isComplete() {
+        if (isPass()) return true;
         return steps.get(steps.size() - 1).getType().isEnd();
     }
 

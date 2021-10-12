@@ -26,23 +26,26 @@ public class RandomMoveAI extends AI {
     @Override
     public Move getMoveForState(State state) {
 
+        state = state.deepCopy();
         Move move = new Move();
         Random r = new Random();
 
         Set<Step> steps = state.getLegalSteps();
         if (steps.size() == 0) return Move.PASS;
 
-        while (!move.isComplete()) {
+        while (move.getMoveLength() == 0 || !move.isComplete()) {
             // While the move still isn't complete, keep adding random steps
             int stepNum = r.nextInt(steps.size());
             int i = 0;
             for (Step step : steps) {
                 if (i == stepNum) {
                     move.addStep(step);
+                    state.applyStep(step);
                     break;
                 }
                 i++;
             }
+            steps = state.getLegalSteps();
         }
         return move;
     }

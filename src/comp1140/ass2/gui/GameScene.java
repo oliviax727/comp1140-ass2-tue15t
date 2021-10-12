@@ -102,8 +102,16 @@ public class GameScene extends Scene implements UIDelegate {
             }
             boardUI.setInteractive(true);
         } else { // AI player
-            throw new UnsupportedOperationException("GameScene does not yet support" +
-                    " AI players.");
+            // TODO make this more graceful
+            state.applyMove(agent.getAi().getMoveForState(state));
+            update();
+            if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
+            else {
+                // TODO Make a better GameOver display, maybe include scores
+                //  and an option to exit (needs to be refactored to do this
+                //  in both places)
+                statusLabel.updateForResult(state.getResult());
+            }
         }
 
     }
@@ -127,7 +135,8 @@ public class GameScene extends Scene implements UIDelegate {
         if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
         else {
             // TODO Make a better GameOver display, maybe include scores
-            //  and an option to exit
+            //  and an option to exit (needs to be refactored to do this
+            //  in both places)
             statusLabel.updateForResult(state.getResult());
         }
     }

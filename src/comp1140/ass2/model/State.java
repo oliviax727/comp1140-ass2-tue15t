@@ -560,6 +560,15 @@ public class State {
     }
 
     /**
+     * TODO make this more efficient. It is currently just implemented the
+     * "easy" way of converting to a string and back again
+     * @return a cloned state
+     */
+    public State deepCopy() {
+        return new State(toEncoding());
+    }
+
+    /**
      * Returns a state as an placement string.
      *
      * @return a string that encodes the game state
