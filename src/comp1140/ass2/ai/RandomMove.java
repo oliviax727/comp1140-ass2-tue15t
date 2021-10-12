@@ -1,0 +1,49 @@
+package comp1140.ass2.ai;
+
+import comp1140.ass2.model.Move;
+import comp1140.ass2.model.State;
+import comp1140.ass2.model.Step;
+
+import java.util.Random;
+import java.util.Set;
+
+/**
+ * AI that returns a "random" move
+ * @author Zack
+ */
+public class RandomMove extends AI {
+
+    /**
+     * Picks a random element out of the set of steps available if there are
+     * steps available. Repeatedly do this until a move has been made.
+     *
+     * This is quite slow, O(n) actually. This AI is only basic and for testing
+     * though, so it shouldn't matter.
+     *
+     * @param state the state to get a move for
+     * @return a random move for a particular state
+     */
+    @Override
+    public Move getMoveForState(State state) {
+
+        Move move = new Move();
+        Random r = new Random();
+
+        Set<Step> steps = state.getLegalSteps();
+        if (steps.size() == 0) return Move.PASS;
+
+        while (!move.isComplete()) {
+            // While the move still isn't complete, keep adding random steps
+            int stepNum = r.nextInt(steps.size());
+            int i = 0;
+            for (Step step : steps) {
+                if (i == stepNum) {
+                    move.addStep(step);
+                    break;
+                }
+                i++;
+            }
+        }
+        return move;
+    }
+}

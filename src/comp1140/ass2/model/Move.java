@@ -51,6 +51,16 @@ public class Move {
     }
 
     /**
+     * Construct an empty move. Note that technically this is the same as
+     * Move.PASS, but semantically different. It also returns a new object
+     * each time, which is important if steps are going to be added.
+     * @author Zack
+     */
+    public Move() {
+        this(new Step[0]);
+    }
+
+    /**
      * Determines if a move string is well formed according to the readme. That
      * is, it is made up of a sequence of valid steps.
      * @param move the string to check
@@ -72,6 +82,13 @@ public class Move {
      */
     public boolean isPass() {
         return steps.size() == 0;
+    }
+
+    /**
+     * @return whether the move is complete or not
+     */
+    public boolean isComplete() {
+        return steps.get(steps.size() - 1).getType().isEnd();
     }
 
     /**
