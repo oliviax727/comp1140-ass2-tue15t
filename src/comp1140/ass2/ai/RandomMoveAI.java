@@ -11,7 +11,7 @@ import java.util.Set;
  * AI that returns a "random" move
  * @author Zack
  */
-public class RandomMove extends AI {
+public class RandomMoveAI extends AI {
 
     /**
      * Picks a random element out of the set of steps available if there are

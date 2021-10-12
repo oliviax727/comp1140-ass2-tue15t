@@ -1,7 +1,7 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.ai.AI;
-import comp1140.ass2.ai.RandomMove;
+import comp1140.ass2.ai.RandomMoveAI;
 import comp1140.ass2.model.Agent;
 import comp1140.ass2.model.Player;
 import javafx.application.Application;
@@ -87,7 +87,7 @@ public class Game extends Application {
     private AI createAIFromString(String str) {
         switch (str) {
             case "Human" -> { return null; }
-            case "Random Move AI" -> { return new RandomMove(); }
+            case "Random Move AI" -> { return new RandomMoveAI(); }
             default -> { throw new IllegalArgumentException("Did not recognise string as a valid AI player"); }
         }
     }
