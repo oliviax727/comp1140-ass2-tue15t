@@ -1,5 +1,7 @@
 package comp1140.ass2.gui;
 
+import comp1140.ass2.ai.AI;
+import comp1140.ass2.ai.RandomMove;
 import comp1140.ass2.model.Agent;
 import comp1140.ass2.model.Player;
 import javafx.application.Application;
@@ -30,8 +32,8 @@ public class Game extends Application {
 
     // Constant storing the available MoveMakers
     private final ArrayList<String> moveMakers = new ArrayList<>(Arrays.asList(
-            "Human 1",
-            "Human 2"
+            "Human",
+            "Random Move AI"
     ));
 
     // The application stage
@@ -70,13 +72,24 @@ public class Game extends Application {
      *                       the black player
      */
     public void madeMenuSelection(String whiteMoveMaker, String blackMoveMaker, boolean isPur) {
-        // TODO make this actually get the proper AI that the user has
-        //  selected. Right now it just implements a Human vs Human game.
         // TODO Have a better loading thing - it looks like the game stalls at the moment
-        Agent whiteAgent = new Agent(Player.WHITE, null);
-        Agent blackAgent = new Agent(Player.BLACK, null);
+        Agent whiteAgent = new Agent(Player.WHITE, createAIFromString(whiteMoveMaker));
+        Agent blackAgent = new Agent(Player.BLACK, createAIFromString(blackMoveMaker));
         GameScene scene = new GameScene(new Group(), whiteAgent, blackAgent, isPur);
         stage.setTitle("Cublino");
         stage.setScene(scene);
     }
+
+    /**
+     * @param str the user string to create an AI for
+     * @return a new AI object corresponding to that string
+     */
+    private AI createAIFromString(String str) {
+        switch (str) {
+            case "Human" -> { return null; }
+            case "Random Move AI" -> { return new RandomMove(); }
+            default -> { throw new IllegalArgumentException("Did not recognise string as a valid AI player"); }
+        }
+    }
+
 }
