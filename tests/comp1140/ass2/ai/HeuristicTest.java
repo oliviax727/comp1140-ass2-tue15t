@@ -154,32 +154,38 @@ public class HeuristicTest {
 
     @Test
     public void standardHeuristicTest() {
-        // W is the state in question
-        String[] testStates = new String[] { "PW", "Pw", "pw", "pW"};
+        // W is the die state in question, for heuristic purposes
+        String[] testStates = new String[] { "pw", "Pw", "PW", "pW"};
         StandardHeuristic heuristic = new StandardHeuristic();
 
-        int whiteDiff = 3 - 6; int blackDiff = 4 - 6; // Since the state is the same, the difference is constant
+        int whiteDiff = 3 - 6; int blackDiff = 4 - 6; // Since the die state is the same, the difference is constant
         for (int y = 0; y < 7; y++) {
-            int expectedSum = y - 3;
             Location l = new Location(1, y);
 
             for (int i = 0; i < 4; i++) {
+                int expectedSum = y - 3;
                 boolean isOp = i % 2 == 1;
-                expectedSum *= isOp? -1: 1;
 
-                if (y == 5 && i < 2) {
+                expectedSum *= (isOp? -1: 1) * (i < 2? -1: 1);
+
+                if (y == 5 && i >= 2) {
                     expectedSum = (isOp? (expectedSum+whiteDiff): (expectedSum*whiteDiff));
-                } else if (y == 1 && i >= 2) {
+                } else if (y == 1 && i < 2) {
                     expectedSum = (isOp? (expectedSum+blackDiff): (expectedSum*blackDiff));
-                } else if (y == 6 && i < 2) {
+                } else if (y == 6 && i >= 2) {
                     expectedSum *= 6;
-                } else if (y == 0 && i >= 2) {
+                    expectedSum += isOp? 0: 6;
+                } else if (y == 0 && i < 2) {
                     expectedSum *= 6;
+                    expectedSum += isOp? 0: 6;
                 }
 
                 UnprotectedState test = new UnprotectedState(testStates[i]+l.toEncoding());
 
-                assertEquals(expectedSum, heuristic.getHeuristic(test, i < 2? Player.WHITE: Player.BLACK));
+                assertEquals(
+                        expectedSum,
+                        heuristic.getHeuristic(test, (i == 1 || i == 2)? Player.WHITE: Player.BLACK)
+                );
             }
         }
     }
