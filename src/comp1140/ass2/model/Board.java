@@ -30,7 +30,7 @@ public class Board {
      * @param dice the dice to add to the board.
      * @author Zack
      */
-    Board(String dice) {
+    public Board(String dice) {
         assert dice.length() % 3 == 0;
         for (int i = 0; i < dice.length(); i += 3) {
             assert State.isDieWellFormed(dice.substring(i, i+3));

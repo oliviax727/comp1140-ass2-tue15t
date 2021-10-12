@@ -1,8 +1,6 @@
 package comp1140.ass2.ai;
 
-import comp1140.ass2.model.Player;
-import comp1140.ass2.model.Result;
-import comp1140.ass2.model.State;
+import comp1140.ass2.model.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
@@ -136,6 +134,53 @@ public class HeuristicTest {
             state = new State(game);
             assertEquals(10, heu.getHeuristic(state, Player.BLACK));
             assertEquals(10, heu.getHeuristic(state, Player.WHITE));
+        }
+    }
+
+    // A state with the validity protections removed - for heuristic testing
+    class UnprotectedState extends State {
+        private Board newBoard;
+
+        UnprotectedState(String encoding){
+            super("Pbc1sf1sg1qe2ca3gc3ud3Sa5Qc6Oa7Fb7Sc7We7Af7"); //Arbitrary Pur state
+            newBoard = new Board(encoding.substring(1));
+        }
+
+        @Override
+        public Board getBoard() {
+            return newBoard;
+        }
+    }
+
+    @Test
+    public void standardHeuristicTest() {
+        // W is the state in question
+        String[] testStates = new String[] { "PW", "Pw", "pw", "pW"};
+        StandardHeuristic heuristic = new StandardHeuristic();
+
+        int whiteDiff = 3 - 6; int blackDiff = 4 - 6; // Since the state is the same, the difference is constant
+        for (int y = 0; y < 7; y++) {
+            int expectedSum = y - 3;
+            Location l = new Location(1, y);
+
+            for (int i = 0; i < 4; i++) {
+                boolean isOp = i % 2 == 1;
+                expectedSum *= isOp? -1: 1;
+
+                if (y == 5 && i < 2) {
+                    expectedSum = (isOp? (expectedSum+whiteDiff): (expectedSum*whiteDiff));
+                } else if (y == 1 && i >= 2) {
+                    expectedSum = (isOp? (expectedSum+blackDiff): (expectedSum*blackDiff));
+                } else if (y == 6 && i < 2) {
+                    expectedSum *= 6;
+                } else if (y == 0 && i >= 2) {
+                    expectedSum *= 6;
+                }
+
+                UnprotectedState test = new UnprotectedState(testStates[i]+l.toEncoding());
+
+                assertEquals(expectedSum, heuristic.getHeuristic(test, i < 2? Player.WHITE: Player.BLACK));
+            }
         }
     }
 
