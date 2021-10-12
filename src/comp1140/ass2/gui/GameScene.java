@@ -126,6 +126,8 @@ public class GameScene extends Scene implements UIDelegate {
         smallUpdate();
         if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
         else {
+            // TODO Make a better GameOver display, maybe include scores
+            //  and an option to exit
             statusLabel.updateForResult(state.getResult());
         }
     }
