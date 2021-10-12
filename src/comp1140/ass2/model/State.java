@@ -101,6 +101,8 @@ public class State {
 
     /**
      * Determines if a battle is won (i.e. the attacker wins)
+     * TODO there is possibly a bug in here where a battle can happen on a
+     *  player's own dice.
      * @param attacker the location of the attacking die
      * @param defender the location of the defending die
      * @return true if the attacker wins, or false if the defneder wins or the battle is a draw
