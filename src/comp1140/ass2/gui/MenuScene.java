@@ -81,7 +81,7 @@ public class MenuScene extends Scene {
         confirmButton.setLayoutX(300);
         confirmButton.setLayoutY(300);
         confirmButton.setOnAction(actionEvent -> {
-            game.madeMenuSelection(wButton.getText(), wButton.getText(), modeButton.getText().equals("Pur"));
+            game.madeMenuSelection(wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur"));
         });
         root.getChildren().add(confirmButton);
 
