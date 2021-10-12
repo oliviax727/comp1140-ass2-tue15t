@@ -1,6 +1,11 @@
 package comp1140.ass2.ai;
 
+import comp1140.ass2.model.Move;
+import comp1140.ass2.model.State;
+
 public abstract class AI {
+
+    public abstract Move getMoveForState(State state);
 
     /*
 
@@ -13,10 +18,9 @@ public abstract class AI {
       As such, this class is only abstract.
 
       For an AI to be able to successfully make a move, it needs to implement
-      a function that will be called by the GameScene.
-
-      Since this class is abstract, it doesn't need to implement the method
-      itself.
+      a function that will be called by the GameScene. Since this class is
+      abstract, it doesn't need to implement the method itself. This is the
+      getMoveForState method above.
      */
 
 }
