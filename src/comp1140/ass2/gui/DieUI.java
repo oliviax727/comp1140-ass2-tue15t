@@ -37,6 +37,7 @@ public class DieUI extends Group {
     // Whether the die is currently selected
     private boolean isSelected = false;
     // If the die is a potential step, this stores the corresponding step
+    // TODO @Zack fix the bug to do with this sometimes staying
     private Step potentialStep = null;
     // Whether or not the die should respond to CLICKS (if this is false, it
     // will still respond to hovering) If you don't want that, make sure no
@@ -206,8 +207,6 @@ public class DieUI extends Group {
      * Note that if isViewClassic is false, then the numbers need to be drawn
      * onto the die face elsewhere. This just returns a blank background.
      *
-     * TODO make this return an Image instead
-     *
      * @param die the die to draw
      * @param isViewClassic true if the view should be classic, false otherwise
      * @return Asset URL from the colour, top digit, and orientation type
@@ -273,12 +272,14 @@ public class DieUI extends Group {
      * synchronise transitions.
      *
      * @param die the die to display
+     * @param callback code to run when the transition is done
      * @return the transition object
      */
-    public Transition setDie(Die die) {
+    public Transition setDie(Die die, Runnable callback) {
         if (!isAnimated) {
             this.die = die;
             update();
+            callback.run();
             return null;
         } else {
 
@@ -290,15 +291,16 @@ public class DieUI extends Group {
             // For fade out, the update happens after, for a fade in, the update
             //  happens before
             Transition t;
+            this.die = die;
             if (die == null) {
                 t = handler.animateOut(false);
                 t.setOnFinished(e -> {
-                    this.die = null;
                     update();
+                    callback.run();
                 });
             } else {
                 t = handler.animateIn(false);
-                this.die = die;
+                t.setOnFinished(e -> { callback.run(); });
                 update();
             }
             handler.transitionInProgress = t;
@@ -306,6 +308,15 @@ public class DieUI extends Group {
             return t;
 
         }
+    }
+
+    /**
+     * Wrapper around setDie that doesn't do anything afterwards (see above)
+     * @param die the die to display
+     * @return the transition object
+     */
+    public Transition setDie(Die die) {
+        return setDie(die, () -> {});
     }
 
     /**

@@ -91,6 +91,7 @@ public class MenuScene extends Scene {
         viewerButton.setOnAction(actionEvent -> {
             // TODO @Andrew maybe you can figure out how to make sure this
             //  doesn't look like it's stuck for a few seconds.
+            // TODO @Zack make sure this doesn't let the user select an AI for contra
             game.launchViewer();
         });
         root.getChildren().add(viewerButton);

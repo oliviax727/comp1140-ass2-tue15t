@@ -213,9 +213,58 @@ public class BoardUI extends Group {
         }
     }
 
+    /**
+     * @param isClassic true if the dice should be classic, false otherwise
+     */
     public void setIsClassic(boolean isClassic) {
         for (int x = 0; x < 7; x++)
             for (int y = 0; y < 7; y++)
                 pieces[x][y].setIsViewClassic(isClassic);
     }
+
+    /**
+     * Animate the action of a move on the board by updating the pieces at
+     * the location of each step in the move sequentially.
+     * @param move the move to play
+     * @param callback a function to call after the move is done
+     */
+    public void playMove(Move move, Runnable callback) {
+        if (!delegate.getState().isPur)
+            throw new UnsupportedOperationException("playMove does not work for the contra game type");
+
+        if (move.isPass()) {
+            callback.run();
+            return;
+        }
+
+        playMoveFromStep(move, callback, 0,
+                delegate.getState().getBoard().getPieceAt(move.endLoc()));
+    }
+
+    /**
+     * Play the move from a given step number as described in the function above.
+     * If the step is an END step, this will simply call the callback.
+     * @param move the move to play
+     * @param callback the callback to call after the move is done
+     * @param stepNum the step number to play the move from
+     * @param die the die to animate in after each step
+     */
+    private void playMoveFromStep(Move move, Runnable callback, int stepNum, Die die) {
+
+        Step step = move.getStep(stepNum);
+
+        if (step.getType().isEnd()) {
+            callback.run();
+            return;
+        }
+
+        Location start = step.getStartLoc();
+        Location end = step.getEndLoc();
+        System.out.println("Starting a step animation");
+        pieces[end.x][end.y].setDie(die);
+        pieces[start.x][start.y].setDie(null,
+                () -> { playMoveFromStep(move, callback, stepNum + 1, die); });
+
+    }
+
 }
