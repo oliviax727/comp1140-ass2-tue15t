@@ -1,5 +1,6 @@
 package comp1140.ass2.gui;
 
+import comp1140.ass2.ai.ABPAI;
 import comp1140.ass2.ai.AI;
 import comp1140.ass2.ai.RandomMoveAI;
 import comp1140.ass2.model.Agent;
@@ -33,7 +34,8 @@ public class Game extends Application {
     // Constant storing the available MoveMakers
     private final ArrayList<String> moveMakers = new ArrayList<>(Arrays.asList(
             "Human",
-            "Random Move AI"
+            "Random Move AI",
+            "ABPAI"
     ));
 
     // The application stage
@@ -88,6 +90,7 @@ public class Game extends Application {
         switch (str) {
             case "Human" -> { return null; }
             case "Random Move AI" -> { return new RandomMoveAI(); }
+            case "ABPAI" -> { return new ABPAI(); }
             default -> { throw new IllegalArgumentException("Did not recognise string as a valid AI player"); }
         }
     }
