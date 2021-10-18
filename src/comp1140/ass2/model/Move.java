@@ -2,6 +2,7 @@ package comp1140.ass2.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class Move {
@@ -133,6 +134,10 @@ public class Move {
      */
     public void addStep(Step step) {
         steps.add(step);
+    }
+
+    public void reverseSteps() {
+        Collections.reverse(steps);
     }
 
     /**
