@@ -39,9 +39,11 @@ collaboration:
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
 code:
-  - comment:
-    url:
-    licence:
+  - comment: Alpha-Beta Pruning Algorithim (Psuedocode). Had to be Reverse-Engineered into Java and manipulated to fit
+    cublino move/step structre.
+    Artificial Intelligence - A Modern Approach, 4th US ed. Figure 5.7, Psuedocode Appendix, page 12.
+    url: http://aima.cs.berkeley.edu/algorithms.pdf
+    licence: MIT Liscence >-
 
 # Use this to list any assets (artwork, sound, etc) that you used.
 # Provide a comment explaining your use of that asset and the URL

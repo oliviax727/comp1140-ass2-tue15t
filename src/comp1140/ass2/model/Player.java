@@ -12,7 +12,7 @@ public enum Player {
      * @return the other player that isn't the one calling
      * @author Olivia
      */
-    Player otherPlayer() { return (this == BLACK) ? WHITE : BLACK; }
+    public Player otherPlayer() { return (this == BLACK) ? WHITE : BLACK; }
 
     /**
      * @param turn The given turn
