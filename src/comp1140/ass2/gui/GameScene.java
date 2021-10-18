@@ -1,6 +1,7 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
+import javafx.application.Platform;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
@@ -102,17 +103,18 @@ public class GameScene extends Scene implements UIDelegate {
             }
             boardUI.setInteractive(true);
         } else { // AI player
-            Move move = agent.getAi().getMoveForState(state);
-            state.applyMove(move);
-            boardUI.playMove(move, () -> {
-                if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
-                else {
-                    // TODO Make a better GameOver display, maybe include scores
-                    //  and an option to exit (needs to be refactored to do this
-                    //  in both places)
-                    statusLabel.updateForResult(state.getResult());
-                }
-            });
+            new Thread(() -> agent.getAi().getMoveForState(state, (Move move) -> {
+                state.applyMove(move);
+                Platform.runLater(() -> boardUI.playMove(move, () -> {
+                    if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
+                    else {
+                        // TODO Make a better GameOver display, maybe include scores
+                        //  and an option to exit (needs to be refactored to do this
+                        //  in both places)
+                        statusLabel.updateForResult(state.getResult());
+                    }
+                }));
+            })).start();
         }
 
     }

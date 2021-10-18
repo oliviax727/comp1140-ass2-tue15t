@@ -3,6 +3,8 @@ package comp1140.ass2.ai;
 import comp1140.ass2.model.*;
 import javafx.util.Pair;
 
+import java.util.function.Consumer;
+
 public class ABPAI extends AI {
     /**
      * Modified Alpha-Beta Pruning Algorithm (AI) Class
@@ -37,7 +39,7 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
      * Runs an APB algorithim with variations, as multiple steps can occur in a move.
      */
     @Override
-    public Move getMoveForState(State state) {
+    public void getMoveForState(State state, Consumer<Move> callback) {
         //TODO (Olivia) Add a timekeeping/tree depth system similar to in COMP1130 Assignment 3
         state = state.deepCopy();
 
@@ -48,7 +50,7 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
 
         formedMove.reverseSteps(); // The move is formed in reverse order, so we must reverse it first
         if (!formedMove.isComplete()) { formedMove.addStep(new Step()); }
-        return formedMove;
+        callback.accept(formedMove);
     }
 
     /**

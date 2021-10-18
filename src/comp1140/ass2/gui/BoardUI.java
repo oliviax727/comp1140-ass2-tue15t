@@ -6,6 +6,7 @@ import javafx.scene.Group;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Group for the dice on the board. However, this does not render the 'board' itself,
@@ -262,8 +263,11 @@ public class BoardUI extends Group {
         Location end = step.getEndLoc();
         System.out.println("Starting a step animation");
         pieces[end.x][end.y].setDie(die);
-        pieces[start.x][start.y].setDie(null,
-                () -> { playMoveFromStep(move, callback, stepNum + 1, die); });
+        pieces[start.x][start.y].setDie(null, () -> {
+            try { TimeUnit.SECONDS.sleep((long) 0.2); }
+            catch (InterruptedException e) { e.printStackTrace(); }
+            playMoveFromStep(move, callback, stepNum + 1, die);
+        });
 
     }
 
