@@ -26,7 +26,7 @@ public class RandomMoveAI extends AI {
      * @return a random move for a particular state
      */
     @Override
-    public void getMoveForState(State state, Consumer<Move> callback) {
+    public Move getMoveForState(State state) {
 
         // Add a delay so that this AI is more natural
         try {
@@ -40,7 +40,7 @@ public class RandomMoveAI extends AI {
         Random r = new Random();
 
         Set<Step> steps = state.getLegalSteps();
-        if (steps.size() == 0) callback.accept(Move.PASS);
+        if (steps.size() == 0) return move;
 
         while (move.getMoveLength() == 0 || !move.isComplete()) {
             // While the move still isn't complete, keep adding random steps
@@ -56,6 +56,6 @@ public class RandomMoveAI extends AI {
             }
             steps = state.getLegalSteps();
         }
-        callback.accept(move);
+        return move;
     }
 }

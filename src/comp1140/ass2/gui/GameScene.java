@@ -103,7 +103,9 @@ public class GameScene extends Scene implements UIDelegate {
             }
             boardUI.setInteractive(true);
         } else { // AI player
-            new Thread(() -> agent.getAi().getMoveForState(state, (Move move) -> {
+            new Thread(() -> {
+                System.out.println("Test");
+                Move move = agent.getAi().getMoveForState(state);
                 state.applyMove(move);
                 Platform.runLater(() -> boardUI.playMove(move, () -> {
                     if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
@@ -114,7 +116,7 @@ public class GameScene extends Scene implements UIDelegate {
                         statusLabel.updateForResult(state.getResult());
                     }
                 }));
-            })).start();
+            }).start();
         }
 
     }

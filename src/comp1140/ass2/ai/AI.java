@@ -10,9 +10,8 @@ public abstract class AI {
     /**
      * Get a move for a particular state
      * @param state the state to get a move for
-     * @param callback the function to call when the move has been found.
      */
-    public abstract void getMoveForState(State state, Consumer<Move> callback);
+    public abstract Move getMoveForState(State state);
 
     /*
 

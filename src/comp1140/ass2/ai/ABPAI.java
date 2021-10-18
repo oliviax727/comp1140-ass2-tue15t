@@ -39,7 +39,7 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
      * Runs an APB algorithim with variations, as multiple steps can occur in a move.
      */
     @Override
-    public void getMoveForState(State state, Consumer<Move> callback) {
+    public Move getMoveForState(State state) {
         //TODO (Olivia) Add a timekeeping/tree depth system similar to in COMP1130 Assignment 3
         state = state.deepCopy();
 
@@ -50,7 +50,7 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
 
         formedMove.reverseSteps(); // The move is formed in reverse order, so we must reverse it first
         if (!formedMove.isComplete()) { formedMove.addStep(new Step()); }
-        callback.accept(formedMove);
+        return formedMove;
     }
 
     /**
