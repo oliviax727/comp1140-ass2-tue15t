@@ -4,10 +4,14 @@ import comp1140.ass2.model.*;
 import javafx.util.Pair;
 
 public class ABPAI extends AI {
-
-    // THE ALGORITHIM IS INCOMPLETE - I NEED TO ACCOUNT FOR MULTI-STEP MOVES
+    /**
+     * Modified Alpha-Beta Pruning Algorithm (AI) Class
+     *
+     * @author Olivia
+     */
 
     StandardHeuristic heuristic = new StandardHeuristic();
+    Move formedMove = new Move();
 
 /*
 (Original Psuedocode - Remove when complete)
@@ -34,14 +38,32 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
      */
     @Override
     public Move getMoveForState(State state) {
+        //TODO (Olivia) Add a timekeeping/tree depth system similar to in COMP1130 Assignment 3
         state = state.deepCopy();
-        Move move = new Move();
-        // Run the maximising algorithim initialisation here
-        return move;
+
+        // The n-value here will be changed to vary. This function will be repeatedly called until a timeout is reached.
+        maxPrune(state, - Heuristic.infinity,
+                Heuristic.infinity, Player.toPlayer(state.getCurrentTurn()),
+                5, true);
+
+        formedMove.reverseSteps(); // The move is formed in reverse order, so we must reverse it first
+        if (!formedMove.isComplete()) { formedMove.addStep(new Step()); }
+        return formedMove;
     }
 
-    // Maximising Player is current Player
-    private Pair<Integer, Step> maxPrune(State state, int alpha, int beta, Player maxPlayer, int n) {
+    /**
+     * Performs the maximising section of the ABP-Algorithim, this function will be recusively called until a complete
+     * ideal move by the maximising player is formed.
+     *
+     * @param state the current game state
+     * @param alpha the alpha value in the pruning process
+     * @param beta the beta value in the pruning process
+     * @param maxPlayer the maximising player
+     * @param n the maximum depth of the tree allowed from the top level
+     * @param isTop whether or not the function is at the first move in the tree
+     * @return a pair containing the value of the child node, and it's designated best step
+     */
+    private Pair<Integer, Step> maxPrune(State state, int alpha, int beta, Player maxPlayer, int n, boolean isTop) {
         if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
             return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Step());
         }
@@ -51,7 +73,10 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
 
         for (Step s: state.getLegalSteps()) {
             State newState = state.deepCopy(); newState.applyStep(s);
-            Pair<Integer, Step> out = minPrune(newState, alpha, beta, maxPlayer, n-1);
+            Pair<Integer, Step> out =
+                    s.getType().isEnd()?
+                            minPrune(newState, alpha, beta, maxPlayer, n-1):
+                            maxPrune(newState, alpha, beta, maxPlayer, n, true);
             Step stp = out.getValue();
             int v = out.getKey();
             if (v > value) {
@@ -59,9 +84,14 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
                 step = stp;
                 alpha = Math.max(alpha, value);
             }
-            if (value >= beta) { return new Pair<>(value, step); }
+            if (value >= beta) {
+                if (isTop) formedMove.addStep(step);
+                return new Pair<>(value, step);
+            }
         }
 
+        // If a step is found by the function, and it is in a top state, it is added to the global move variable
+        if (isTop) formedMove.addStep(step);
         return new Pair<>(value, step);
     }
 
@@ -80,10 +110,21 @@ function MIN-VALUE(game, state,α, β) returns a (utility, move) pair
         return v, move
  */
 
-    // Minimising Player is opponent
+    /**
+     * Performs the minimising section of the ABP-Algorithim, this function will be recusively called until a complete
+     * ideal move by the minimising player is formed.
+     *
+     * @param state the current game state
+     * @param alpha the alpha value in the pruning process
+     * @param beta the beta value in the pruning process
+     * @param maxPlayer the maximising player
+     * @param n the maximum depth of the tree allowed from the top level
+     * @return a pair containing the value of the child node, and it's designated best step
+     */
     private Pair<Integer, Step> minPrune(State state, int alpha, int beta, Player maxPlayer, int n) {
         if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
-            return new Pair<>(heuristic.getHeuristic(state, maxPlayer.otherPlayer()), new Step());
+            // Pretty sure the .otherPlayer() method is not needed, this note is here for testing reminder
+            return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Step());
         }
 
         int value = Heuristic.infinity;
@@ -91,7 +132,10 @@ function MIN-VALUE(game, state,α, β) returns a (utility, move) pair
 
         for (Step s: state.getLegalSteps()) {
             State newState = state.deepCopy(); newState.applyStep(s);
-            Pair<Integer, Step> out = maxPrune(newState, alpha, beta, maxPlayer, n-1);
+            Pair<Integer, Step> out =
+                    s.getType().isEnd()?
+                            maxPrune(newState, alpha, beta, maxPlayer, n-1, false):
+                            minPrune(newState, alpha, beta, maxPlayer, n);
             Step stp = out.getValue();
             int v = out.getKey();
             if (v < value) {
