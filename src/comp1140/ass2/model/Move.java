@@ -136,6 +136,11 @@ public class Move {
         steps.add(step);
     }
 
+    /**
+     * Reverses the list of moves
+     *
+     * @author Olivia
+     */
     public void reverseSteps() {
         Collections.reverse(steps);
     }
