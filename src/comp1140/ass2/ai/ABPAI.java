@@ -3,9 +3,6 @@ package comp1140.ass2.ai;
 import comp1140.ass2.model.*;
 import javafx.util.Pair;
 import java.lang.*;
-import org.junit.jupiter.api.Timeout;
-
-import java.util.Date;
 
 public class ABPAI extends TimedAI {
     /**
@@ -30,8 +27,7 @@ function ALPHA-BETA-SEARCH(game, state) returns an action
     }
 
     /**
-     * Performs the maximising section of the ABP-Algorithim, this function will be recusively called until a complete
-     * ideal move by the maximising player is formed.
+     * Performs the maximising section of the ABP-Algorithim.
      *
      * @param state the current game state
      * @param alpha the alpha value in the pruning process
@@ -94,8 +90,7 @@ function MIN-VALUE(game, state,α, β) returns a (utility, move) pair
  */
 
     /**
-     * Performs the minimising section of the ABP-Algorithim, this function will be recusively called until a complete
-     * ideal move by the minimising player is formed.
+     * Performs the minimising section of the ABP-Algorithim.
      *
      * @param state the current game state
      * @param alpha the alpha value in the pruning process
