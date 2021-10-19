@@ -49,7 +49,6 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
         return v, move
  */
     private Pair<Integer, Move> maxPrune(State state, int alpha, int beta, Player maxPlayer, int n) {
-        System.out.println(n);
         if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
             return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Move());
         }
@@ -100,7 +99,6 @@ function MIN-VALUE(game, state,α, β) returns a (utility, move) pair
      * @return a pair containing the value of the child node, and it's designated best move
      */
     private Pair<Integer, Move> minPrune(State state, int alpha, int beta, Player maxPlayer, int n) {
-        System.out.println(n);
         if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
             return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Move());
         }
