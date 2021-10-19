@@ -114,6 +114,8 @@ public class State {
     private boolean getBattleOutcome(Location attacker, Location defender) {
         if (!attacker.adjacentLocations().contains(defender))
             throw new IllegalArgumentException("Cannot calculate a battle when two dice aren't adjacent");
+        if (board.getPieceAt(attacker).owner == board.getPieceAt(defender).owner)
+            throw new IllegalArgumentException("Cannot initiate a battle between two dice of the same colour.");
         return scoreAgainst(defender) > scoreAgainst(attacker);
     }
 
