@@ -20,7 +20,7 @@ public class State {
 
     // Before the first step, this is null. Otherwise, it is the location of the dice being used.
     private Location locationOfDieInPlay = null;
-    private Set<Location> visitedLocations = new HashSet<>();
+    private final Set<Location> visitedLocations = new HashSet<>();
 
     /**
      * Constructor for a new game. This sets the starting player as white,
@@ -164,6 +164,12 @@ public class State {
      * @return a set of all possible legal moves
      */
     public Set<Move> getLegalMoves() {
+        Set<Move> moves = getLegalMovesReversed();
+        for (Move move : moves) move.reverseSteps();
+        return moves;
+    }
+
+    private Set<Move> getLegalMovesReversed() {
 
         HashSet<Move> moves = new HashSet<Move>();
 
@@ -182,15 +188,13 @@ public class State {
             } else {
                 State newState = this.deepCopy();
                 newState.applyStep(step);
-                Set<Move> suffixes = newState.getLegalMoves();
+                Set<Move> suffixes = newState.getLegalMovesReversed();
                 for (Move suffix : suffixes) {
                     suffix.addStep(step);
                     moves.add(suffix);
                 }
             }
         }
-
-        for (Move move : moves) move.reverseSteps();
         return moves;
     }
 

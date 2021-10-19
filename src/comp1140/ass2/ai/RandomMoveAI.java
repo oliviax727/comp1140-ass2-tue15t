@@ -36,26 +36,16 @@ public class RandomMoveAI extends AI {
         }
 
         state = state.deepCopy();
-        Move move = new Move();
         Random r = new Random();
+        Set<Move> moves = state.getLegalMoves();
 
-        Set<Step> steps = state.getLegalSteps();
-        if (steps.size() == 0) return move;
-
-        while (move.getMoveLength() == 0 || !move.isComplete()) {
-            // While the move still isn't complete, keep adding random steps
-            int stepNum = r.nextInt(steps.size());
-            int i = 0;
-            for (Step step : steps) {
-                if (i == stepNum) {
-                    move.addStep(step);
-                    state.applyStep(step);
-                    break;
-                }
-                i++;
-            }
-            steps = state.getLegalSteps();
+        int moveNum = r.nextInt(moves.size());
+        int i = 0;
+        for (Move move : moves) {
+            if (i == moveNum) return move;
+            i++;
         }
-        return move;
+        // Shouldn't ever get here because the moveNum should be in the right range
+        throw new RuntimeException("Internal error in getMoveForState occurred.");
     }
 }
