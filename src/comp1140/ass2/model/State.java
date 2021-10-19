@@ -21,7 +21,7 @@ public class State {
     // Before the first step, this is null. Otherwise, it is the location of the dice being used.
     private Location locationOfDieInPlay = null;
     private final Set<Location> visitedLocations = new HashSet<>();
-
+    private boolean battleOccured = false;
     /**
      * Constructor for a new game. This sets the starting player as white,
      * which has been confirmed in Piazza post @1051.
@@ -83,6 +83,7 @@ public class State {
         if (step.getType().isEnd()) {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
+            battleOccured = false;
             visitedLocations.clear();
             if (isGameOver()) {
                 endTurn = currentTurn;
@@ -98,6 +99,7 @@ public class State {
             for (Location adjLoc : step.getEndLoc().adjacentLocations()) {
                 if (board.getPieceAt(adjLoc) == null) continue;
                 if (board.getPieceAt(adjLoc).owner == Player.toPlayer(currentTurn)) continue;
+                battleOccured = true;
                 if (getBattleOutcome(step.getEndLoc(), adjLoc)) locationsToRemove.add(adjLoc);
                 if (getBattleOutcome(adjLoc, step.getEndLoc())) locationsToRemove.add(step.getEndLoc());
             }
@@ -152,6 +154,7 @@ public class State {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
             visitedLocations.clear();
+            battleOccured = false;
         } else {
             for (int i = 0; i < move.getMoveLength(); i++)
                 this.applyStep(move.getStep(i));
@@ -651,4 +654,7 @@ public class State {
                 + ", and scores: WHITE - " + board.getScore(WHITE) + "; BLACK - " + board.getScore(BLACK) + ";";
     }
 
+    public boolean battleOccured() {
+        return battleOccured;
+    }
 }

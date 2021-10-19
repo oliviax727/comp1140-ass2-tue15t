@@ -2,6 +2,7 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
 import javafx.animation.Transition;
+import javafx.application.Platform;
 import javafx.scene.Group;
 
 import java.util.HashSet;
@@ -130,11 +131,17 @@ public class BoardUI extends Group {
             deselectAll(); // Reset all the board's contents
 
             // Update the adjacent and moved dice for when Contra battles happen
-            if (!state.isPur) {
-                for (Location loc : endLoc.adjacentLocations())
-                    pieces[loc.x][loc.y].setDie(delegate.getState().getBoard().getPieceAt(loc));
-                pieces[endLoc.x][endLoc.y].setDie(delegate.getState().getBoard().getPieceAt(endLoc));
-                ((GameScene) delegate).finishMove();
+            if (state.battleOccured()) {
+                new Thread(() -> {
+                    try { TimeUnit.SECONDS.sleep(1); }
+                    catch (InterruptedException e) { e.printStackTrace(); }
+                    Platform.runLater(() -> {
+                        for (Location loc : endLoc.adjacentLocations())
+                            pieces[loc.x][loc.y].setDie(delegate.getState().getBoard().getPieceAt(loc));
+                        pieces[endLoc.x][endLoc.y].setDie(delegate.getState().getBoard().getPieceAt(endLoc));
+                        ((GameScene) delegate).finishMove();
+                    });
+                }).start();
             } else {
                 // Update the GameScene, noting that the board has already been updated
                 // The cast is safe because ViewerScene will never make the board interactive
