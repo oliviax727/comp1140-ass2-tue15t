@@ -23,29 +23,10 @@ function ALPHA-BETA-SEARCH(game, state) returns an action
     return move
 
 */
+
     @Override
-    public Move getMoveForState(State state) {
-        int counter = 1;
-        long start = System.currentTimeMillis();
-        Move formedMove = new Move();
-        state = state.deepCopy();
-
-        // This function will be repeatedly called with an improved value until a timeout is reached,
-        // or a stack overflow error occurs. Each loop, the pruned tree depth is increased
-        while (System.currentTimeMillis() - start < timeout) {
-            try {
-                formedMove = maxPrune(state, -Heuristic.infinity,
-                        Heuristic.infinity, Player.toPlayer(state.getCurrentTurn()),
-                        counter).getValue();
-
-            } catch (StackOverflowError error) {
-                break;
-            } finally {
-                counter++;
-            }
-        }
-
-        return formedMove;
+    protected Move runAI(State state, int n) {
+        return maxPrune(state, -Heuristic.infinity, Heuristic.infinity, Player.toPlayer(state.getCurrentTurn()), n).getValue();
     }
 
     /**
