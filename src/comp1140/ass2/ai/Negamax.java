@@ -38,4 +38,9 @@ public class Negamax extends TimedAI {
         return new Pair<>(value, move);
     }
 
+    public static void main(String[] args) {
+        Negamax ai = new Negamax();
+        State state = new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7");
+        System.out.println(ai.getMoveForState(state));
+    }
 }
