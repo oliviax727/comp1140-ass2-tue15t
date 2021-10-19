@@ -6,6 +6,8 @@ import comp1140.ass2.model.Step;
 
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 /**
  * AI that returns a "random" move
@@ -26,12 +28,19 @@ public class RandomMoveAI extends AI {
     @Override
     public Move getMoveForState(State state) {
 
+        // Add a delay so that this AI is more natural
+        try {
+            TimeUnit.SECONDS.sleep(1);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         state = state.deepCopy();
         Move move = new Move();
         Random r = new Random();
 
         Set<Step> steps = state.getLegalSteps();
-        if (steps.size() == 0) return Move.PASS;
+        if (steps.size() == 0) return move;
 
         while (move.getMoveLength() == 0 || !move.isComplete()) {
             // While the move still isn't complete, keep adding random steps

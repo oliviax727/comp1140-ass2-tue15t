@@ -3,6 +3,8 @@ package comp1140.ass2.ai;
 import comp1140.ass2.model.*;
 import javafx.util.Pair;
 
+import java.util.function.Consumer;
+
 public class ABPAI extends AI {
     /**
      * Modified Alpha-Beta Pruning Algorithm (AI) Class
