@@ -621,7 +621,7 @@ public class State {
 
     /**
      * TODO make this more efficient. It is currently just implemented the
-     * "easy" way of converting to a string and back again
+     *  "easy" way of converting to a string and back again
      * @return a cloned state
      */
     public State deepCopy() {
