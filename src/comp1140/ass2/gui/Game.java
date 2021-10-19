@@ -2,6 +2,7 @@ package comp1140.ass2.gui;
 
 import comp1140.ass2.ai.ABPAI;
 import comp1140.ass2.ai.AI;
+import comp1140.ass2.ai.Negamax;
 import comp1140.ass2.ai.RandomMoveAI;
 import comp1140.ass2.model.Agent;
 import comp1140.ass2.model.Player;
@@ -35,7 +36,8 @@ public class Game extends Application {
     private final ArrayList<String> moveMakers = new ArrayList<>(Arrays.asList(
             "Human",
             "Random Move AI",
-            "ABPAI"
+            "ABPAI",
+            "Negamax"
     ));
 
     // The application stage
@@ -91,6 +93,7 @@ public class Game extends Application {
             case "Human" -> { return null; }
             case "Random Move AI" -> { return new RandomMoveAI(); }
             case "ABPAI" -> { return new ABPAI(); }
+            case "Negamax" -> { return new Negamax(); }
             default -> { throw new IllegalArgumentException("Did not recognise string as a valid AI player"); }
         }
     }
