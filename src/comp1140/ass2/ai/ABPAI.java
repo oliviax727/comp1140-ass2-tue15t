@@ -2,6 +2,7 @@ package comp1140.ass2.ai;
 
 import comp1140.ass2.model.*;
 import javafx.util.Pair;
+import java.lang.*;
 import org.junit.jupiter.api.Timeout;
 
 import java.util.Date;
@@ -14,7 +15,7 @@ public class ABPAI extends AI {
      */
 
     StandardHeuristic heuristic = new StandardHeuristic();
-    final int timeout = 5000;
+    final int timeout = 2000;
 
 /*
 (Original Psuedocode - Remove when complete)
@@ -30,15 +31,14 @@ function ALPHA-BETA-SEARCH(game, state) returns an action
      */
     @Override
     public Move getMoveForState(State state) {
-        Date timer = new Date();
         int counter = 1;
-        long start = timer.getTime();
+        long start = System.currentTimeMillis();
         Move formedMove = new Move();
         state = state.deepCopy();
 
         // This function will be repeatedly called with an improved value until a timeout is reached,
         // or a stack overflow error occurs. Each loop, the pruned tree depth is increased
-        while (timer.getTime() - start < timeout) {
+        while (System.currentTimeMillis() - start < timeout) {
             try {
                 formedMove = maxPrune(state, -Heuristic.infinity,
                         Heuristic.infinity, Player.toPlayer(state.getCurrentTurn()),
