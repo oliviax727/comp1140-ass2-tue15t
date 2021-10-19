@@ -20,6 +20,7 @@ public class State {
 
     // Before the first step, this is null. Otherwise, it is the location of the dice being used.
     private Location locationOfDieInPlay = null;
+    private Set<Location> visitedLocations = new HashSet<>();
 
     /**
      * Constructor for a new game. This sets the starting player as white,
@@ -82,11 +83,13 @@ public class State {
         if (step.getType().isEnd()) {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
+            visitedLocations.clear();
             if (isGameOver()) {
                 endTurn = currentTurn;
                 currentTurn = GAMEOVER;
             }
         } else {
+            visitedLocations.add(step.getStartLoc());
             board.makeStep(step);
             locationOfDieInPlay = step.getEndLoc();
         }
@@ -147,6 +150,7 @@ public class State {
         if (move.isPass()) {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
+            visitedLocations.clear();
         } else {
             for (int i = 0; i < move.getMoveLength(); i++)
                 this.applyStep(move.getStep(i));
@@ -282,6 +286,7 @@ public class State {
      * For a tipping or jumping step to be legal, in this method we check
      *  1. The end location is on the board.
      *  2. The end location must be unoccupied
+     *      a. (later added by Zack) and not previously visited
      *  3. For a jump step, the 'middle' location must be occupied.
      *
      * @param legalSteps Set of legal steps in which the new steps are added.
@@ -298,6 +303,9 @@ public class State {
 
                 // Condition #2: Check end location is unoccupied
                 if (board.getPieceAt(step.getEndLoc()) != null) continue;
+
+                // Condition #2a: Check end location hasn't been visited
+                if (visitedLocations.contains(step.getEndLoc())) continue;
 
                 // Condition #3: Check middle location is occupied for Jump
                 if (stepType.isJump() && board.getPieceAt(step.getMidLoc()) == null) continue;
