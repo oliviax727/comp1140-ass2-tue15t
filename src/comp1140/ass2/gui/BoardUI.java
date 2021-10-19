@@ -261,7 +261,6 @@ public class BoardUI extends Group {
 
         Location start = step.getStartLoc();
         Location end = step.getEndLoc();
-        System.out.println("Starting a step animation");
         pieces[end.x][end.y].setDie(die);
         pieces[start.x][start.y].setDie(null, () -> {
             try { TimeUnit.SECONDS.sleep((long) 0.2); }

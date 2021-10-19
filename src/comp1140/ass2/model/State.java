@@ -169,6 +169,11 @@ public class State {
         return moves;
     }
 
+    /**
+     * Get the legal moves from a particular state but with each move reversed.
+     * This is done because it is faster to recurse on.
+     * @return a set of all possible legal moves, reversed
+     */
     private Set<Move> getLegalMovesReversed() {
 
         HashSet<Move> moves = new HashSet<Move>();
