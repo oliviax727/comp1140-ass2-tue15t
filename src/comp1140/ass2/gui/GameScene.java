@@ -104,7 +104,6 @@ public class GameScene extends Scene implements UIDelegate {
             boardUI.setInteractive(true);
         } else { // AI player
             new Thread(() -> {
-                System.out.println("Test");
                 Move move = agent.getAi().getMoveForState(state);
                 state.applyMove(move);
                 Platform.runLater(() -> boardUI.playMove(move, () -> {
