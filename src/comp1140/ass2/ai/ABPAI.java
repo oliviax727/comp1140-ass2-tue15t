@@ -30,7 +30,6 @@ function ALPHA-BETA-SEARCH(game, state) returns an action
      */
     @Override
     public Move getMoveForState(State state) {
-        //TODO (Olivia) Add a timekeeping/tree depth system similar to in COMP1130 Assignment 3
         Date timer = new Date();
         int counter = 1;
         long start = timer.getTime();
