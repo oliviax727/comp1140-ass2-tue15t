@@ -151,6 +151,10 @@ public class State {
         }
     }
 
+    public Set<Move> getLegalMoves() {
+        return null;
+    }
+
     /**
      * Generates all legal steps that can be made from the current state.
      * This method can be used by the Game UI, and a 'smart' move-making AI, and to generally generate moves.

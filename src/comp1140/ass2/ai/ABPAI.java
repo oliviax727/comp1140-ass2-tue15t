@@ -68,6 +68,7 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
  */
     private Pair<Integer, Step> maxPrune(State state, int alpha, int beta, Player maxPlayer, int n, boolean isTop) {
         System.out.println(n);
+        System.out.println(isTop);
         if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
             return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Step());
         }
@@ -81,7 +82,6 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
                     s.getType().isEnd()?
                             minPrune(newState, alpha, beta, maxPlayer, n-1):
                             maxPrune(newState, alpha, beta, maxPlayer, n-1, true);
-            //Step stp = out.getValue();
             int v = out.getKey();
             if (v > value) {
                 value = v;
@@ -141,7 +141,6 @@ function MIN-VALUE(game, state,α, β) returns a (utility, move) pair
                     s.getType().isEnd()?
                             maxPrune(newState, alpha, beta, maxPlayer, n-1, false):
                             minPrune(newState, alpha, beta, maxPlayer, n-1);
-            //Step stp = out.getValue();
             int v = out.getKey();
             if (v < value) {
                 value = v;
