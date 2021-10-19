@@ -1,5 +1,7 @@
 package comp1140.ass2.model;
 
+import comp1140.ass2.ai.ABPAI;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
@@ -18,6 +20,7 @@ public class State {
 
     // Before the first step, this is null. Otherwise, it is the location of the dice being used.
     private Location locationOfDieInPlay = null;
+    private Set<Location> visitedLocations = new HashSet<>();
 
     /**
      * Constructor for a new game. This sets the starting player as white,
@@ -80,11 +83,13 @@ public class State {
         if (step.getType().isEnd()) {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
+            visitedLocations.clear();
             if (isGameOver()) {
                 endTurn = currentTurn;
                 currentTurn = GAMEOVER;
             }
         } else {
+            visitedLocations.add(step.getStartLoc());
             board.makeStep(step);
             locationOfDieInPlay = step.getEndLoc();
         }
@@ -145,14 +150,48 @@ public class State {
         if (move.isPass()) {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
+            visitedLocations.clear();
         } else {
             for (int i = 0; i < move.getMoveLength(); i++)
                 this.applyStep(move.getStep(i));
         }
     }
 
+    /**
+     * Get the legal moves from a particular state. Note that this will return
+     * the ending few steps of a move if a move is already in progress in the
+     * state.
+     * @return a set of all possible legal moves
+     */
     public Set<Move> getLegalMoves() {
-        return null;
+
+        HashSet<Move> moves = new HashSet<Move>();
+
+        Set<Step> steps = getLegalSteps();
+
+        if (steps.size() == 0) {
+            moves.add(Move.PASS);
+            return moves;
+        }
+
+        for (Step step : steps) {
+            if (step.getType().isEnd()) {
+                Move move = new Move();
+                move.addStep(new Step());
+                moves.add(move);
+            } else {
+                State newState = this.deepCopy();
+                newState.applyStep(step);
+                Set<Move> suffixes = newState.getLegalMoves();
+                for (Move suffix : suffixes) {
+                    suffix.addStep(step);
+                    moves.add(suffix);
+                }
+            }
+        }
+
+        for (Move move : moves) move.reverseSteps();
+        return moves;
     }
 
     /**
@@ -247,6 +286,7 @@ public class State {
      * For a tipping or jumping step to be legal, in this method we check
      *  1. The end location is on the board.
      *  2. The end location must be unoccupied
+     *      a. (later added by Zack) and not previously visited
      *  3. For a jump step, the 'middle' location must be occupied.
      *
      * @param legalSteps Set of legal steps in which the new steps are added.
@@ -263,6 +303,9 @@ public class State {
 
                 // Condition #2: Check end location is unoccupied
                 if (board.getPieceAt(step.getEndLoc()) != null) continue;
+
+                // Condition #2a: Check end location hasn't been visited
+                if (visitedLocations.contains(step.getEndLoc())) continue;
 
                 // Condition #3: Check middle location is occupied for Jump
                 if (stepType.isJump() && board.getPieceAt(step.getMidLoc()) == null) continue;
