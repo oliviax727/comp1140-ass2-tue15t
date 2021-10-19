@@ -2,15 +2,20 @@ package comp1140.ass2.ai;
 
 import comp1140.ass2.model.*;
 import javafx.util.Pair;
+import java.lang.*;
+import org.junit.jupiter.api.Timeout;
+
+import java.util.Date;
 
 public class ABPAI extends AI {
     /**
-     * Modified Alpha-Beta Pruning Algorithm (AI) Class
+     * Alpha-Beta Pruning Algorithm (AI) Class
      *
      * @author Olivia
      */
 
     StandardHeuristic heuristic = new StandardHeuristic();
+    final int timeout = 2000;
 
 /*
 (Original Psuedocode - Remove when complete)
@@ -26,13 +31,25 @@ function ALPHA-BETA-SEARCH(game, state) returns an action
      */
     @Override
     public Move getMoveForState(State state) {
-        //TODO (Olivia) Add a timekeeping/tree depth system similar to in COMP1130 Assignment 3
+        int counter = 1;
+        long start = System.currentTimeMillis();
+        Move formedMove = new Move();
         state = state.deepCopy();
 
-        // The n-value here will be changed to vary. This function will be repeatedly called until a timeout is reached.
-        Move formedMove = maxPrune(state, - Heuristic.infinity,
-                Heuristic.infinity, Player.toPlayer(state.getCurrentTurn()),
-                10).getValue();
+        // This function will be repeatedly called with an improved value until a timeout is reached,
+        // or a stack overflow error occurs. Each loop, the pruned tree depth is increased
+        while (System.currentTimeMillis() - start < timeout) {
+            try {
+                formedMove = maxPrune(state, -Heuristic.infinity,
+                        Heuristic.infinity, Player.toPlayer(state.getCurrentTurn()),
+                        counter).getValue();
+
+            } catch (StackOverflowError error) {
+                break;
+            } finally {
+                counter++;
+            }
+        }
 
         return formedMove;
     }
