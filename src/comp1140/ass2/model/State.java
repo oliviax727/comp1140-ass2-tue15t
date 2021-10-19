@@ -109,7 +109,7 @@ public class State {
      * Determines if a battle is won (i.e. the attacker wins)
      * @param attacker the location of the attacking die
      * @param defender the location of the defending die
-     * @return true if the attacker wins, or false if the defneder wins or the battle is a draw
+     * @return true if the attacker wins, or false if the defender wins or the battle is a draw
      */
     private boolean getBattleOutcome(Location attacker, Location defender) {
         if (!attacker.adjacentLocations().contains(defender))
@@ -211,14 +211,15 @@ public class State {
      * If the state is GameOver, then getLegalSteps() will return an empty set.
      * getLegalSteps, useful for viewer and smart move generators
      *
+     * Also note that this will not allow steps that retrace their steps.
+     * While these steps may technically be allowed, they are confusing for
+     * both the UI and the AI, and can be achieved through less steps so there
+     * is no material difference allowing them.
+     *
      * @return A set of all legal steps available from 'this' state.
      * @author Andrew
      */
     public Set<Step> getLegalSteps() {
-        // TODO make sure that the "END" step isn't legal if that's where they
-        //  started. We need to investigate if this is allowed since the Cublino
-        //  file says it is, but I can't find a corresponding comment in the
-        //  README.
         Set<Step> legalSteps = new HashSet<>();
 
         if (currentTurn == GAMEOVER) return legalSteps;
