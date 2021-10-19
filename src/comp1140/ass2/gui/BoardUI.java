@@ -121,31 +121,34 @@ public class BoardUI extends Group {
             // Make the potential die an actual die
             dieUI.setPotentialStep(null);
 
-            // Remove the die where the move originated
+            // Remove the die where the move originated and add the one where it
+            //  ended.
             Location initialLoc = step.getStartLoc();
-            pieces[initialLoc.x][initialLoc.y].setDie(null);
-
-            // Update the moved dice and those adjacent for when Contra battles happen
-            // TODO - make this more graceful and clear in the UI
             Location endLoc = step.getEndLoc();
-            for (Location loc : endLoc.adjacentLocations())
-                pieces[loc.x][loc.y].setDie(delegate.getState().getBoard().getPieceAt(loc));
-            pieces[endLoc.x][endLoc.y].setDie(delegate.getState().getBoard().getPieceAt(endLoc));
+            pieces[initialLoc.x][initialLoc.y].setDie(null);
 
             deselectAll(); // Reset all the board's contents
 
-            // Update the GameScene, noting that the board has already been updated
-            // The cast is safe because ViewerScene will never make the board interactive
-            ((GameScene) delegate).smallUpdate();
-
-            if (delegate.getState().getLegalSteps().size() == 1)
-                // If there is only the END step left, apply it automatically
-                // The cast is safe because ViewerScene will never make the board interactive
+            // Update the adjacent and moved dice for when Contra battles happen
+            if (!state.isPur) {
+                for (Location loc : endLoc.adjacentLocations())
+                    pieces[loc.x][loc.y].setDie(delegate.getState().getBoard().getPieceAt(loc));
+                pieces[endLoc.x][endLoc.y].setDie(delegate.getState().getBoard().getPieceAt(endLoc));
                 ((GameScene) delegate).finishMove();
-            else
-                // If there are more steps left, then automatically "click" the
-                //  die again to be ready for another move.
-                dieClicked(dieUI);
+            } else {
+                // Update the GameScene, noting that the board has already been updated
+                // The cast is safe because ViewerScene will never make the board interactive
+                ((GameScene) delegate).smallUpdate();
+
+                if (delegate.getState().getLegalSteps().size() == 1)
+                    // If there is only the END step left, apply it automatically
+                    // The cast is safe because ViewerScene will never make the board interactive
+                    ((GameScene) delegate).finishMove();
+                else
+                    // If there are more steps left, then automatically "click" the
+                    //  die again to be ready for another move.
+                    dieClicked(dieUI);
+            }
 
         } else { // They have picked a new die to move
 
