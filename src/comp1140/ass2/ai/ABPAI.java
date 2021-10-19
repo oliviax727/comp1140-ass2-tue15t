@@ -7,15 +7,12 @@ import org.junit.jupiter.api.Timeout;
 
 import java.util.Date;
 
-public class ABPAI extends AI {
+public class ABPAI extends TimedAI {
     /**
      * Alpha-Beta Pruning Algorithm (AI) Class
      *
      * @author Olivia
      */
-
-    StandardHeuristic heuristic = new StandardHeuristic();
-    final int timeout = 2000;
 
 /*
 (Original Psuedocode - Remove when complete)
@@ -26,9 +23,6 @@ function ALPHA-BETA-SEARCH(game, state) returns an action
     return move
 
 */
-    /**
-     * Runs an APB algorithim.
-     */
     @Override
     public Move getMoveForState(State state) {
         int counter = 1;
