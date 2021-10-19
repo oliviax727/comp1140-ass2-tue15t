@@ -97,6 +97,7 @@ public class State {
             Set<Location> locationsToRemove = new HashSet<>();
             for (Location adjLoc : step.getEndLoc().adjacentLocations()) {
                 if (board.getPieceAt(adjLoc) == null) continue;
+                if (board.getPieceAt(adjLoc).owner == Player.toPlayer(currentTurn)) continue;
                 if (getBattleOutcome(step.getEndLoc(), adjLoc)) locationsToRemove.add(adjLoc);
                 if (getBattleOutcome(adjLoc, step.getEndLoc())) locationsToRemove.add(step.getEndLoc());
             }
@@ -106,8 +107,6 @@ public class State {
 
     /**
      * Determines if a battle is won (i.e. the attacker wins)
-     * TODO there is possibly a bug in here where a battle can happen on a
-     *  player's own dice.
      * @param attacker the location of the attacking die
      * @param defender the location of the defending die
      * @return true if the attacker wins, or false if the defneder wins or the battle is a draw
