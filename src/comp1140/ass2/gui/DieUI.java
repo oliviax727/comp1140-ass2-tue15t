@@ -284,7 +284,11 @@ public class DieUI extends Group {
         } else {
 
             // Set the starting state for the animation
-            if (handler.transitionInProgress != null) handler.transitionInProgress.stop();
+            if (handler.transitionInProgress != null &&
+                    handler.transitionInProgress.getStatus() != Animation.Status.STOPPED) {
+                handler.transitionInProgress.getOnFinished().handle(new ActionEvent());
+                handler.transitionInProgress.stop();
+            }
             if (this.die == null) handler.animateOut(true).play();
             else handler.animateIn(true).play();
 
