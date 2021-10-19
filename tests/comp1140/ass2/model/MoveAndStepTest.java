@@ -18,7 +18,6 @@ public class MoveAndStepTest {
      */
     @Test
     public void isWellFormedTest() {
-        // FIXME need to account for the fact than only tip/jump steps exist (Olivia)
         Location x; Location y;
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
