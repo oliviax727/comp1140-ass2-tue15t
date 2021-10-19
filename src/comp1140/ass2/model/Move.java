@@ -160,4 +160,13 @@ public class Move {
         }
         return encoding;
     }
+
+    @Override
+    public String toString() {
+        String str = "";
+        for (Step s: steps) {
+            str += s.toString();
+        }
+        return "Move with Steps: " + str;
+    }
 }
