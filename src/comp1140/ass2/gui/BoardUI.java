@@ -130,8 +130,8 @@ public class BoardUI extends Group {
 
             deselectAll(); // Reset all the board's contents
 
-            // Update the adjacent and moved dice for when Contra battles happen
             if (state.battleOccured()) {
+                // Update the adjacent and moved dice for when Contra battles happen
                 new Thread(() -> {
                     try { TimeUnit.SECONDS.sleep(1); }
                     catch (InterruptedException e) { e.printStackTrace(); }
