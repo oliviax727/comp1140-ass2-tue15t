@@ -5,10 +5,21 @@ import comp1140.ass2.model.Player;
 import comp1140.ass2.model.State;
 
 public class TimedAI extends AI {
+    /**
+     * TimedAI Class
+     *
+     * @author Olivia
+     */
 
     StandardHeuristic heuristic = new StandardHeuristic();
     final int timeout = 2000;
 
+    /**
+     * Repeatedly calls the runAI function and guards against infinite operation/stack overflow.
+     *
+     * @param state the current state
+     * @return The decided best move
+     */
     @Override
     public Move getMoveForState(State state) {
         int counter = 1;
@@ -32,6 +43,13 @@ public class TimedAI extends AI {
         return formedMove;
     }
 
+    /**
+     * A general function that each subclass uses to run the AI algorithim.
+     *
+     * @param state the current state
+     * @param n the depth of the lookahead game tree
+     * @return The decided best move
+     */
     protected Move runAI(State state, int n) { return new Move(); }
 
 }

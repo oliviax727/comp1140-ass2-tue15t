@@ -7,6 +7,12 @@ import comp1140.ass2.model.Turn;
 import javafx.util.Pair;
 
 public class Negamax extends TimedAI {
+    /**
+     * Negamax Algorithm (AI) Class
+     *
+     * @author Olivia
+     */
+
     @Override
     protected Move runAI(State state, int n) {
         negamax(state, Player.toPlayer(state.getCurrentTurn()), n, true);
