@@ -15,8 +15,7 @@ public class Negamax extends TimedAI {
 
     @Override
     protected Move runAI(State state, int n) {
-        negamax(state, Player.toPlayer(state.getCurrentTurn()), n, true);
-        return null;
+        return negamax(state, Player.toPlayer(state.getCurrentTurn()), n, true).getValue();
     }
 
     private Pair<Integer, Move> negamax(State state, Player maxPlayer, int n, boolean isMax) {
