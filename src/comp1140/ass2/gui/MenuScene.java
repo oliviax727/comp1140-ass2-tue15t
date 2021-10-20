@@ -1,11 +1,13 @@
 package comp1140.ass2.gui;
 
+import javafx.animation.TranslateTransition;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 
 import java.util.Arrays;
 import java.util.List;
@@ -57,9 +59,10 @@ public class MenuScene extends Scene {
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
         this.root.getChildren().addAll(setting, menuOne, menuTwo);
+        menuTwo.setTranslateX(width);
 
         makeSetting();
-        //makeMenuOne();
+        makeMenuOne();
         makeMenuTwo();
     }
 
@@ -76,6 +79,16 @@ public class MenuScene extends Scene {
         setting.getChildren().add(backgroundIV);
     }
 
+    private void shiftView(int k) {
+        int duration = 500;
+        TranslateTransition shiftOne = new TranslateTransition(Duration.millis(duration), menuTwo);
+        shiftOne.setByX(k*getWidth());
+        TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(duration), menuOne);
+        shiftTwo.setByX(k*getWidth());
+        shiftOne.play();
+        shiftTwo.play();
+    }
+
     /**
      * Setup the buttons on the Scene
      */
@@ -84,7 +97,7 @@ public class MenuScene extends Scene {
 
         MenuButton newGameButton = new MenuButton("newGameButton", 360);
         newGameButton.setOnMouseClicked(actionEvent -> {
-            // TODO change
+            shiftView(-1);
         });
         MenuButton viewerButton = new MenuButton("viewerButton", 500);
         viewerButton.setOnMouseClicked(actionEvent -> {
@@ -105,9 +118,9 @@ public class MenuScene extends Scene {
         options.setFitWidth(getWidth());
         options.setFitHeight(getHeight());
 
-        wButton = new SelectionButton(moveMakers, 100, 190);
-        bButton = new SelectionButton(moveMakers, 600, 190);
-        modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 300, 100);
+        wButton = new SelectionButton(moveMakers, 600, 400);
+        bButton = new SelectionButton(moveMakers, 600, 470);
+        modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 600, 300);
 
 
         MenuButton playButton = new MenuButton("playButton", 580);
