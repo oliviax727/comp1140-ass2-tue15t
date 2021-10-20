@@ -1,7 +1,5 @@
 package comp1140.ass2.model;
 
-import comp1140.ass2.ai.ABPAI;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
@@ -23,8 +21,12 @@ public class State {
     private Location locationOfDieInPlay = null;
     private final Set<Location> visitedLocations = new HashSet<>();
 
-    // Determines if state has been prematurely ended
-    private boolean terminatedEarly = false;
+    // Determines if state has been prematurely ended by repetition
+    private boolean drawByRepetition = false;
+
+    // Keeps track of the states that have already been seen to determine draw
+    //  by repetition.
+    private Tally tally = new Tally();
 
     /**
      * Constructor for a new game. This sets the starting player as white,
@@ -88,6 +90,7 @@ public class State {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
             visitedLocations.clear();
+            drawByRepetition = tally.addState(this);
             if (isGameOver()) {
                 endTurn = currentTurn;
                 currentTurn = GAMEOVER;
@@ -173,6 +176,7 @@ public class State {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
             visitedLocations.clear();
+            drawByRepetition = tally.addState(this);
         } else {
             for (int i = 0; i < move.getMoveLength(); i++)
                 this.applyStep(move.getStep(i));
@@ -594,6 +598,8 @@ public class State {
             throw new IllegalStateException("Cannot determine if a game is over" +
                             "when currentTurn is null or GAMEOVER");
 
+        if (drawByRepetition) return true;
+
         ArrayList<Die> whiteEndDice = board.getEndDiceFor(WHITE);
         ArrayList<Die> blackEndDice = board.getEndDiceFor(BLACK);
 
@@ -634,7 +640,7 @@ public class State {
             throw new IllegalStateException("Cannot determine the result of" +
                 "a game if it is not over.");
 
-        if (terminatedEarly) return Result.DRAW;
+        if (drawByRepetition) return Result.DRAW;
 
         // Works for both Pur and Contra
         if (board.getScore(WHITE) > board.getScore(BLACK)) return Result.WHITE_WIN;
@@ -643,24 +649,13 @@ public class State {
     }
 
     /**
-     * Automatically puts the state in a draw. Occurs when the state in question has been reached multiple times.
-     *
-     * @author Olivia
-     */
-    public void autoDraw() {
-        currentTurn = GAMEOVER;
-        terminatedEarly = true;
-    }
-
-    /**
-     * TODO make this more efficient. It is currently just implemented the
-     *  "easy" way of converting to a string and back again
      * @return a cloned state
      */
     public State deepCopy() {
         State newState = new State(toEncoding());
         newState.locationOfDieInPlay = locationOfDieInPlay;
         newState.visitedLocations.addAll(visitedLocations);
+        newState.tally = new Tally(tally);
         return newState;
     }
 

@@ -4,7 +4,11 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Tally {
-    Map<String, Integer> tally = new LinkedHashMap<>();
+    private final Map<String, Integer> tally;
+
+    public Tally() { tally = new LinkedHashMap<>(); }
+
+    public Tally(Tally tally) { this.tally = new LinkedHashMap<>(tally.tally); }
 
     /**
      * Adds a state to the tally and checks if the same state has been reached.
@@ -16,10 +20,9 @@ public class Tally {
     public boolean addState(State state) {
         String key = state.toEncoding();
         if (tally.containsKey(key)) {
-            if (tally.get(key) < 3) {
+            if (tally.get(key) < 2) {
                 tally.replace(key, tally.get(key) + 1);
             } else {
-                state.autoDraw();
                 return true;
             }
         } else {
