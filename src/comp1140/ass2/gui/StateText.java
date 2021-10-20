@@ -35,7 +35,7 @@ public class StateText extends Group {
             // The game mode text (i.e. Pur/Contra)
             Label gameModeText = new Label(state.isPur?"Pur":"Contra");
             gameModeText.setPrefWidth(100);
-            gameModeText.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200px; -fx-font-style: italic;");
+            gameModeText.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200; -fx-font-style: italic;");
             gameModeText.setTextFill(Color.WHITE);
             gameModeText.setLayoutX(760);
             gameModeText.setLayoutY(90);

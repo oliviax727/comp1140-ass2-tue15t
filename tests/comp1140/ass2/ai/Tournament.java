@@ -42,10 +42,8 @@ public class Tournament {
 
     public static State simpleTournament(State state, boolean ABFirst) {
         boolean first = true;
-        Tally tally = new Tally();
 
         while (state.getCurrentTurn() != Turn.GAMEOVER) {
-            if (tally.addState(state)) { break; }
             if (first && ABFirst) {
                 state.applyMove(abpai.getMoveForState(state));
             } else {
