@@ -20,12 +20,6 @@ import java.util.Arrays;
  *
  * A subclass of Application that handles a playable game of Cublino
  *
- * //  FIXME Task 9 (CR): Implement a basic playable Cublino game in JavaFX that only allows valid moves to be played
- *
- * // TODO Add undo/redo buttons for move so you only have to commit to a move at the end move
- *
- * TODO have AI objects stored here. Make them null if it's a human player.
- *
  * @author Andrew and Zack
  */
 public class Game extends Application {

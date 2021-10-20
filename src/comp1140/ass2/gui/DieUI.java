@@ -39,7 +39,6 @@ public class DieUI extends Group {
     // Whether the die is currently selected
     private boolean isSelected = false;
     // If the die is a potential step, this stores the corresponding step
-    // TODO @Zack fix the bug to do with this sometimes staying
     private Step potentialStep = null;
     // Whether or not the die should respond to CLICKS (if this is false, it
     // will still respond to hovering) If you don't want that, make sure no
