@@ -25,6 +25,8 @@ public class MenuScene extends Scene {
 
     private final Group root;
     private final Group setting = new Group();  // Background elements
+    private final Group menuOne = new Group(); // Initial menu of viewer + new game
+    private final Group menuTwo = new Group(); // Initial menu of viewer + new game
 
     // Buttons for changing the player of each colour
     Button wButton;
@@ -48,10 +50,10 @@ public class MenuScene extends Scene {
         this.root = root;
         this.moveMakers = moveMakers;
 
-        root.getChildren().addAll(setting);
+        root.getChildren().addAll(setting, menuOne, menuTwo);
 
         makeSetting();
-        setupButtons();
+        makeMenuOne();
     }
 
 
@@ -60,44 +62,55 @@ public class MenuScene extends Scene {
      * Creates the setting for the scene by placing background.
      */
     private void makeSetting() {
-        Image backgroundImage = new Image(getClass().getResource("assets/homeBackground.png").toString());
-        ImageView backgroundIV = new ImageView(backgroundImage);
+        ImageView backgroundIV = Game.makeIV("homeBackground");
         backgroundIV.setFitWidth(getWidth());
         backgroundIV.setFitHeight(getHeight());
         backgroundIV.setSmooth(true);
         setting.getChildren().add(backgroundIV);
-
     }
 
     /**
      * Setup the buttons on the Scene
      */
-    private void setupButtons() {
+    private void makeMenuOne() {
+
+
+        MenuButton newGameButton = new MenuButton("newGameButton", 360);
+        newGameButton.setOnMouseClicked(actionEvent -> {
+            // TODO change
+        });
+        MenuButton viewerButton = new MenuButton("viewerButton", 500);
+        viewerButton.setOnMouseClicked(actionEvent -> {
+            // TODO @Andrew maybe you can figure out how to make sure this
+            //  doesn't look like it's stuck for a few seconds.
+            // TODO Add a loading screen!
+            //  Horizontal transition to Text that says "Loading"??
+            // TODO @Zack make sure this doesn't let the user select an AI for contra
+            game.launchViewer();
+        });
+        menuOne.getChildren().addAll(newGameButton, viewerButton);
+
+
+    }
+
+    private void makeMenuTwo() {
+        ImageView options = Game.makeIV("options");
+        options.setFitWidth(getWidth());
+        options.setFitHeight(getHeight());
 
         wButton = new SelectionButton(moveMakers, 100, 190);
         bButton = new SelectionButton(moveMakers, 600, 190);
         modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 300, 100);
-        root.getChildren().addAll(wButton, bButton, modeButton);
+
 
         Button confirmButton = new Button("Play Game");
         confirmButton.setLayoutX(300);
-        confirmButton.setLayoutY(300);
+        confirmButton.setLayoutY(250);
         confirmButton.setOnAction(actionEvent -> {
             game.madeMenuSelection(wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur"));
         });
-        root.getChildren().add(confirmButton);
 
-        Button viewerButton = new Button("Use Viewer");
-        viewerButton.setLayoutX(300);
-        viewerButton.setLayoutY(500);
-        viewerButton.setOnAction(actionEvent -> {
-            // TODO @Andrew maybe you can figure out how to make sure this
-            //  doesn't look like it's stuck for a few seconds.
-            // TODO @Zack make sure this doesn't let the user select an AI for contra
-            game.launchViewer();
-        });
-        root.getChildren().add(viewerButton);
-
+        menuTwo.getChildren().addAll(options, confirmButton, wButton, bButton, modeButton);
     }
 
 }

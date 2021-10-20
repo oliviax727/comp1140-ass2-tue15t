@@ -9,6 +9,8 @@ import comp1140.ass2.model.Player;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
@@ -96,6 +98,11 @@ public class Game extends Application {
             case "Negamax" -> { return new Negamax(); }
             default -> { throw new IllegalArgumentException("Did not recognise string as a valid AI player"); }
         }
+    }
+
+    // Makes an ImageView from a file name in the assets folder. Can be used anywhere in UI!
+    public static ImageView makeIV(String fileName) {
+        return new ImageView(new Image(Game.class.getResource("assets/"+fileName+".png").toString()));
     }
 
 }
