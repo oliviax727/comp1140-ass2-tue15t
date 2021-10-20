@@ -3,15 +3,16 @@ package comp1140.ass2.ai;
 import comp1140.ass2.model.*;
 
 public class Tournament {
-    static Negamax negamax = new Negamax(500);
-    static ABPAI abpai = new ABPAI(500);
+    static Negamax negamax = new Negamax(200);
+    static ABPAI abpai = new ABPAI(200);
     static long timeout = 120_000;
+    static long start = 3_600_000;
 
     public static void main(String[] args) {
-        long start = System.currentTimeMillis();
+        start = System.currentTimeMillis();
         int[] scores = new int[] {0, 0};
 
-        while (System.currentTimeMillis() - start < timeout / 2) {
+        //while (System.currentTimeMillis() - start < timeout / 2) {
             State end = simpleTournament(new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7"), true);
             System.out.println(
                     "Game (ABPAI vs. Negamax) with result: " + end.getResult()
@@ -19,17 +20,17 @@ public class Tournament {
                     );
             scores[0] += end.getBoard().getScore(Player.WHITE);
             scores[1] += end.getBoard().getScore(Player.BLACK);
-        }
+        //}
 
-        while (System.currentTimeMillis() - start < timeout) {
-            State end = simpleTournament(new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7"), false);
+        //while (System.currentTimeMillis() - start < timeout) {
+            /*State*/ end = simpleTournament(new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7"), false);
             System.out.println(
                     "Game (Negamax vs. ABPAI) with result: " + end.getResult()
                             + " and white score " + end.getBoard().getScore(Player.WHITE)
             );
             scores[0] += end.getBoard().getScore(Player.BLACK);
             scores[1] += end.getBoard().getScore(Player.WHITE);
-        }
+        //}
 
         System.out.println(
                 "Tournament Complete with ABPAI score: " + scores[0] + "; Negamax score: " + scores[1] + "."
