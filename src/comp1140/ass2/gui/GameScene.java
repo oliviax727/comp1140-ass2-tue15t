@@ -1,7 +1,6 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
-import javafx.animation.Transition;
 import javafx.application.Platform;
 import javafx.scene.Group;
 import javafx.scene.Scene;
