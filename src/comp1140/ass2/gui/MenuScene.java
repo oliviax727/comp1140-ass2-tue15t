@@ -55,7 +55,7 @@ public class MenuScene extends Scene {
      */
     public MenuScene(Group root, double width, double height, List<String> moveMakers, Game game) {
         super(root, width, height);
-        this.setFill(Color.rgb(120, 188, 253));
+        this.setFill(Color.rgb(97, 175, 255));
         this.game = game;
         this.root = root;
         this.moveMakers = moveMakers;
@@ -146,6 +146,11 @@ public class MenuScene extends Scene {
         wButton = new SelectionButton(moveMakers, 550, 365);
         bButton = new SelectionButton(moveMakers, 550, 435);
         modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 550, 275);
+        modeButton.setOnMouseClicked(e -> {
+            boolean isContra = modeButton.getText().equals("Contra");
+            wButton.setIsContra(isContra);
+            bButton.setIsContra(isContra);
+        });
 
 
         MenuButton playButton = new MenuButton("playButton", getWidth()/2.0, 580);

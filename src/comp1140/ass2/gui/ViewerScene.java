@@ -37,7 +37,7 @@ public class ViewerScene extends Scene implements UIDelegate {
      */
     public ViewerScene(Group root, Game game) {
         super(root, VIEWER_WIDTH, VIEWER_HEIGHT);
-        this.setFill(Color.rgb(120, 188, 253));
+        this.setFill(Color.rgb(97, 175, 255));
         this.game = game;
         root.getChildren().add(setting);
         makeSetting();

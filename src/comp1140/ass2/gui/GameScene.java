@@ -46,7 +46,7 @@ public class GameScene extends Scene implements UIDelegate {
      */
     public GameScene(Group root, Agent whiteAgent, Agent blackAgent, boolean isPur, Game game) {
         super(root, GAME_WIDTH, GAME_HEIGHT);
-        this.setFill(Color.rgb(120, 188, 253));
+        this.setFill(Color.rgb(97, 175, 255));
         this.game = game;
         root.getChildren().add(setting);
         makeSetting();
