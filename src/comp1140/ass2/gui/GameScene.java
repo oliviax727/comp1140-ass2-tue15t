@@ -87,8 +87,6 @@ public class GameScene extends Scene implements UIDelegate {
      * Enact the next turn of the game. This will either involve setting up
      * BoardUI to receive a move or getting a move from the AI and enacting
      * it on the board.
-     * FIXME force the player to pass (I think this is correct behaviour)
-     *  when no move is available.
      */
     private void enactTurn() {
 
