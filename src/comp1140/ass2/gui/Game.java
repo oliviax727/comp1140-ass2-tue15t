@@ -29,11 +29,13 @@ public class Game extends Application {
     private static final int WINDOW_HEIGHT = 700;
 
     // Constant storing the available MoveMakers
+
     private final ArrayList<String> moveMakers = new ArrayList<>(Arrays.asList(
             "Human",
-            "Random Move AI",
+            "Random Move",
             "ABPAI",
             "Negamax"
+            /*Make sure length of this name is no longer than "Random Move" and check it isnt too long*/
     ));
 
     // The application stage
@@ -47,10 +49,8 @@ public class Game extends Application {
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
-        Scene scene = new MenuScene(new Group(), WINDOW_WIDTH, WINDOW_HEIGHT, moveMakers, this);
-        stage.setTitle("Cublino Home");
         stage.setResizable(false);
-        stage.setScene(scene);
+        launchHome();
         stage.show();
     }
 
@@ -58,8 +58,17 @@ public class Game extends Application {
      * Launches the Cublino viewer
      */
     public void launchViewer() {
-        Scene scene = new ViewerScene(new Group());
+        Scene scene = new ViewerScene(new Group(), this);
         stage.setTitle("Cublino Viewer");
+        stage.setScene(scene);
+    }
+
+    /**
+     * Launches the Cublino viewer
+     */
+    public void launchHome() {
+        Scene scene = new MenuScene(new Group(), WINDOW_WIDTH, WINDOW_HEIGHT, moveMakers, this);
+        stage.setTitle("Cublino Home");
         stage.setScene(scene);
     }
 
@@ -75,7 +84,7 @@ public class Game extends Application {
         // TODO Have a better loading thing - it looks like the game stalls at the moment
         Agent whiteAgent = new Agent(Player.WHITE, createAIFromString(whiteMoveMaker));
         Agent blackAgent = new Agent(Player.BLACK, createAIFromString(blackMoveMaker));
-        GameScene scene = new GameScene(new Group(), whiteAgent, blackAgent, isPur);
+        GameScene scene = new GameScene(new Group(), whiteAgent, blackAgent, isPur, this);
         stage.setTitle("Cublino");
         stage.setScene(scene);
     }
@@ -87,7 +96,7 @@ public class Game extends Application {
     private AI createAIFromString(String str) {
         switch (str) {
             case "Human" -> { return null; }
-            case "Random Move AI" -> { return new RandomMoveAI(); }
+            case "Random Move" -> { return new RandomMoveAI(); }
             case "ABPAI" -> { return new ABPAI(); }
             case "Negamax" -> { return new Negamax(); }
             default -> throw new IllegalArgumentException("Did not recognise string as a valid AI player");

@@ -17,7 +17,7 @@ import javafx.stage.Stage;
  */
 public class Viewer extends Application {
 
-    private final Scene scene = new ViewerScene(new Group());
+    private final Scene scene = new ViewerScene(new Group(), null);
 
     /**
      * Start method for this Viewer application.

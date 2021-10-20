@@ -23,10 +23,10 @@ public class PlacementBox extends HBox {
      */
     PlacementBox(ViewerScene scene) {
         super();
-
-        Label placementLabel = new Label("Placement");
-        placementLabel.setStyle("-fx-font-family: Nunito; -fx-font-size: 24; -fx-font-weight: bold;");
-        placementLabel.setTextFill(Color.WHITE);
+//
+//        Label placementLabel = new Label("Placement");
+//        placementLabel.setStyle("-fx-font-family: Nunito; -fx-font-size: 24; -fx-font-weight: bold;");
+//        placementLabel.setTextFill(Color.WHITE);
 
         // Text field for placement entry
         TextField textField = new TextField(scene.getState().toEncoding());
@@ -54,9 +54,9 @@ public class PlacementBox extends HBox {
         refresh.setOnAction(actionEvent -> scene.makePlacement(textField.getText()));
 
         // Position HBox
-        getChildren().addAll(placementLabel, textField, refresh);
-        setSpacing(30);
-        setLayoutX(100);
+        getChildren().addAll(/*placementLabel, */textField, refresh);
+        setSpacing(40);
+        setLayoutX(245);
         setLayoutY(602);
         setPrefHeight(50);
         setAlignment(Pos.CENTER);

@@ -25,7 +25,7 @@ public class StatusLabel extends Label {
         if (agent != null) updateForAgent(agent);
         setStyle("-fx-font-family: Nunito; -fx-font-size: 24; -fx-font-weight: bold;");
         setTextFill(Color.WHITE);
-        setLayoutX(84);
+        setLayoutX(245);
         setLayoutY(608);
         setAlignment(Pos.BOTTOM_LEFT);
     }

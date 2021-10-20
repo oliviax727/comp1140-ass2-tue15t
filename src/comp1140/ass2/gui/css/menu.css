@@ -1,0 +1,9 @@
+/* @author Andrew */
+
+.button {
+    -fx-font-style: normal;
+}
+
+.button:hover {
+    -fx-font-style: italic;
+}

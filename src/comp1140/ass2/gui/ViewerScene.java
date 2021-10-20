@@ -5,12 +5,15 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.Color;
 
 /**
  * A subclass of scene that displays the viewer
  * @author Andrew, but the code was moved to this class and refactored by Zack
  */
 public class ViewerScene extends Scene implements UIDelegate {
+
+    private final Game game;
 
     /* Viewer dimensions */
     private static final int VIEWER_WIDTH = 933;
@@ -32,8 +35,12 @@ public class ViewerScene extends Scene implements UIDelegate {
      * also has functionality to draw the game on the board.
      * @param root the root Group of the scene
      */
-    public ViewerScene(Group root) {
+    public ViewerScene(Group root, Game game) {
         super(root, VIEWER_WIDTH, VIEWER_HEIGHT);
+        this.setFill(Color.rgb(120, 188, 253));
+        this.game = game;
+        root.getChildren().add(setting);
+        makeSetting();
 
         // Pre-load fonts and CSS
         String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
@@ -41,7 +48,7 @@ public class ViewerScene extends Scene implements UIDelegate {
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
         // Add UI elements
-        root.getChildren().addAll(setting, controls, boardUI, dieNet, stateText);
+        root.getChildren().addAll(controls, boardUI, dieNet, stateText);
 
         // Set-up scene
         makeSetting();
@@ -75,7 +82,13 @@ public class ViewerScene extends Scene implements UIDelegate {
         backgroundIV.setFitWidth(getWidth());
         backgroundIV.setFitHeight(getHeight());
         backgroundIV.setSmooth(true);
-        setting.getChildren().add(backgroundIV);
+
+        MenuButton homeButton = new MenuButton("homeButton", 70, getHeight()-70);
+        homeButton.setOnMouseClicked(e -> {
+            if (game != null) game.launchHome();
+        });
+
+        setting.getChildren().addAll(backgroundIV, homeButton);
     }
 
     /**

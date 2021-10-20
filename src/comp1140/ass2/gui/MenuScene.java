@@ -36,10 +36,9 @@ public class MenuScene extends Scene {
     private final Group loading = new Group(); // Loading Screen.
 
     // Buttons for changing the player of each colour
-    Button wButton;
-    Button bButton;
-    Button modeButton;
-
+    SelectionButton wButton;
+    SelectionButton bButton;
+    SelectionButton modeButton;
 
     private final int duration = 500;
 
@@ -56,15 +55,15 @@ public class MenuScene extends Scene {
      */
     public MenuScene(Group root, double width, double height, List<String> moveMakers, Game game) {
         super(root, width, height);
+        this.setFill(Color.rgb(120, 188, 253));
         this.game = game;
         this.root = root;
         this.moveMakers = moveMakers;
 
-
         // Pre-load fonts and CSS
         String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
         getStylesheets().add(fontURL);
-        getStylesheets().add(getClass().getResource("css/viewer.css").toString());
+        getStylesheets().add(getClass().getResource("css/menu.css").toString());
 
         this.root.getChildren().addAll(setting, menuOne, menuTwo, loading);
         menuTwo.setTranslateX(width);
@@ -75,8 +74,6 @@ public class MenuScene extends Scene {
         makeMenuOne();
         makeMenuTwo();
     }
-
-
 
     /**
      * Creates the setting for the scene by placing background.
@@ -146,9 +143,9 @@ public class MenuScene extends Scene {
         options.setFitWidth(getWidth());
         options.setFitHeight(getHeight());
 
-        wButton = new SelectionButton(moveMakers, 600, 400);
-        bButton = new SelectionButton(moveMakers, 600, 470);
-        modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 600, 300);
+        wButton = new SelectionButton(moveMakers, 550, 365);
+        bButton = new SelectionButton(moveMakers, 550, 435);
+        modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 550, 275);
 
 
         MenuButton playButton = new MenuButton("playButton", getWidth()/2.0, 580);

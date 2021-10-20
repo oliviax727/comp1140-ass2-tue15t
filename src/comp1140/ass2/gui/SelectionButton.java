@@ -13,6 +13,7 @@ public class SelectionButton extends Button {
 
     // The index of the chosen option
     private int chosenOption = 0;
+    private boolean isContra;
 
     /**
      * Constructs a SelectionButton.
@@ -23,11 +24,15 @@ public class SelectionButton extends Button {
     SelectionButton(List<String> options, double x, double y) {
         super(options.get(0));
         setLayoutX(x);
+        setPrefWidth(200);
         setLayoutY(y);
         setOnAction(actionEvent -> {
             chosenOption = (chosenOption + 1) % options.size();
             setText(options.get(chosenOption));
         });
+        setStyle("-fx-font-family: Nunito; -fx-font-size: 24; -fx-background-color: white;");
     }
+
+
 
 }
