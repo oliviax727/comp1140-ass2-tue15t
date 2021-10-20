@@ -115,6 +115,9 @@ public class BoardUI extends Group {
             deselectAll();
         } else if (dieUI.isPotential()) { // They have selected a step to make
 
+            // Save the current state so that the user can undo
+            ((GameScene) delegate).save();
+
             // Apply the step to the state
             Step step = dieUI.getPotentialStep();
             WarOutcome outcome = delegate.getState().applyStep(step);

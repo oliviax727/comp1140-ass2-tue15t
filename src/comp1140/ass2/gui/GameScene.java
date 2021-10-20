@@ -1,13 +1,14 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
+import javafx.animation.Transition;
 import javafx.application.Platform;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-import java.util.ArrayList;
+import java.util.Stack;
 
 /**
  * @author Zack and Andrew
@@ -27,10 +28,12 @@ public class GameScene extends Scene implements UIDelegate {
     private final StateText stateText = new StateText(); // Group of text that is state-sensitive.
     private final StatusLabel statusLabel = new StatusLabel(null); // Label that displays the status of the turn
     private final DoneButton doneButton = new DoneButton(this);
+    public final UndoButton undoButton = new UndoButton(this);
 
-    private final State state;
+    private State state;
     private final Agent whiteAgent;
     private final Agent blackAgent;
+    private final Stack<State> history = new Stack<>(); // A record of the previous states
 
     /**
      * Construct a GameScene. Takes the same arguments as the superclass, but
@@ -55,7 +58,8 @@ public class GameScene extends Scene implements UIDelegate {
         // Add UI elements
         root.getChildren().addAll(setting, boardUI, dieNet, stateText,
                 statusLabel, doneButton, viewModeButton,
-                new PanelHeadingLabel("View Mode", 125));
+                new PanelHeadingLabel("View Mode", 125),
+                undoButton);
 
         // Set-up scene
         makeSetting();
@@ -102,6 +106,7 @@ public class GameScene extends Scene implements UIDelegate {
                 doneButton.setDisable(false);
             }
             boardUI.setInteractive(true);
+            undoButton.setDisable(history.size() == 0);
         } else { // AI player
             new Thread(() -> {
                 Move move = agent.getAi().getMoveForState(state);
@@ -132,7 +137,9 @@ public class GameScene extends Scene implements UIDelegate {
      * a move with the END step.
      */
     public void finishMove() {
+        save();
         boardUI.setInteractive(false);
+        undoButton.setDisable(true);
         if (state.isFirstStep()) state.applyMove(Move.PASS);
         else state.applyStep(new Step());
         smallUpdate();
@@ -162,6 +169,26 @@ public class GameScene extends Scene implements UIDelegate {
         stateText.update(state);
         doneButton.setDisable(!state.canEnd());
         doneButton.setText(state.isPur ? "Done" : "Pass");
+    }
+
+    /**
+     * Saves the current state to the history stack and updates the done button
+     */
+    public void save() {
+        history.push(state.deepCopy());
+    }
+
+    /**
+     * Undo and go back to the previously saved state on the stack
+     */
+    public void undo() {
+        state = history.pop();
+        while (!state.isFirstStep())
+            state = history.pop();
+        boardUI.setInteractive(false);
+        undoButton.setDisable(true);
+        update();
+        enactTurn();
     }
 
     @Override
