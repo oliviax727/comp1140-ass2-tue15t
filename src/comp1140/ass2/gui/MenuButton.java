@@ -9,10 +9,10 @@ public class MenuButton extends Group {
     private final Duration HOVER_DURATION = new Duration(170);
     private final double HOVER_GROWTH_FACTOR = 1.04;
 
-    MenuButton(String name, int y) {
+    MenuButton(String name, double x, double y) {
         super();
         ImageView viewerButton = Game.makeIV(name);
-        viewerButton.setLayoutX(933/2.0);
+        viewerButton.setLayoutX(x);
         viewerButton.setLayoutY(y);
         viewerButton.setFitHeight(150);
         viewerButton.setFitWidth(500);

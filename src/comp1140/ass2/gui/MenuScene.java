@@ -1,5 +1,6 @@
 package comp1140.ass2.gui;
 
+import javafx.animation.ParallelTransition;
 import javafx.animation.TranslateTransition;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -85,8 +86,7 @@ public class MenuScene extends Scene {
         shiftOne.setByX(k*getWidth());
         TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(duration), menuOne);
         shiftTwo.setByX(k*getWidth());
-        shiftOne.play();
-        shiftTwo.play();
+        new ParallelTransition(shiftOne, shiftTwo).play();
     }
 
     /**
@@ -94,12 +94,11 @@ public class MenuScene extends Scene {
      */
     private void makeMenuOne() {
 
-
-        MenuButton newGameButton = new MenuButton("newGameButton", 360);
+        MenuButton newGameButton = new MenuButton("newGameButton", getWidth()/2.0,360);
         newGameButton.setOnMouseClicked(actionEvent -> {
             shiftView(-1);
         });
-        MenuButton viewerButton = new MenuButton("viewerButton", 500);
+        MenuButton viewerButton = new MenuButton("viewerButton", getWidth()/2.0,500);
         viewerButton.setOnMouseClicked(actionEvent -> {
             // TODO @Andrew maybe you can figure out how to make sure this
             //  doesn't look like it's stuck for a few seconds.
@@ -109,11 +108,15 @@ public class MenuScene extends Scene {
             game.launchViewer();
         });
         menuOne.getChildren().addAll(newGameButton, viewerButton);
-
-
     }
 
     private void makeMenuTwo() {
+
+        MenuButton homeButton = new MenuButton("homeButton", 70, getHeight()-70);
+        homeButton.setOnMouseClicked(e -> {
+            shiftView(1);
+        });
+
         ImageView options = Game.makeIV("options");
         options.setFitWidth(getWidth());
         options.setFitHeight(getHeight());
@@ -123,11 +126,11 @@ public class MenuScene extends Scene {
         modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 600, 300);
 
 
-        MenuButton playButton = new MenuButton("playButton", 580);
-        playButton.setOnMouseClicked(actionEvent -> {
+        MenuButton playButton = new MenuButton("playButton", getWidth()/2.0, 580);
+        playButton.setOnMouseClicked(e -> {
             game.madeMenuSelection(wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur"));
         });
 
-        menuTwo.getChildren().addAll(options, playButton, wButton, bButton, modeButton);
+        menuTwo.getChildren().addAll(homeButton, options, playButton, wButton, bButton, modeButton);
     }
 }
