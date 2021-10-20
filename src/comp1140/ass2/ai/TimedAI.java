@@ -12,7 +12,15 @@ public class TimedAI extends AI {
      */
 
     StandardHeuristic heuristic = new StandardHeuristic();
-    final int timeout = 2000;
+    final int timeout;
+
+    public TimedAI() {
+        timeout = 2000;
+    }
+
+    public TimedAI(int timeout) {
+        this.timeout = timeout;
+    }
 
     /**
      * Repeatedly calls the runAI function and guards against infinite operation/stack overflow.
