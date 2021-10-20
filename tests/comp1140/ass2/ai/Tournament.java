@@ -55,6 +55,7 @@ public class Tournament {
                 state.applyMove(negamax.getMoveForState(state));
             }
             first = !first;
+            System.out.println(state);
         }
 
         return state;
