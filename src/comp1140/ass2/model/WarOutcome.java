@@ -17,9 +17,9 @@ public class WarOutcome {
      */
     public static class BattleOutcome {
 
-        Location location;
-        int scoreAgainst;
-        boolean didLose;
+        public Location location;
+        public int scoreAgainst;
+        public boolean didLose;
 
         BattleOutcome(Location location, int scoreAgainst, boolean didLose) {
             this.location = location;

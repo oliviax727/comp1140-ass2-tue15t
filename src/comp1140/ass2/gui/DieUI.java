@@ -392,18 +392,20 @@ public class DieUI extends Group {
             else {
                 ParallelTransition shrinkOut = new ParallelTransition();
 
-                FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.3), scoreDisplay);
+                FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.4), scoreDisplay);
                 fadeOut.setToValue(0);
-                growIn.getChildren().add(fadeOut);
+                shrinkOut.getChildren().add(fadeOut);
 
-                ScaleTransition scaleOut = new ScaleTransition(Duration.seconds(0.3), scoreDisplay);
+                ScaleTransition scaleOut = new ScaleTransition(Duration.seconds(0.4), scoreDisplay);
                 scaleOut.setToX(0.7); scaleOut.setToY(0.7);
-                growIn.getChildren().add(scaleOut);
+                shrinkOut.getChildren().add(scaleOut);
 
                 shrinkOut.setOnFinished((e1) -> {
                     getChildren().remove(scoreDisplay);
                     onCompletion.run();
                 });
+
+                shrinkOut.play();
             }
         });
 

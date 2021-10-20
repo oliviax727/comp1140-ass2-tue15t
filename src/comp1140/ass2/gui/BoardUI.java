@@ -133,13 +133,20 @@ public class BoardUI extends Group {
             if (outcome != null) {
                 // Update the adjacent and moved dice for when Contra battles happen
                 new Thread(() -> {
-                    try { TimeUnit.SECONDS.sleep(1); }
+                    try { TimeUnit.MILLISECONDS.sleep(500); }
                     catch (InterruptedException e) { e.printStackTrace(); }
                     Platform.runLater(() -> {
-                        for (Location loc : endLoc.adjacentLocations())
-                            pieces[loc.x][loc.y].setDie(delegate.getState().getBoard().getPieceAt(loc));
-                        pieces[endLoc.x][endLoc.y].setDie(delegate.getState().getBoard().getPieceAt(endLoc));
-                        ((GameScene) delegate).finishMove();
+                        for (int i = 0; i < outcome.battles.size(); i++) {
+                            WarOutcome.BattleOutcome battle = outcome.battles.get(i);
+                            Location loc = battle.location;
+                            pieces[loc.x][loc.y].showBattle(
+                                    battle.scoreAgainst,
+                                    battle.didLose,
+                                    // On one of the battles, we need to finish
+                                    //  the move after it's done
+                                    i == 0 ? ((GameScene) delegate)::finishMove : () -> {}
+                            );
+                        }
                     });
                 }).start();
             } else {
@@ -273,7 +280,7 @@ public class BoardUI extends Group {
         Location end = step.getEndLoc();
         pieces[end.x][end.y].setDie(die);
         pieces[start.x][start.y].setDie(null, () -> {
-            try { TimeUnit.SECONDS.sleep((long) 0.2); }
+            try { TimeUnit.MILLISECONDS.sleep(200); }
             catch (InterruptedException e) { e.printStackTrace(); }
             playMoveFromStep(move, callback, stepNum + 1, die);
         });
