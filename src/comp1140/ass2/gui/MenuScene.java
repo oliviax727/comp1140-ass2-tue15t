@@ -4,6 +4,8 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import java.util.Arrays;
 import java.util.List;
@@ -19,8 +21,10 @@ import java.util.List;
 public class MenuScene extends Scene {
 
     private final Game game;
-    private final Group root;
     private final List<String> moveMakers;
+
+    private final Group root;
+    private final Group setting = new Group();  // Background elements
 
     // Buttons for changing the player of each colour
     Button wButton;
@@ -44,26 +48,24 @@ public class MenuScene extends Scene {
         this.root = root;
         this.moveMakers = moveMakers;
 
-        setupLabels();
+        root.getChildren().addAll(setting);
+
+        makeSetting();
         setupButtons();
     }
 
+
+
     /**
-     * Set up the labels on the Scene
+     * Creates the setting for the scene by placing background.
      */
-    private void setupLabels() {
-
-        Label wHeading = new Label("White Player");
-        wHeading.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200;");
-        wHeading.setLayoutX(100);
-        wHeading.setLayoutY(90);
-        root.getChildren().add(wHeading);
-
-        Label bHeading = new Label("Black Player");
-        bHeading.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200;");
-        bHeading.setLayoutX(600);
-        bHeading.setLayoutY(90);
-        root.getChildren().add(bHeading);
+    private void makeSetting() {
+        Image backgroundImage = new Image(getClass().getResource("assets/homeBackground.png").toString());
+        ImageView backgroundIV = new ImageView(backgroundImage);
+        backgroundIV.setFitWidth(getWidth());
+        backgroundIV.setFitHeight(getHeight());
+        backgroundIV.setSmooth(true);
+        setting.getChildren().add(backgroundIV);
 
     }
 

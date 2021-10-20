@@ -52,7 +52,7 @@ public class Game extends Application {
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
         Scene scene = new MenuScene(new Group(), WINDOW_WIDTH, WINDOW_HEIGHT, moveMakers, this);
-        stage.setTitle("Main Menu");
+        stage.setTitle("Cublino Home");
         stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
