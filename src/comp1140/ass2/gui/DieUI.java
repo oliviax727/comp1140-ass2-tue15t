@@ -356,14 +356,7 @@ public class DieUI extends Group {
         back.setEffect(new GaussianBlur());
         scoreDisplay.getChildren().add(back);
 
-        Label scoreLabel = new Label(""+score);
-        scoreLabel.setPrefHeight(size);
-        scoreLabel.setPrefWidth(size);
-        scoreLabel.setAlignment(Pos.CENTER);
-        scoreLabel.setTranslateX(-size/2.0);
-        scoreLabel.setTranslateY(-size/2.0);
-        scoreLabel.setStyle("-fx-font-family: Nunito; -fx-font-weight: bold; -fx-font-size: 30");
-        scoreLabel.setTextFill(textColour);
+        Label scoreLabel = getScoreLabel(score, size, textColour);
         scoreDisplay.getChildren().add(scoreLabel);
 
         SequentialTransition animation = new SequentialTransition();
@@ -383,18 +376,30 @@ public class DieUI extends Group {
 
         animation.getChildren().add(new PauseTransition(Duration.seconds(1)));
 
-        if (didLose) {
-            ImageView redDie = new ImageView(new Image(DieUI.class.getResource("assets/dice/red.png").toString()));
-            animation.getChildren().add(new FillTransition(Duration.seconds(0.2), back, backColour, Color.TOMATO));
-        }
-        else animation.getChildren().add(new PauseTransition(Duration.seconds(0.2)));
+        ImageView redDie = new ImageView(new Image(DieUI.class.getResource("assets/dice/red.png").toString()));;
+        redDie.setFitWidth(size*2.0);
+        redDie.setFitHeight(size*2.0);
+        redDie.setX(-size);
+        redDie.setY(-size);
+        redDie.setSmooth(true);
 
-        animation.getChildren().add(new PauseTransition(Duration.seconds(0.5)));
+        if (didLose) {
+            Group redGroup = new Group();
+            FadeTransition redTrans = new FadeTransition(Duration.seconds(0.3), redGroup);
+            redTrans.setFromValue(0);
+            redTrans.setToValue(1);
+            Label newLabel = getScoreLabel(score, size, Color.WHITE);
+            redGroup.getChildren().addAll(redDie, newLabel);
+            scoreDisplay.getChildren().add(redGroup);
+            animation.getChildren().add(redTrans);
+        }
+        else animation.getChildren().add(new PauseTransition(Duration.seconds(0.3)));
+
+        animation.getChildren().add(new PauseTransition(Duration.seconds(0.75)));
 
         animation.setOnFinished((e) -> {
             if (didLose) setDie(null, () -> {
                 getChildren().remove(scoreDisplay);
-                getChildren().remove(redDie);
                 onCompletion.run();
             });
             else {
@@ -418,6 +423,18 @@ public class DieUI extends Group {
         });
 
         animation.play();
+    }
+
+    static Label getScoreLabel(int score, double size, Color textColour) {
+        Label scoreLabel = new Label(""+score);
+        scoreLabel.setPrefHeight(size);
+        scoreLabel.setPrefWidth(size);
+        scoreLabel.setAlignment(Pos.CENTER);
+        scoreLabel.setTranslateX(-size/2.0);
+        scoreLabel.setTranslateY(-size/2.0);
+        scoreLabel.setStyle("-fx-font-family: Nunito; -fx-font-weight: bold; -fx-font-size: 30");
+        scoreLabel.setTextFill(textColour);
+        return scoreLabel;
     }
 
     /**

@@ -643,7 +643,10 @@ public class State {
      * @return a cloned state
      */
     public State deepCopy() {
-        return new State(toEncoding());
+        State newState = new State(toEncoding());
+        newState.locationOfDieInPlay = locationOfDieInPlay;
+        newState.visitedLocations.addAll(visitedLocations);
+        return newState;
     }
 
     /**
