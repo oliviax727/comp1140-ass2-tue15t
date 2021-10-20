@@ -23,6 +23,9 @@ public class State {
     private Location locationOfDieInPlay = null;
     private final Set<Location> visitedLocations = new HashSet<>();
 
+    // Determines if state has been prematurely ended
+    private boolean terminatedEarly = false;
+
     /**
      * Constructor for a new game. This sets the starting player as white,
      * which has been confirmed in Piazza post @1051.
@@ -631,10 +634,20 @@ public class State {
             throw new IllegalStateException("Cannot determine the result of" +
                 "a game if it is not over.");
 
+        if (terminatedEarly) return Result.DRAW;
+
         // Works for both Pur and Contra
         if (board.getScore(WHITE) > board.getScore(BLACK)) return Result.WHITE_WIN;
         else if (board.getScore(BLACK) > board.getScore(WHITE)) return Result.BLACK_WIN;
         else return Result.DRAW;
+    }
+
+    /**
+     * Automatically puts the state in a draw. Occurs when the state in question has been reached multiple times.
+     */
+    public void autoDraw() {
+        currentTurn = GAMEOVER;
+        terminatedEarly = true;
     }
 
     /**
