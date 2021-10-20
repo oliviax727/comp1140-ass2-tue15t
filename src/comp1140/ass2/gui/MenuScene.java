@@ -50,7 +50,13 @@ public class MenuScene extends Scene {
         this.root = root;
         this.moveMakers = moveMakers;
 
-        root.getChildren().addAll(setting, menuOne, menuTwo);
+
+        // Pre-load fonts and CSS
+        String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
+        getStylesheets().add(fontURL);
+        getStylesheets().add(getClass().getResource("css/viewer.css").toString());
+
+        this.root.getChildren().addAll(setting, menuOne, menuTwo);
 
         makeSetting();
         //makeMenuOne();
@@ -104,14 +110,11 @@ public class MenuScene extends Scene {
         modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 300, 100);
 
 
-        Button confirmButton = new Button("Play Game");
-        confirmButton.setLayoutX(300);
-        confirmButton.setLayoutY(250);
-        confirmButton.setOnAction(actionEvent -> {
+        MenuButton playButton = new MenuButton("playButton", 580);
+        playButton.setOnMouseClicked(actionEvent -> {
             game.madeMenuSelection(wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur"));
         });
 
-        menuTwo.getChildren().addAll(options, confirmButton, wButton, bButton, modeButton);
+        menuTwo.getChildren().addAll(options, playButton, wButton, bButton, modeButton);
     }
-
 }
