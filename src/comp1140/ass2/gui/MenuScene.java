@@ -1,14 +1,11 @@
 package comp1140.ass2.gui;
 
 import javafx.animation.ParallelTransition;
+import javafx.animation.Transition;
 import javafx.animation.TranslateTransition;
-import javafx.application.Platform;
-import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
@@ -35,7 +32,7 @@ public class MenuScene extends Scene {
     SelectionButton bButton;
     SelectionButton modeButton;
 
-    private final int duration = 500;
+    private final int DURATION = 500;
 
     /**
      * Constructs a MenuScene to display a menu where a player can chose
@@ -101,9 +98,9 @@ public class MenuScene extends Scene {
      * @author Andrew
      */
     private void shiftView(int k) {
-        TranslateTransition shiftOne = new TranslateTransition(Duration.millis(duration), menuTwo);
+        TranslateTransition shiftOne = new TranslateTransition(Duration.millis(DURATION), menuTwo);
         shiftOne.setByX(k*getWidth());
-        TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(duration), menuOne);
+        TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(DURATION), menuOne);
         shiftTwo.setByX(k*getWidth());
         new ParallelTransition(shiftOne, shiftTwo).play();
     }
@@ -123,15 +120,13 @@ public class MenuScene extends Scene {
             // TODO @Andrew maybe you can figure out how to make sure this
             //  doesn't look like it's stuck for a few seconds.
             // TODO @Zack make sure this doesn't let the user select an AI for contra
-            TranslateTransition shiftOne = new TranslateTransition(Duration.millis(duration), menuOne);
+            TranslateTransition shiftOne = new TranslateTransition(Duration.millis(DURATION), menuOne);
             shiftOne.setByX(-getWidth());
-            TranslateTransition shiftLoading = new TranslateTransition(Duration.millis(duration), loading);
+            TranslateTransition shiftLoading = new TranslateTransition(Duration.millis(DURATION), loading);
             shiftLoading.setByX(-getWidth());
-            new Thread(()->{
-                new ParallelTransition(shiftOne, shiftLoading).play();
-            }).start();
-
-            game.launchViewer();
+            Transition t = new ParallelTransition(shiftOne, shiftLoading);
+            t.setOnFinished((e) -> game.launchViewer());
+            t.play();
         });
         menuOne.getChildren().addAll(newGameButton, viewerButton);
     }
@@ -163,14 +158,14 @@ public class MenuScene extends Scene {
 
         MenuButton playButton = new MenuButton("playButton", getWidth()/2.0, 580);
         playButton.setOnMouseClicked(e -> {
-            TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(duration), menuTwo);
-            TranslateTransition shiftLoading = new TranslateTransition(Duration.millis(duration), loading);
+            TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(DURATION), menuTwo);
+            TranslateTransition shiftLoading = new TranslateTransition(Duration.millis(DURATION), loading);
             shiftTwo.setByX(-getWidth());
             shiftLoading.setByX(-getWidth());
-            new Thread(()->{
-                new ParallelTransition(shiftTwo, shiftLoading).play();
-            }).start();
-            game.madeMenuSelection(wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur"));
+            Transition t = new ParallelTransition(shiftTwo, shiftLoading);
+            t.setOnFinished((e1) -> game.madeMenuSelection(
+                    wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur")));
+            t.play();
         });
 
         menuTwo.getChildren().addAll(homeButton, options, playButton, wButton, bButton, modeButton);
