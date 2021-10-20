@@ -1,0 +1,32 @@
+package comp1140.ass2.model;
+
+import java.util.*;
+
+/**
+ * Describes the outcome of a collection of battles ocurring after a Contra
+ * turn.
+ * @author Zack
+ */
+public class WarOutcome {
+
+    public List<BattleOutcome> battles = new ArrayList<>();
+
+    /**
+     * Describes the outcome of a single battle
+     * @author Zack
+     */
+    public static class BattleOutcome {
+
+        Location location;
+        int scoreAgainst;
+        boolean didLose;
+
+        BattleOutcome(Location location, int scoreAgainst, boolean didLose) {
+            this.location = location;
+            this.scoreAgainst = scoreAgainst;
+            this.didLose = didLose;
+        }
+
+    }
+
+}

@@ -8,6 +8,7 @@ import java.util.Set;
 
 import static comp1140.ass2.model.Player.*;
 import static comp1140.ass2.model.Turn.*;
+import static comp1140.ass2.model.WarOutcome.BattleOutcome;
 
 // Represents a game state
 public class State {
@@ -21,7 +22,7 @@ public class State {
     // Before the first step, this is null. Otherwise, it is the location of the dice being used.
     private Location locationOfDieInPlay = null;
     private final Set<Location> visitedLocations = new HashSet<>();
-    private boolean battleOccured = false;
+
     /**
      * Constructor for a new game. This sets the starting player as white,
      * which has been confirmed in Piazza post @1051.
@@ -79,32 +80,47 @@ public class State {
      * @param step The step that is made.
      * @author Olivia, modified by Andrew
      */
-    public void applyStep(Step step) {
+    public WarOutcome applyStep(Step step) {
         if (step.getType().isEnd()) {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
-            battleOccured = false;
             visitedLocations.clear();
             if (isGameOver()) {
                 endTurn = currentTurn;
                 currentTurn = GAMEOVER;
             }
+            return null;
         } else {
             visitedLocations.add(step.getStartLoc());
             board.makeStep(step);
             locationOfDieInPlay = step.getEndLoc();
         }
         if (!isPur && step.getType().isTip()) {
-            Set<Location> locationsToRemove = new HashSet<>();
+
+            // Create the WarOutcome and add the attacker to it
+            WarOutcome outcome = new WarOutcome();
+            BattleOutcome attackerBattle = new BattleOutcome(
+                    step.getEndLoc(), scoreAgainst(step.getEndLoc()), false
+            );
+            outcome.battles.add(attackerBattle);
+
+            // Loop through the adjacent locations and add them to the outcome
             for (Location adjLoc : step.getEndLoc().adjacentLocations()) {
                 if (board.getPieceAt(adjLoc) == null) continue;
                 if (board.getPieceAt(adjLoc).owner == Player.toPlayer(currentTurn)) continue;
-                battleOccured = true;
-                if (getBattleOutcome(step.getEndLoc(), adjLoc)) locationsToRemove.add(adjLoc);
-                if (getBattleOutcome(adjLoc, step.getEndLoc())) locationsToRemove.add(step.getEndLoc());
+                BattleOutcome battle = new BattleOutcome(adjLoc, scoreAgainst(adjLoc), false);
+                outcome.battles.add(battle);
+                // Detect when battles are lost
+                if (attackerBattle.scoreAgainst > battle.scoreAgainst) attackerBattle.didLose = true;
+                if (battle.scoreAgainst > attackerBattle.scoreAgainst) battle.didLose = true;
             }
-            for (Location loc : locationsToRemove) board.removeDieAt(loc);
-        }
+
+            // Remove the dice at the locations where a battle was lost
+            for (BattleOutcome battle : outcome.battles)
+                if (battle.didLose) board.removeDieAt(battle.location);
+
+            return outcome.battles.size() > 1 ? outcome : null;
+        } else return null;
     }
 
     /**
@@ -154,7 +170,6 @@ public class State {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
             visitedLocations.clear();
-            battleOccured = false;
         } else {
             for (int i = 0; i < move.getMoveLength(); i++)
                 this.applyStep(move.getStep(i));
@@ -654,7 +669,4 @@ public class State {
                 + ", and scores: WHITE - " + board.getScore(WHITE) + "; BLACK - " + board.getScore(BLACK) + ";";
     }
 
-    public boolean battleOccured() {
-        return battleOccured;
-    }
 }

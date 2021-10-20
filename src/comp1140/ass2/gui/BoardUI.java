@@ -117,7 +117,7 @@ public class BoardUI extends Group {
 
             // Apply the step to the state
             Step step = dieUI.getPotentialStep();
-            delegate.getState().applyStep(step);
+            WarOutcome outcome = delegate.getState().applyStep(step);
 
             // Make the potential die an actual die
             dieUI.setPotentialStep(null);
@@ -130,7 +130,7 @@ public class BoardUI extends Group {
 
             deselectAll(); // Reset all the board's contents
 
-            if (state.battleOccured()) {
+            if (outcome != null) {
                 // Update the adjacent and moved dice for when Contra battles happen
                 new Thread(() -> {
                     try { TimeUnit.SECONDS.sleep(1); }
