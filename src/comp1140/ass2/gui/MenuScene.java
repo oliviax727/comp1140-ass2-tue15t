@@ -53,7 +53,8 @@ public class MenuScene extends Scene {
         root.getChildren().addAll(setting, menuOne, menuTwo);
 
         makeSetting();
-        makeMenuOne();
+        //makeMenuOne();
+        makeMenuTwo();
     }
 
 
