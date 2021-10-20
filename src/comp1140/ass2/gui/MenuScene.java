@@ -122,8 +122,6 @@ public class MenuScene extends Scene {
         viewerButton.setOnMouseClicked(actionEvent -> {
             // TODO @Andrew maybe you can figure out how to make sure this
             //  doesn't look like it's stuck for a few seconds.
-            // TODO Add a loading screen!
-            //  Horizontal transition to Text that says "Loading"??
             // TODO @Zack make sure this doesn't let the user select an AI for contra
             TranslateTransition shiftOne = new TranslateTransition(Duration.millis(duration), menuOne);
             shiftOne.setByX(-getWidth());

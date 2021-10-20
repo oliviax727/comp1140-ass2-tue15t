@@ -44,7 +44,6 @@ public class StatusLabel extends Label {
     }
 
     public void updateForResult(Result result) {
-        // TODO Make this more user-friendly
         setText(result.toString());
     }
 }

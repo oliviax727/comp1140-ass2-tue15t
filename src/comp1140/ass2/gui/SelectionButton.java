@@ -7,8 +7,6 @@ import java.util.List;
 
 /**
  * A class which enables a user to select from multiple options
- * TODO (Andrew probably) make this look nicer by making it something like a
- *  Group that contains arrows to select between things
  */
 public class SelectionButton extends Button {
 
