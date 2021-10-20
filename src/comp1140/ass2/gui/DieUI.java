@@ -384,6 +384,7 @@ public class DieUI extends Group {
         animation.getChildren().add(new PauseTransition(Duration.seconds(1)));
 
         if (didLose) {
+            ImageView redDie = new ImageView(new Image(DieUI.class.getResource("assets/dice/red.png").toString()));
             animation.getChildren().add(new FillTransition(Duration.seconds(0.2), back, backColour, Color.TOMATO));
         }
         else animation.getChildren().add(new PauseTransition(Duration.seconds(0.2)));
@@ -393,7 +394,7 @@ public class DieUI extends Group {
         animation.setOnFinished((e) -> {
             if (didLose) setDie(null, () -> {
                 getChildren().remove(scoreDisplay);
-                //getChildren().remove(redDie);
+                getChildren().remove(redDie);
                 onCompletion.run();
             });
             else {
