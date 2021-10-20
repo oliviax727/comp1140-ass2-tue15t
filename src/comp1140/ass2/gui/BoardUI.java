@@ -128,12 +128,13 @@ public class BoardUI extends Group {
             // Remove the die where the move originated and add the one where it
             //  ended.
             Location initialLoc = step.getStartLoc();
-            Location endLoc = step.getEndLoc();
             pieces[initialLoc.x][initialLoc.y].setDie(null);
 
             deselectAll(); // Reset all the board's contents
 
             if (outcome != null) {
+                setInteractive(false);
+                ((GameScene) delegate).undoButton.setDisable(true);
                 // Update the adjacent and moved dice for when Contra battles happen
                 new Thread(() -> {
                     try { TimeUnit.MILLISECONDS.sleep(500); }
