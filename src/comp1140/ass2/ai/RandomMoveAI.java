@@ -2,12 +2,10 @@ package comp1140.ass2.ai;
 
 import comp1140.ass2.model.Move;
 import comp1140.ass2.model.State;
-import comp1140.ass2.model.Step;
 
 import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
 
 /**
  * AI that returns a "random" move

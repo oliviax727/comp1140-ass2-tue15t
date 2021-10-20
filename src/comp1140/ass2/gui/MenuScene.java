@@ -1,11 +1,14 @@
 package comp1140.ass2.gui;
 
+import javafx.animation.ParallelTransition;
+import javafx.animation.TranslateTransition;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 
 import java.util.Arrays;
 import java.util.List;
@@ -25,6 +28,8 @@ public class MenuScene extends Scene {
 
     private final Group root;
     private final Group setting = new Group();  // Background elements
+    private final Group menuOne = new Group(); // Initial menu of viewer + new game
+    private final Group menuTwo = new Group(); // Initial menu of viewer + new game
 
     // Buttons for changing the player of each colour
     Button wButton;
@@ -48,10 +53,18 @@ public class MenuScene extends Scene {
         this.root = root;
         this.moveMakers = moveMakers;
 
-        root.getChildren().addAll(setting);
+
+        // Pre-load fonts and CSS
+        String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";
+        getStylesheets().add(fontURL);
+        getStylesheets().add(getClass().getResource("css/viewer.css").toString());
+
+        this.root.getChildren().addAll(setting, menuOne, menuTwo);
+        menuTwo.setTranslateX(width);
 
         makeSetting();
-        setupButtons();
+        makeMenuOne();
+        makeMenuTwo();
     }
 
 
@@ -60,44 +73,64 @@ public class MenuScene extends Scene {
      * Creates the setting for the scene by placing background.
      */
     private void makeSetting() {
-        Image backgroundImage = new Image(getClass().getResource("assets/homeBackground.png").toString());
-        ImageView backgroundIV = new ImageView(backgroundImage);
+        ImageView backgroundIV = Game.makeIV("homeBackground");
         backgroundIV.setFitWidth(getWidth());
         backgroundIV.setFitHeight(getHeight());
         backgroundIV.setSmooth(true);
         setting.getChildren().add(backgroundIV);
+    }
 
+    private void shiftView(int k) {
+        int duration = 500;
+        TranslateTransition shiftOne = new TranslateTransition(Duration.millis(duration), menuTwo);
+        shiftOne.setByX(k*getWidth());
+        TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(duration), menuOne);
+        shiftTwo.setByX(k*getWidth());
+        new ParallelTransition(shiftOne, shiftTwo).play();
     }
 
     /**
      * Setup the buttons on the Scene
      */
-    private void setupButtons() {
+    private void makeMenuOne() {
 
-        wButton = new SelectionButton(moveMakers, 100, 190);
-        bButton = new SelectionButton(moveMakers, 600, 190);
-        modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 300, 100);
-        root.getChildren().addAll(wButton, bButton, modeButton);
-
-        Button confirmButton = new Button("Play Game");
-        confirmButton.setLayoutX(300);
-        confirmButton.setLayoutY(300);
-        confirmButton.setOnAction(actionEvent -> {
-            game.madeMenuSelection(wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur"));
+        MenuButton newGameButton = new MenuButton("newGameButton", getWidth()/2.0,360);
+        newGameButton.setOnMouseClicked(actionEvent -> {
+            shiftView(-1);
         });
-        root.getChildren().add(confirmButton);
-
-        Button viewerButton = new Button("Use Viewer");
-        viewerButton.setLayoutX(300);
-        viewerButton.setLayoutY(500);
-        viewerButton.setOnAction(actionEvent -> {
+        MenuButton viewerButton = new MenuButton("viewerButton", getWidth()/2.0,500);
+        viewerButton.setOnMouseClicked(actionEvent -> {
             // TODO @Andrew maybe you can figure out how to make sure this
             //  doesn't look like it's stuck for a few seconds.
+            // TODO Add a loading screen!
+            //  Horizontal transition to Text that says "Loading"??
             // TODO @Zack make sure this doesn't let the user select an AI for contra
             game.launchViewer();
         });
-        root.getChildren().add(viewerButton);
-
+        menuOne.getChildren().addAll(newGameButton, viewerButton);
     }
 
+    private void makeMenuTwo() {
+
+        MenuButton homeButton = new MenuButton("homeButton", 70, getHeight()-70);
+        homeButton.setOnMouseClicked(e -> {
+            shiftView(1);
+        });
+
+        ImageView options = Game.makeIV("options");
+        options.setFitWidth(getWidth());
+        options.setFitHeight(getHeight());
+
+        wButton = new SelectionButton(moveMakers, 600, 400);
+        bButton = new SelectionButton(moveMakers, 600, 470);
+        modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 600, 300);
+
+
+        MenuButton playButton = new MenuButton("playButton", getWidth()/2.0, 580);
+        playButton.setOnMouseClicked(e -> {
+            game.madeMenuSelection(wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur"));
+        });
+
+        menuTwo.getChildren().addAll(homeButton, options, playButton, wButton, bButton, modeButton);
+    }
 }

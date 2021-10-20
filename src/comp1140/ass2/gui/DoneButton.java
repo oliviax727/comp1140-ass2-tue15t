@@ -17,9 +17,7 @@ public class DoneButton extends Button {
         setLayoutX(780);
         setLayoutY(608);
         setDisable(true);
-        setOnAction(actionEvent -> {
-            delegate.finishMove();
-        });
+        setOnAction(actionEvent -> delegate.finishMove());
     }
 
 }

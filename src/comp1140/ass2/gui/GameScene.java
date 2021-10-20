@@ -12,7 +12,6 @@ import java.util.Stack;
 
 /**
  * @author Zack and Andrew
- * TODO make abstract class BoardScene
  */
 public class GameScene extends Scene implements UIDelegate {
 

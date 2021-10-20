@@ -1,11 +1,9 @@
 package comp1140.ass2.gui;
 
 import comp1140.ass2.model.*;
-import javafx.animation.Transition;
 import javafx.application.Platform;
 import javafx.scene.Group;
 
-import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
@@ -22,8 +20,6 @@ public class BoardUI extends Group {
     private static final int DIE_SIZE = 50;
 
     private final UIDelegate delegate;
-    private final int boardX;
-    private final int boardY;
 
     private final DieUI[][] pieces = new DieUI[7][7];
 
@@ -38,15 +34,13 @@ public class BoardUI extends Group {
     BoardUI (UIDelegate delegate, int x, int y, DieNet net) {
         super();
         this.delegate = delegate;
-        boardX = x;
-        boardY = y;
 
         // Set up the dice
         for (int col = 0; col < 7; col++) {
             for (int row = 0; row < 7; row++) {
                 DieUI dieUI = new DieUI(null, this, true, DIE_SIZE, true, net, true);
-                dieUI.setTranslateX(BOARD_EDGE + HOLE_SIZE/2.0 + col*(HOLE_SIZE+HOLE_SPACING)+boardX);
-                dieUI.setTranslateY(BOARD_EDGE + HOLE_SIZE/2.0 + (6-row)*(HOLE_SIZE+HOLE_SPACING)+boardY);
+                dieUI.setTranslateX(BOARD_EDGE + HOLE_SIZE/2.0 + col*(HOLE_SIZE+HOLE_SPACING)+x);
+                dieUI.setTranslateY(BOARD_EDGE + HOLE_SIZE/2.0 + (6-row)*(HOLE_SIZE+HOLE_SPACING)+y);
                 pieces[col][row] = dieUI;
                 getChildren().add(dieUI);
             }
