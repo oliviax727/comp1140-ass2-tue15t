@@ -9,6 +9,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.GaussianBlur;
@@ -16,6 +17,7 @@ import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
+import javafx.scene.layout.Background;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
@@ -346,8 +348,11 @@ public class DieUI extends Group {
         Group scoreDisplay = new Group();
         getChildren().add(scoreDisplay);
 
-        Circle back = new Circle(0, 0, size/2.3);
-        back.setFill(Color.WHITE);
+        Color backColour = die.owner == Player.WHITE ? Color.WHITE : Color.rgb(59, 59, 59);
+        Color textColour = die.owner == Player.WHITE ? Color.BLACK : Color.WHITE;
+
+        Circle back = new Circle(0, 0, size/2);
+        back.setFill(backColour);
         back.setEffect(new GaussianBlur());
         scoreDisplay.getChildren().add(back);
 
@@ -358,7 +363,7 @@ public class DieUI extends Group {
         scoreLabel.setTranslateX(-size/2.0);
         scoreLabel.setTranslateY(-size/2.0);
         scoreLabel.setStyle("-fx-font-family: Nunito; -fx-font-weight: bold; -fx-font-size: 30");
-        scoreLabel.setTextFill(Color.BLACK);
+        scoreLabel.setTextFill(textColour);
         scoreDisplay.getChildren().add(scoreLabel);
 
         SequentialTransition animation = new SequentialTransition();
@@ -368,7 +373,7 @@ public class DieUI extends Group {
 
         FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.3), scoreDisplay);
         fadeIn.setFromValue(0);
-        fadeIn.setToValue(0.9);
+        fadeIn.setToValue(1);
         growIn.getChildren().add(fadeIn);
 
         ScaleTransition scaleIn = new ScaleTransition(Duration.seconds(0.3), scoreDisplay);
@@ -378,8 +383,9 @@ public class DieUI extends Group {
 
         animation.getChildren().add(new PauseTransition(Duration.seconds(1)));
 
-        if (didLose) animation.getChildren().add(
-                new FillTransition(Duration.seconds(0.2), back, Color.WHITE, Color.TOMATO));
+        if (didLose) {
+            animation.getChildren().add(new FillTransition(Duration.seconds(0.2), back, backColour, Color.TOMATO));
+        }
         else animation.getChildren().add(new PauseTransition(Duration.seconds(0.2)));
 
         animation.getChildren().add(new PauseTransition(Duration.seconds(0.5)));
@@ -387,6 +393,7 @@ public class DieUI extends Group {
         animation.setOnFinished((e) -> {
             if (didLose) setDie(null, () -> {
                 getChildren().remove(scoreDisplay);
+                //getChildren().remove(redDie);
                 onCompletion.run();
             });
             else {
@@ -442,7 +449,7 @@ public class DieUI extends Group {
      */
     public void setSelected(boolean selected) {
         // TODO @Andrew make this something nicer - perhaps like a yellow border?
-        baseIV.setEffect(selected ? new Glow(0.7) : dropShadow());
+        baseIV.setEffect(selected ? new Glow(die.owner == Player.WHITE ? 0.7 : 0.4) : dropShadow());
         isSelected = selected;
     }
 
