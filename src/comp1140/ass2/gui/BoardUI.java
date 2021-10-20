@@ -280,7 +280,7 @@ public class BoardUI extends Group {
         Location end = step.getEndLoc();
         pieces[end.x][end.y].setDie(die);
         pieces[start.x][start.y].setDie(null, () -> {
-            try { TimeUnit.MILLISECONDS.sleep(200); }
+            try { TimeUnit.MILLISECONDS.sleep(400); }
             catch (InterruptedException e) { e.printStackTrace(); }
             playMoveFromStep(move, callback, stepNum + 1, die);
         });
