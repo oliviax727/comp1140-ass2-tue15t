@@ -7,13 +7,13 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Timeout(value = 130000, unit = MILLISECONDS)
 public class Tournament {
-    static Negamax negamax = new Negamax(1000);
-    static ABPAI abpai = new ABPAI(1000);
+    static Negamax negamax = new Negamax(500);
+    static ABPAI abpai = new ABPAI(500);
     static long timeout = 60_000;
 
     public static void main(String[] args) {
         long start = System.currentTimeMillis();
-        int[] scores = new int[] {0, 0, 0};
+        int[] scores = new int[] {0, 0};
 
         while (System.currentTimeMillis() - start < timeout) {
             State end = simpleTournament(new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7"), true);
@@ -21,7 +21,8 @@ public class Tournament {
                     "Game (ABPAI vs. Negamax) with result: " + end.getResult()
                             + " and white score " + end.getBoard().getScore(Player.WHITE)
                     );
-            scores[end.getResult().ordinal() - 1]++;
+            scores[0] += end.getBoard().getScore(Player.WHITE);
+            scores[1] += end.getBoard().getScore(Player.BLACK);
         }
 
         while (System.currentTimeMillis() - start < timeout) {
@@ -30,16 +31,12 @@ public class Tournament {
                     "Game (Negamax vs. ABPAI) with result: " + end.getResult()
                             + " and white score " + end.getBoard().getScore(Player.WHITE)
             );
-            switch (end.getResult()) {
-                case WHITE_WIN: scores[1]++;
-                case BLACK_WIN: scores[0]++;
-                case DRAW: scores[2]++;
-            }
+            scores[0] += end.getBoard().getScore(Player.BLACK);
+            scores[1] += end.getBoard().getScore(Player.WHITE);
         }
 
         System.out.println(
-                "Tournament Complete with ABPAI wins: " + scores[0] + "; Negamax wins: " +
-                        scores[1] + "; Draws: " + scores[2] + "."
+                "Tournament Complete with ABPAI score: " + scores[0] + "; Negamax score: " + scores[1] + "."
         );
     }
 
