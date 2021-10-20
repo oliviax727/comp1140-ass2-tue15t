@@ -26,6 +26,9 @@ public class MenuButton extends Group {
         setOnMouseExited(e -> {
             setMouseOver(false);
         });
+        setOnMousePressed(e -> {
+            setMouseOver(false);
+        });
     }
 
     private void setMouseOver (boolean mouseOver) {
