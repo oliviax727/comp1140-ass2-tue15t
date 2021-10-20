@@ -182,10 +182,10 @@ public class GameScene extends Scene implements UIDelegate {
      * Undo and go back to the previously saved state on the stack
      */
     public void undo() {
+        boardUI.setInteractive(false);
         state = history.pop();
         while (!state.isFirstStep())
             state = history.pop();
-        boardUI.setInteractive(false);
         undoButton.setDisable(true);
         update();
         enactTurn();
