@@ -278,6 +278,11 @@ public class DieUI extends Group {
      * @return the transition object
      */
     public Transition setDie(Die die, Runnable callback) {
+
+        if (this.die == null && die == null ||
+                this.die != null && die != null && this.die.representsSame(die))
+            return new PauseTransition();
+
         if (!isAnimated) {
             this.die = die;
             update();
