@@ -96,7 +96,7 @@ public class Game extends Application {
             case "Random Move AI" -> { return new RandomMoveAI(); }
             case "ABPAI" -> { return new ABPAI(); }
             case "Negamax" -> { return new Negamax(); }
-            default -> { throw new IllegalArgumentException("Did not recognise string as a valid AI player"); }
+            default -> throw new IllegalArgumentException("Did not recognise string as a valid AI player");
         }
     }
 
