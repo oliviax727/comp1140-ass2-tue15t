@@ -7,8 +7,8 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Timeout(value = 130000, unit = MILLISECONDS)
 public class Tournament {
-    static Negamax negamax = new Negamax();
-    static ABPAI abpai = new ABPAI();
+    static Negamax negamax = new Negamax(1000);
+    static ABPAI abpai = new ABPAI(1000);
     static long timeout = 60_000;
 
     public static void main(String[] args) {

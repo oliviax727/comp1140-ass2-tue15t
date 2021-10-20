@@ -11,6 +11,14 @@ public class ABPAI extends TimedAI {
      * @author Olivia
      */
 
+    public ABPAI() {
+        super();
+    }
+
+    public ABPAI(int timeout) {
+        super(timeout);
+    }
+
 /*
 (Original Psuedocode - Remove when complete)
 

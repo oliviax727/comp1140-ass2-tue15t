@@ -13,6 +13,14 @@ public class Negamax extends TimedAI {
      * @author Olivia
      */
 
+    public Negamax() {
+        super();
+    }
+
+    public Negamax(int timeout) {
+        super(timeout);
+    }
+
     @Override
     protected Move runAI(State state, int n) {
         return negamax(state, Player.toPlayer(state.getCurrentTurn()), n, true).getValue();
