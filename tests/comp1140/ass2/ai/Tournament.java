@@ -1,10 +1,6 @@
 package comp1140.ass2.ai;
 
-import comp1140.ass2.model.Player;
-import comp1140.ass2.model.Result;
-import comp1140.ass2.model.State;
-import comp1140.ass2.model.Turn;
-import org.junit.jupiter.api.Test;
+import comp1140.ass2.model.*;
 import org.junit.jupiter.api.Timeout;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
@@ -47,16 +43,20 @@ public class Tournament {
         );
     }
 
-    public static State simpleTournament(State state, boolean ABfirst) {
+    public static State simpleTournament(State state, boolean ABFirst) {
         boolean first = true;
+        Tally tally = new Tally();
+
         while (state.getCurrentTurn() != Turn.GAMEOVER) {
-            if (first && ABfirst) {
+            if (tally.addState(state)) { break; }
+            if (first && ABFirst) {
                 state.applyMove(abpai.getMoveForState(state));
             } else {
                 state.applyMove(negamax.getMoveForState(state));
             }
             first = !first;
         }
+
         return state;
     }
 }

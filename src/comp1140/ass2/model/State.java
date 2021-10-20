@@ -644,6 +644,8 @@ public class State {
 
     /**
      * Automatically puts the state in a draw. Occurs when the state in question has been reached multiple times.
+     *
+     * @author Olivia
      */
     public void autoDraw() {
         currentTurn = GAMEOVER;
