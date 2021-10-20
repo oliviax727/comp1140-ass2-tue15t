@@ -484,7 +484,6 @@ public class DieUI extends Group {
      *                      a potential step
      */
     public void setPotentialStep(Step potentialStep) {
-        // TODO @Andrew probably make this nicer
         this.potentialStep = potentialStep;
         if (handler.transitionInProgress.getStatus() == Animation.Status.RUNNING && !isPotential()) {
             /*

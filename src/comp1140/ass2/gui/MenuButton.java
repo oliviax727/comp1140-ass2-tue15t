@@ -37,6 +37,4 @@ public class MenuButton extends Group {
         t.setToY(mouseOver ? HOVER_GROWTH_FACTOR : 1);
         t.play();
     }
-
-    //TODO make button shrink on mousedown
 }

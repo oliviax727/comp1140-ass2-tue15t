@@ -18,11 +18,6 @@ import java.util.List;
 
 /**
  * Menu for the start of the Cublino game
- * TODO @Andrew - make it pretty :) (and update the author tag(s))
- *   If you make the UI more complicated, it also might be worth putting
- *   some of these things in separate classes.
- * TODO make it possible to make player names too.
- * @author Zack
  */
 public class MenuScene extends Scene {
 
@@ -52,6 +47,7 @@ public class MenuScene extends Scene {
      *                   MoveMakers
      * @param game the Game object that this object should notify about
      *             selections
+     * @author Andrew
      */
     public MenuScene(Group root, double width, double height, List<String> moveMakers, Game game) {
         super(root, width, height);
@@ -77,6 +73,7 @@ public class MenuScene extends Scene {
 
     /**
      * Creates the setting for the scene by placing background.
+     * @author Andrew
      */
     private void makeSetting() {
         ImageView backgroundIV = Game.makeIV("homeBackground");
@@ -86,6 +83,10 @@ public class MenuScene extends Scene {
         setting.getChildren().add(backgroundIV);
     }
 
+    /**
+     * Loading screen.
+     * @author Andrew
+     */
     private void makeLoading() {
         Label loadingLabel = new Label("Loading...");
         loadingLabel.setStyle("-fx-font-family: Nunito; -fx-font-size: 40; -fx-font-weight: bold;");
@@ -95,6 +96,10 @@ public class MenuScene extends Scene {
         loading.getChildren().add(loadingLabel);
     }
 
+    /**
+     * Transitions between menuOne and menuTwo.
+     * @author Andrew
+     */
     private void shiftView(int k) {
         TranslateTransition shiftOne = new TranslateTransition(Duration.millis(duration), menuTwo);
         shiftOne.setByX(k*getWidth());
@@ -104,7 +109,8 @@ public class MenuScene extends Scene {
     }
 
     /**
-     * Setup the buttons on the Scene
+     * Initial interactive elements on the home screen.
+     * @author Andrew
      */
     private void makeMenuOne() {
 
@@ -132,6 +138,10 @@ public class MenuScene extends Scene {
         menuOne.getChildren().addAll(newGameButton, viewerButton);
     }
 
+    /**
+     * Creates elements on page after new game is pressed.
+     * @author Andrew
+     */
     private void makeMenuTwo() {
 
         MenuButton homeButton = new MenuButton("homeButton", 70, getHeight()-70);

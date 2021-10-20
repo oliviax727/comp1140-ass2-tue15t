@@ -4,7 +4,6 @@ import javafx.scene.control.Button;
 
 /**
  * A class for the done button in GameScene for completing a turn
- * TODO (Andrew probably) make this look nicer
  */
 public class DoneButton extends Button {
 
