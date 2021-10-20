@@ -219,4 +219,12 @@ public class Die {
                 (character >= 97 && character <= 120); // a-x
     }
 
+    /**
+     * Compares two dice to see if they represent the same underlying die
+     * @param die the die to compare to
+     * @return true if the dice are externally equal, false otherwise
+     */
+    public boolean representsSame(Die die) {
+        return toEncoding() == die.toEncoding();
+    }
 }

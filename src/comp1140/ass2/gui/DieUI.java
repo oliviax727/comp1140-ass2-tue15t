@@ -9,7 +9,6 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.GaussianBlur;
@@ -17,7 +16,6 @@ import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
-import javafx.scene.layout.Background;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.util.Duration;
@@ -103,30 +101,30 @@ public class DieUI extends Group {
         }
 
         /**
-         * @param isInstant true if the animation should happen instantly, false otherwise
          * @return an animation that fades the die in
          */
-        private ParallelTransition animateIn(boolean isInstant) {
-            Duration duration = isInstant ? Duration.ZERO : GROW_IN_DURATION;
+        private ParallelTransition animateIn() {
+            Duration duration = GROW_IN_DURATION;
             FadeTransition fade = new FadeTransition(duration, DieUI.this);
             ScaleTransition scale = new ScaleTransition(duration, DieUI.this);
+            fade.setFromValue(0);
             fade.setToValue(1);
-            scale.setToX(1);
-            scale.setToY(1);
+            scale.setFromX(SHRINK_OUT_FACTOR); scale.setToX(1);
+            scale.setFromY(SHRINK_OUT_FACTOR); scale.setToY(1);
             return new ParallelTransition(fade, scale);
         }
 
         /**
-         * @param isInstant true if the animation should happen instantly, false otherwise
          * @return an animation that fades the die out
          */
-        private ParallelTransition animateOut(boolean isInstant) {
-            Duration duration = isInstant ? Duration.ZERO : SHRINK_OUT_DURATION;
+        private ParallelTransition animateOut() {
+            Duration duration = SHRINK_OUT_DURATION;
             FadeTransition fade = new FadeTransition(duration, DieUI.this);
             ScaleTransition scale = new ScaleTransition(duration, DieUI.this);
+            fade.setFromValue(1);
             fade.setToValue(0);
-            scale.setToX(SHRINK_OUT_FACTOR);
-            scale.setToY(SHRINK_OUT_FACTOR);
+            scale.setFromX(1); scale.setToX(SHRINK_OUT_FACTOR);
+            scale.setFromY(1); scale.setToY(SHRINK_OUT_FACTOR);
             return new ParallelTransition(fade, scale);
         }
 
@@ -280,6 +278,11 @@ public class DieUI extends Group {
      * @return the transition object
      */
     public Transition setDie(Die die, Runnable callback) {
+
+        if (this.die == null && die == null ||
+                this.die != null && die != null && this.die.representsSame(die))
+            return new PauseTransition();
+
         if (!isAnimated) {
             this.die = die;
             update();
@@ -293,21 +296,19 @@ public class DieUI extends Group {
                 handler.transitionInProgress.getOnFinished().handle(new ActionEvent());
                 handler.transitionInProgress.stop();
             }
-            if (this.die == null) handler.animateOut(true).play();
-            else handler.animateIn(true).play();
 
             // For fade out, the update happens after, for a fade in, the update
             //  happens before
             Transition t;
             this.die = die;
             if (die == null) {
-                t = handler.animateOut(false);
+                t = handler.animateOut();
                 t.setOnFinished(e -> {
                     update();
                     callback.run();
                 });
             } else {
-                t = handler.animateIn(false);
+                t = handler.animateIn();
                 t.setOnFinished(e -> { callback.run(); });
                 update();
             }
@@ -451,6 +452,13 @@ public class DieUI extends Group {
     public void setIsViewClassic(boolean isViewClassic) {
         this.isViewClassic = isViewClassic;
         update();
+    }
+
+    /**
+     * @return true if the view is classic, false otherwise
+     */
+    public boolean isViewClassic() {
+        return isViewClassic;
     }
 
     /**
