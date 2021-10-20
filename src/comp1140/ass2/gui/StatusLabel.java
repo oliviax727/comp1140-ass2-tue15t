@@ -36,10 +36,11 @@ public class StatusLabel extends Label {
      * @param agent the agent to update text for
      */
     public void updateForAgent(Agent agent) {
+        String player = agent.getPlayer().toNotCapsString();
         if (agent.getAi() == null)
-            setText(agent.getPlayer() + ", please make a move");
+            setText(player + ", please make a move.");
         else
-            setText("AI is making a move for " + agent.getPlayer());
+            setText("AI is making a move for " + player+".");
     }
 
     public void updateForResult(Result result) {
