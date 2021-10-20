@@ -15,7 +15,6 @@ import javafx.scene.paint.Color;
 public class StateText extends Group {
     private final int TURN_Y_POSITION = 172; // y-position of the Turn heading & text
     private final PanelHeadingLabel turnHeading = new PanelHeadingLabel("Turn", TURN_Y_POSITION);
-    private PanelDataLabel turnText;
 
     /**
      * Default constructor for when state is invalid or not given.
@@ -25,18 +24,10 @@ public class StateText extends Group {
         update(null);
     }
 
-//    /**
-//     * Constructs a StateText object given a certain state
-//     * @param state the state
-//     */
-//    StateText(State state) {
-//        super();
-//        update(state);
-//    }
-
     void update(State state) {
         getChildren().clear();
 
+        PanelDataLabel turnText;
         if (state == null) {
             turnText = new PanelDataLabel("None ", TURN_Y_POSITION-2);
             getChildren().addAll(turnHeading, turnText);
@@ -44,7 +35,7 @@ public class StateText extends Group {
             // The game mode text (i.e. Pur/Contra)
             Label gameModeText = new Label(state.isPur?"Pur":"Contra");
             gameModeText.setPrefWidth(100);
-            gameModeText.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200; -fx-font-style: italic;");
+            gameModeText.setStyle("-fx-font-family: Nunito; -fx-font-size: 30; -fx-font-weight: 200px; -fx-font-style: italic;");
             gameModeText.setTextFill(Color.WHITE);
             gameModeText.setLayoutX(760);
             gameModeText.setLayoutY(90);

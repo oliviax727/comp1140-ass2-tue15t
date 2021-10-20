@@ -309,7 +309,7 @@ public class DieUI extends Group {
                 });
             } else {
                 t = handler.animateIn();
-                t.setOnFinished(e -> { callback.run(); });
+                t.setOnFinished(e -> callback.run());
                 update();
             }
             handler.transitionInProgress = t;
@@ -372,7 +372,7 @@ public class DieUI extends Group {
 
         animation.getChildren().add(new PauseTransition(Duration.seconds(1)));
 
-        ImageView redDie = new ImageView(new Image(DieUI.class.getResource("assets/dice/red.png").toString()));;
+        ImageView redDie = new ImageView(new Image(DieUI.class.getResource("assets/dice/red.png").toString()));
         redDie.setFitWidth(size*2.0);
         redDie.setFitHeight(size*2.0);
         redDie.setX(-size);

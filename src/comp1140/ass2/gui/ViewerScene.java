@@ -1,7 +1,5 @@
 package comp1140.ass2.gui;
 
-import comp1140.ass2.model.Board;
-import comp1140.ass2.model.Die;
 import comp1140.ass2.model.State;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -19,7 +17,6 @@ public class ViewerScene extends Scene implements UIDelegate {
     private static final int VIEWER_HEIGHT = 700;
 
     /* UI elements */
-    private final Group root;
     private final Group controls = new Group(); // Contains the placement controls, and the view mode controls
     private final Group setting = new Group();  // Background elements
     private final ViewModeButton viewModeButton = new ViewModeButton(true, this); // View-mode button
@@ -37,7 +34,6 @@ public class ViewerScene extends Scene implements UIDelegate {
      */
     public ViewerScene(Group root) {
         super(root, VIEWER_WIDTH, VIEWER_HEIGHT);
-        this.root = root;
 
         // Pre-load fonts and CSS
         String fontURL = "https://fonts.googleapis.com/css?family=Nunito:ital,wght@0,400;0,700;1,200;1,400;1,700;";

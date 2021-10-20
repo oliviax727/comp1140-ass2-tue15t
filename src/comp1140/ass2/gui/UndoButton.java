@@ -17,9 +17,7 @@ public class UndoButton extends Button {
         setLayoutX(680);
         setLayoutY(608);
         setDisable(true);
-        setOnAction(actionEvent -> {
-            delegate.undo();
-        });
+        setOnAction(actionEvent -> delegate.undo());
     }
 
 }

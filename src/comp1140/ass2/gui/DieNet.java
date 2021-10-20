@@ -9,7 +9,6 @@ import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.control.Label;
-import javafx.util.Duration;
 
 /**
  * Group for the dice net. This group renders
@@ -28,9 +27,6 @@ public class DieNet extends Group {
     private static final int OUTLINE_WEIGHT = 3;
 
     private final DieUI[] diceUI = new DieUI[6];
-
-    // Heading for the Dice Net
-    private final PanelHeadingLabel heading = new PanelHeadingLabel("Dice Net", 220);
 
     /**
      * Class for the default net skeleton outlines.
@@ -72,7 +68,11 @@ public class DieNet extends Group {
      */
     DieNet() {
         super();
+
+        // Heading for the Dice Net
+        PanelHeadingLabel heading = new PanelHeadingLabel("Dice Net", 220);
         getChildren().add(heading);
+
         // Put the outlines in
         this.placeDie(new Node[]{
                 new Outline("Top"),
