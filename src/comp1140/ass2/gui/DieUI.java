@@ -11,11 +11,13 @@ import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
 /**
@@ -321,6 +323,91 @@ public class DieUI extends Group {
      */
     public Transition setDie(Die die) {
         return setDie(die, () -> {});
+    }
+
+    /**
+     * Display a series of animations on a particular die that represents a
+     * contra battle happening.
+     *
+     * First, the score will be displayed in a graphic above the die.
+     *
+     * If the die has won the battle, after a delay, the score will be removed.
+     *
+     * If the die has lost the battle, after a delay, the score will turn red
+     * and the die will be removed with setDie(null) along with the graphic
+     * being removed.
+     *
+     * @param score the score to display
+     * @param didLose true if the die looses the battle, false otherwise
+     * @param onCompletion a Runnable to call after the animation
+     */
+    public void showBattle(int score, boolean didLose, Runnable onCompletion) {
+
+        Group scoreDisplay = new Group();
+        getChildren().add(scoreDisplay);
+
+        Circle back = new Circle(0, 0, size/2.3);
+        back.setFill(Color.WHITE);
+        back.setEffect(new GaussianBlur());
+        scoreDisplay.getChildren().add(back);
+
+        Label scoreLabel = new Label(""+score);
+        scoreLabel.setPrefHeight(size);
+        scoreLabel.setPrefWidth(size);
+        scoreLabel.setAlignment(Pos.CENTER);
+        scoreLabel.setTranslateX(-size/2.0);
+        scoreLabel.setTranslateY(-size/2.0);
+        scoreLabel.setStyle("-fx-font-family: Nunito; -fx-font-weight: bold; -fx-font-size: 30");
+        scoreLabel.setTextFill(Color.BLACK);
+        scoreDisplay.getChildren().add(scoreLabel);
+
+        SequentialTransition animation = new SequentialTransition();
+
+        ParallelTransition growIn = new ParallelTransition();
+        animation.getChildren().add(growIn);
+
+        FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.3), scoreDisplay);
+        fadeIn.setFromValue(0);
+        fadeIn.setToValue(0.9);
+        growIn.getChildren().add(fadeIn);
+
+        ScaleTransition scaleIn = new ScaleTransition(Duration.seconds(0.3), scoreDisplay);
+        scaleIn.setFromX(0.7); scaleIn.setFromY(0.7);
+        scaleIn.setToX(1); scaleIn.setToY(1);
+        growIn.getChildren().add(scaleIn);
+
+        animation.getChildren().add(new PauseTransition(Duration.seconds(1)));
+
+        if (didLose) animation.getChildren().add(
+                new FillTransition(Duration.seconds(0.2), back, Color.WHITE, Color.TOMATO));
+        else animation.getChildren().add(new PauseTransition(Duration.seconds(0.2)));
+
+        animation.getChildren().add(new PauseTransition(Duration.seconds(0.5)));
+
+        animation.setOnFinished((e) -> {
+            if (didLose) setDie(null, () -> {
+                getChildren().remove(scoreDisplay);
+                onCompletion.run();
+            });
+            else {
+                ParallelTransition shrinkOut = new ParallelTransition();
+
+                FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.3), scoreDisplay);
+                fadeOut.setToValue(0);
+                growIn.getChildren().add(fadeOut);
+
+                ScaleTransition scaleOut = new ScaleTransition(Duration.seconds(0.3), scoreDisplay);
+                scaleOut.setToX(0.7); scaleOut.setToY(0.7);
+                growIn.getChildren().add(scaleOut);
+
+                shrinkOut.setOnFinished((e1) -> {
+                    getChildren().remove(scoreDisplay);
+                    onCompletion.run();
+                });
+            }
+        });
+
+        animation.play();
     }
 
     /**
