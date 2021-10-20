@@ -14,7 +14,8 @@ public class UndoButton extends Button {
      */
     UndoButton(GameScene delegate) {
         super("Undo");
-        setLayoutX(680);
+        setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
+        setLayoutX(765);
         setLayoutY(608);
         setDisable(true);
         setOnAction(actionEvent -> delegate.undo());
