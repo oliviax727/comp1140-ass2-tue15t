@@ -362,18 +362,13 @@ public class DieUI extends Group {
 
         SequentialTransition animation = new SequentialTransition();
 
-        ParallelTransition growIn = new ParallelTransition();
-        animation.getChildren().add(growIn);
-
         FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.3), scoreDisplay);
         fadeIn.setFromValue(0);
         fadeIn.setToValue(1);
-        growIn.getChildren().add(fadeIn);
-
         ScaleTransition scaleIn = new ScaleTransition(Duration.seconds(0.3), scoreDisplay);
         scaleIn.setFromX(0.7); scaleIn.setFromY(0.7);
         scaleIn.setToX(1); scaleIn.setToY(1);
-        growIn.getChildren().add(scaleIn);
+        animation.getChildren().add(new ParallelTransition(fadeIn, scaleIn));
 
         animation.getChildren().add(new PauseTransition(Duration.seconds(1)));
 
@@ -404,15 +399,12 @@ public class DieUI extends Group {
                 onCompletion.run();
             });
             else {
-                ParallelTransition shrinkOut = new ParallelTransition();
 
                 FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.4), scoreDisplay);
                 fadeOut.setToValue(0);
-                shrinkOut.getChildren().add(fadeOut);
-
                 ScaleTransition scaleOut = new ScaleTransition(Duration.seconds(0.4), scoreDisplay);
                 scaleOut.setToX(0.7); scaleOut.setToY(0.7);
-                shrinkOut.getChildren().add(scaleOut);
+                Transition shrinkOut = new ParallelTransition(fadeOut, scaleOut);
 
                 shrinkOut.setOnFinished((e1) -> {
                     getChildren().remove(scoreDisplay);
