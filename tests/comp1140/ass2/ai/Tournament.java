@@ -1,21 +1,17 @@
 package comp1140.ass2.ai;
 
 import comp1140.ass2.model.*;
-import org.junit.jupiter.api.Timeout;
 
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
-
-@Timeout(value = 130000, unit = MILLISECONDS)
 public class Tournament {
     static Negamax negamax = new Negamax(500);
     static ABPAI abpai = new ABPAI(500);
-    static long timeout = 60_000;
+    static long timeout = 120_000;
 
     public static void main(String[] args) {
         long start = System.currentTimeMillis();
         int[] scores = new int[] {0, 0};
 
-        while (System.currentTimeMillis() - start < timeout) {
+        while (System.currentTimeMillis() - start < timeout / 2) {
             State end = simpleTournament(new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7"), true);
             System.out.println(
                     "Game (ABPAI vs. Negamax) with result: " + end.getResult()
