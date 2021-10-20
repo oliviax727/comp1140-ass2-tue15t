@@ -2,12 +2,15 @@ package comp1140.ass2.gui;
 
 import javafx.animation.ParallelTransition;
 import javafx.animation.TranslateTransition;
+import javafx.application.Platform;
+import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
 import java.util.Arrays;
@@ -30,11 +33,15 @@ public class MenuScene extends Scene {
     private final Group setting = new Group();  // Background elements
     private final Group menuOne = new Group(); // Initial menu of viewer + new game
     private final Group menuTwo = new Group(); // Initial menu of viewer + new game
+    private final Group loading = new Group(); // Loading Screen.
 
     // Buttons for changing the player of each colour
     Button wButton;
     Button bButton;
     Button modeButton;
+
+
+    private final int duration = 500;
 
     /**
      * Constructs a MenuScene to display a menu where a player can chose
@@ -59,10 +66,12 @@ public class MenuScene extends Scene {
         getStylesheets().add(fontURL);
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
-        this.root.getChildren().addAll(setting, menuOne, menuTwo);
+        this.root.getChildren().addAll(setting, menuOne, menuTwo, loading);
         menuTwo.setTranslateX(width);
+        loading.setTranslateX(width);
 
         makeSetting();
+        makeLoading();
         makeMenuOne();
         makeMenuTwo();
     }
@@ -80,8 +89,16 @@ public class MenuScene extends Scene {
         setting.getChildren().add(backgroundIV);
     }
 
+    private void makeLoading() {
+        Label loadingLabel = new Label("Loading...");
+        loadingLabel.setStyle("-fx-font-family: Nunito; -fx-font-size: 40; -fx-font-weight: bold;");
+        loadingLabel.setTextFill(Color.WHITE);
+        loadingLabel.setLayoutX(getWidth()/2.0-80);
+        loadingLabel.setLayoutY(getHeight()/2.0);
+        loading.getChildren().add(loadingLabel);
+    }
+
     private void shiftView(int k) {
-        int duration = 500;
         TranslateTransition shiftOne = new TranslateTransition(Duration.millis(duration), menuTwo);
         shiftOne.setByX(k*getWidth());
         TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(duration), menuOne);
@@ -105,6 +122,14 @@ public class MenuScene extends Scene {
             // TODO Add a loading screen!
             //  Horizontal transition to Text that says "Loading"??
             // TODO @Zack make sure this doesn't let the user select an AI for contra
+            TranslateTransition shiftOne = new TranslateTransition(Duration.millis(duration), menuOne);
+            shiftOne.setByX(-getWidth());
+            TranslateTransition shiftLoading = new TranslateTransition(Duration.millis(duration), loading);
+            shiftLoading.setByX(-getWidth());
+            new Thread(()->{
+                new ParallelTransition(shiftOne, shiftLoading).play();
+            }).start();
+
             game.launchViewer();
         });
         menuOne.getChildren().addAll(newGameButton, viewerButton);
@@ -128,6 +153,13 @@ public class MenuScene extends Scene {
 
         MenuButton playButton = new MenuButton("playButton", getWidth()/2.0, 580);
         playButton.setOnMouseClicked(e -> {
+            TranslateTransition shiftTwo = new TranslateTransition(Duration.millis(duration), menuTwo);
+            TranslateTransition shiftLoading = new TranslateTransition(Duration.millis(duration), loading);
+            shiftTwo.setByX(-getWidth());
+            shiftLoading.setByX(-getWidth());
+            new Thread(()->{
+                new ParallelTransition(shiftTwo, shiftLoading).play();
+            }).start();
             game.madeMenuSelection(wButton.getText(), bButton.getText(), modeButton.getText().equals("Pur"));
         });
 

@@ -70,7 +70,7 @@ public class ViewerScene extends Scene implements UIDelegate {
      * Creates the setting for the scene by placing background.
      */
     private void makeSetting() {
-        Image backgroundImage = new Image(getClass().getResource("assets/viewerBackground.png").toString());
+        Image backgroundImage = new Image(getClass().getResource("assets/gameBackground2.png").toString());
         ImageView backgroundIV = new ImageView(backgroundImage);
         backgroundIV.setFitWidth(getWidth());
         backgroundIV.setFitHeight(getHeight());
