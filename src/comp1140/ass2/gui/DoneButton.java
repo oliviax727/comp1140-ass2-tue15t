@@ -4,7 +4,6 @@ import javafx.scene.control.Button;
 
 /**
  * A class for the done button in GameScene for completing a turn
- * TODO (Andrew probably) make this look nicer
  */
 public class DoneButton extends Button {
 
@@ -14,7 +13,8 @@ public class DoneButton extends Button {
      */
     DoneButton(GameScene delegate) {
         super();
-        setLayoutX(780);
+        setStyle("-fx-font-family: Nunito; -fx-font-size: 16; -fx-background-color: white;");
+        setLayoutX(665);
         setLayoutY(608);
         setDisable(true);
         setOnAction(actionEvent -> delegate.finishMove());

@@ -42,4 +42,6 @@ public enum Player {
      */
     @Override
     public String toString() { return (this == BLACK) ? "BLACK" : "WHITE"; }
+
+    public String toNotCapsString() { return (this == BLACK) ? "Black" : "White"; }
 }

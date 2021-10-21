@@ -6,6 +6,7 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.Color;
 
 import java.util.Stack;
 
@@ -13,6 +14,8 @@ import java.util.Stack;
  * @author Zack and Andrew
  */
 public class GameScene extends Scene implements UIDelegate {
+
+    private final Game game;
 
     /* Viewer dimensions */
     private static final int GAME_WIDTH = 933;
@@ -41,8 +44,12 @@ public class GameScene extends Scene implements UIDelegate {
      * @param blackAgent the agent for the black player
      * @param isPur true if the game is of the Pur variant, false otherwise
      */
-    public GameScene(Group root, Agent whiteAgent, Agent blackAgent, boolean isPur) {
+    public GameScene(Group root, Agent whiteAgent, Agent blackAgent, boolean isPur, Game game) {
         super(root, GAME_WIDTH, GAME_HEIGHT);
+        this.setFill(Color.rgb(97, 175, 255));
+        this.game = game;
+        root.getChildren().add(setting);
+        makeSetting();
 
         this.whiteAgent = whiteAgent;
         this.blackAgent = blackAgent;
@@ -54,13 +61,12 @@ public class GameScene extends Scene implements UIDelegate {
         getStylesheets().add(getClass().getResource("css/viewer.css").toString());
 
         // Add UI elements
-        root.getChildren().addAll(setting, boardUI, dieNet, stateText,
+        root.getChildren().addAll(boardUI, dieNet, stateText,
                 statusLabel, doneButton, viewModeButton,
                 new PanelHeadingLabel("View Mode", 125),
                 undoButton);
 
         // Set-up scene
-        makeSetting();
         update();
 
         // If a click is not consumed and reaches this point, deselect everything
@@ -80,7 +86,13 @@ public class GameScene extends Scene implements UIDelegate {
         backgroundIV.setFitWidth(getWidth());
         backgroundIV.setFitHeight(getHeight());
         backgroundIV.setSmooth(true);
-        setting.getChildren().add(backgroundIV);
+
+        MenuButton homeButton = new MenuButton("homeButton", 70, getHeight()-70);
+        homeButton.setOnMouseClicked(e -> {
+            game.launchHome();
+        });
+
+        setting.getChildren().addAll(backgroundIV, homeButton);
     }
 
     /**

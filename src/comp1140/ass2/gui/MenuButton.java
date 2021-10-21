@@ -26,6 +26,9 @@ public class MenuButton extends Group {
         setOnMouseExited(e -> {
             setMouseOver(false);
         });
+        setOnMousePressed(e -> {
+            setMouseOver(false);
+        });
     }
 
     private void setMouseOver (boolean mouseOver) {
@@ -34,6 +37,4 @@ public class MenuButton extends Group {
         t.setToY(mouseOver ? HOVER_GROWTH_FACTOR : 1);
         t.play();
     }
-
-    //TODO make button shrink on mousedown
 }

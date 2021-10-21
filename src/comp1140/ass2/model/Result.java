@@ -17,4 +17,13 @@ public enum Result {
     Result(int number) {
         this.number = number;
     }
+
+    @Override
+    public String toString() {
+        return switch (this) {
+            case BLACK_WIN -> "Black is Victorious!";
+            case WHITE_WIN -> "White is Victorious!";
+            case DRAW -> "The Game is a Draw.";
+        };
+    }
 }
