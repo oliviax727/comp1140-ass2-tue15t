@@ -36,7 +36,7 @@ declaration: >-
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
 code:
-  - comment: Alpha-Beta Pruning Algorithim (Psuedocode). Had to be Reverse-Engineered into Java. Artificial Intelligence - A Modern Approach, 4th US ed. Figure 5.7, Psuedocode Appendix, page 12.
+  - comment: Alpha-Beta Pruning Algorithim (Psuedocode). Had to be Reverse-Engineered into Java (page 12).
     url: http://aima.cs.berkeley.edu/algorithms.pdf
     licence: MIT Liscence
 
