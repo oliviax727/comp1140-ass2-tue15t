@@ -32,10 +32,10 @@ public class Game extends Application {
 
     private final ArrayList<String> moveMakers = new ArrayList<>(Arrays.asList(
             "Human",
-            "Random Move",
-            "ABPAI",
-            "Negamax"
-            /*Make sure length of this name is no longer than "Random Move" and check it isnt too long*/
+            "Easy AI",
+            "Medium AI",
+            "Hard AI"
+            /*Make sure length of this name is no longer than "Random Move" and check it isn't too long*/
     ));
 
     // The application stage
@@ -95,9 +95,9 @@ public class Game extends Application {
     private AI createAIFromString(String str) {
         switch (str) {
             case "Human" -> { return null; }
-            case "Random Move" -> { return new RandomMoveAI(); }
-            case "ABPAI" -> { return new ABPAI(1000); }
-            case "Negamax" -> { return new Negamax(1000); }
+            case "Easy AI" -> { return new RandomMoveAI(); }
+            case "Hard AI" -> { return new ABPAI(2000); }
+            case "Medium AI" -> { return new Negamax(1500); }
             default -> throw new IllegalArgumentException("Did not recognise string as a valid AI player");
         }
     }
