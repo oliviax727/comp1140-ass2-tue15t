@@ -20,9 +20,10 @@ declaration: >-
 # (or remove it altogether if you haven't collaborated with anyone)
 collaboration:
   - name: Zack Noyes
-    comment: Although I designed all the visuals of the game, Zack did a lot of work on refactoring the code in GUI, and
-    was responsible for alot of the dice animations and the underlying mechanics of the game. It was hard to find classes
-    in the GUI package that were 'purely' mine or Zacks as we collaborated alot thoughout the Game GUI.
+    comment: >-
+      Although I designed all the visuals of the game, Zack did a lot of work on refactoring the code in GUI, and
+      was responsible for alot of the dice animations and the underlying mechanics of the game. It was hard to find classes
+      in the GUI package that were 'purely' mine or Zacks as we collaborated alot thoughout the Game GUI.
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
