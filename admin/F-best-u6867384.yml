@@ -20,7 +20,9 @@ declaration: >-
 # (or remove it altogether if you haven't collaborated with anyone)
 collaboration:
   - name: Andrew Kerr
-    comment: Andrew created the image assests used in the
+    comment: Andrew created the image assests used in the UI for these files. He
+    also did the original setup and design of the UI and we discussed and
+    improved the style of the animations together.
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
@@ -33,14 +35,11 @@ collaboration:
 # I wish to submit the following classes as entirely my own (remove this if
 # you want to just submit methods):
 class:
-   - 
-   - 
+   - DieUI
+   - BoardUI
 
-# I wish to submit the following methods as entirely my own (remove this if
-# you want to just submit classes):
-method:
-   - 
-   - 
+# I am submitting these classes as I the work I did in the animations
+# and handling of the UI-AI interactions are contained in them.
 
 # sign *your* name and uid here
 name: Zack Noyes
