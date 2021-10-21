@@ -22,8 +22,8 @@ public class SelectionButton extends Button {
      */
     SelectionButton(List<String> options, double x, double y) {
         super(options.get(0));
-        setLayoutX(x);
-        setPrefWidth(200);
+        setLayoutX(x+30);
+        setPrefWidth(170);
         setLayoutY(y);
         setOnAction(actionEvent -> {
             chosenOption = (chosenOption + 1) % options.size();
