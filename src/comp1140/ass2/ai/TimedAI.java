@@ -13,6 +13,7 @@ public class TimedAI extends AI {
 
     StandardHeuristic heuristic = new StandardHeuristic();
     final int timeout;
+    long startTime;
 
     public TimedAI() {
         timeout = 2000;
@@ -31,13 +32,13 @@ public class TimedAI extends AI {
     @Override
     public Move getMoveForState(State state) {
         int counter = 1;
-        long start = System.currentTimeMillis();
+        startTime = System.currentTimeMillis();
         Move formedMove = new Move();
         state = state.deepCopy();
 
         // This function will be repeatedly called with an improved value until a timeout is reached,
         // or a stack overflow error occurs. Each loop, the pruned tree depth is increased
-        while (System.currentTimeMillis() - start < timeout) {
+        while (!isTimeOut()) {
             try {
                 formedMove = runAI(state, counter);
 
@@ -59,5 +60,9 @@ public class TimedAI extends AI {
      * @return The decided best move
      */
     protected Move runAI(State state, int n) { return new Move(); }
+
+    protected boolean isTimeOut() {
+        return !(System.currentTimeMillis() - startTime < timeout);
+    }
 
 }

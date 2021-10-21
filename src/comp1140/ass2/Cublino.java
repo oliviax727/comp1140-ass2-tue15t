@@ -1,5 +1,6 @@
 package comp1140.ass2;
 
+import comp1140.ass2.ai.Negamax;
 import comp1140.ass2.model.Move;
 import comp1140.ass2.model.State;
 import comp1140.ass2.model.Step;
@@ -165,8 +166,8 @@ public class Cublino {
      * @return a valid move for the current game state.
      */
     public static String generateMovePur(String state) {
-        return new State(state).firstLegalStep().toEncoding();
-        // FIXME Task 13 (HD): Implement a "smart" generateMove()
+        Negamax ai = new Negamax();
+        return ai.getMoveForState(new State(state)).toEncoding();
     }
 
     /**

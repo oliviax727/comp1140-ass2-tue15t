@@ -19,16 +19,6 @@ public class ABPAI extends TimedAI {
         super(timeout);
     }
 
-/*
-(Original Psuedocode - Remove when complete)
-
-function ALPHA-BETA-SEARCH(game, state) returns an action
-    player ← game.TO-MOVE(state)
-    value, move ← MAX-VALUE(game, state,−∞,+∞)
-    return move
-
-*/
-
     @Override
     protected Move runAI(State state, int n) {
         return maxPrune(state, -Heuristic.infinity, Heuristic.infinity, Player.toPlayer(state.getCurrentTurn()), n).getValue();
@@ -44,20 +34,8 @@ function ALPHA-BETA-SEARCH(game, state) returns an action
      * @param n the maximum depth of the tree allowed from the top level
      * @return a pair containing the value of the child node, and it's designated best move
      */
-/*
-function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
-        if game.IS-TERMINAL(state) then return game.UTILITY(state, player ), null
-        v ← −∞
-        for each a in game.ACTIONS(state) do
-            v2 , a2 ← MIN-VALUE(game, game.RESULT(state, a),α, β)
-            if v2 > v then
-                v, move ← v2 , a
-                α ← MAX(α, v)
-            if v ≥ β then return v, move
-        return v, move
- */
     private Pair<Integer, Move> maxPrune(State state, int alpha, int beta, Player maxPlayer, int n) {
-        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
+        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0 || isTimeOut()) {
             return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Move());
         }
 
@@ -81,21 +59,6 @@ function MAX-VALUE(game, state,α, β) returns a (utility, move) pair
         return new Pair<>(value, move);
     }
 
-/*
-(Original Psuedocode - Remove when complete)
-
-function MIN-VALUE(game, state,α, β) returns a (utility, move) pair
-        if game.IS-TERMINAL(state) then return game.UTILITY(state, player ), null
-        v ← +∞
-        for each a in game.ACTIONS(state) do
-            v2 , a2 ← MAX-VALUE(game, game.RESULT(state, a),α, β)
-            if v2 < v then
-                v, move ← v2 , a
-                β ← MIN(β, v)
-            if v ≤ α then return v, move
-        return v, move
- */
-
     /**
      * Performs the minimising section of the ABP-Algorithim.
      *
@@ -107,7 +70,7 @@ function MIN-VALUE(game, state,α, β) returns a (utility, move) pair
      * @return a pair containing the value of the child node, and it's designated best move
      */
     private Pair<Integer, Move> minPrune(State state, int alpha, int beta, Player maxPlayer, int n) {
-        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
+        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0 || isTimeOut()) {
             return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Move());
         }
 
@@ -127,11 +90,5 @@ function MIN-VALUE(game, state,α, β) returns a (utility, move) pair
         }
 
         return new Pair<>(value, move);
-    }
-
-    public static void main(String[] args) {
-        ABPAI ai = new ABPAI();
-        State state = new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7");
-        System.out.println(ai.getMoveForState(state));
     }
 }

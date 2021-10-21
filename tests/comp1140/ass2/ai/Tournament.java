@@ -3,8 +3,8 @@ package comp1140.ass2.ai;
 import comp1140.ass2.model.*;
 
 public class Tournament {
-    static Negamax negamax = new Negamax(200);
-    static ABPAI abpai = new ABPAI(200);
+    static Negamax negamax = new Negamax(2000);
+    static ABPAI abpai = new ABPAI(2000);
     static long timeout = 120_000;
     static long start = 3_600_000;
 
