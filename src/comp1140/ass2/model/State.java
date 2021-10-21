@@ -171,15 +171,20 @@ public class State {
      * @param move The move that is made.
      * @author Andrew, modified by Zack
      */
-    public void applyMove(Move move) {
+    public WarOutcome applyMove(Move move) {
         if (move.isPass()) {
             currentTurn = currentTurn.otherTurn();
             locationOfDieInPlay = null;
             visitedLocations.clear();
             drawByRepetition = tally.addState(this);
+            return null;
         } else {
-            for (int i = 0; i < move.getMoveLength(); i++)
-                this.applyStep(move.getStep(i));
+            WarOutcome rtn = null;
+            for (int i = 0; i < move.getMoveLength(); i++) {
+                WarOutcome outcome = this.applyStep(move.getStep(i));
+                if (outcome != null) rtn = outcome;
+            }
+            return rtn;
         }
     }
 

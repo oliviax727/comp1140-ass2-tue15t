@@ -134,19 +134,7 @@ public class BoardUI extends Group {
                 new Thread(() -> {
                     try { TimeUnit.MILLISECONDS.sleep(500); }
                     catch (InterruptedException e) { e.printStackTrace(); }
-                    Platform.runLater(() -> {
-                        for (int i = 0; i < outcome.battles.size(); i++) {
-                            WarOutcome.BattleOutcome battle = outcome.battles.get(i);
-                            Location loc = battle.location;
-                            pieces[loc.x][loc.y].showBattle(
-                                    battle.scoreAgainst,
-                                    battle.didLose,
-                                    // On one of the battles, we need to finish
-                                    //  the move after it's done
-                                    i == 0 ? ((GameScene) delegate)::finishMove : () -> {}
-                            );
-                        }
-                    });
+                    Platform.runLater(() -> showWar(outcome, ((GameScene) delegate)::finishMove));
                 }).start();
             } else {
                 // Update the GameScene, noting that the board has already been updated
@@ -244,18 +232,37 @@ public class BoardUI extends Group {
      * the location of each step in the move sequentially.
      * @param move the move to play
      * @param callback a function to call after the move is done
+     * @param die the die to animate as making the move
+     * @param outcome the outcome of a Contra battle, if one occurred
      */
-    public void playMove(Move move, Runnable callback) {
-        //if (!delegate.getState().isPur)
-        //    throw new UnsupportedOperationException("playMove does not work for the contra game type");
+    public void playMove(Move move, Runnable callback, Die die, WarOutcome outcome) {
 
         if (move.isPass()) {
             callback.run();
             return;
         }
 
-        playMoveFromStep(move, callback, 0,
-                delegate.getState().getBoard().getPieceAt(move.endLoc()));
+        if (outcome == null)
+            playMoveFromStep(move, callback, 0, die);
+        else
+            playMoveFromStep(move, () -> {
+                showWar(outcome, callback);
+            }, 0, die);
+
+    }
+
+    private void showWar(WarOutcome outcome, Runnable callback) {
+        for (int i = 0; i < outcome.battles.size(); i++) {
+            WarOutcome.BattleOutcome battle = outcome.battles.get(i);
+            Location loc = battle.location;
+            pieces[loc.x][loc.y].showBattle(
+                    battle.scoreAgainst,
+                    battle.didLose,
+                    // On one of the battles, we need to finish
+                    //  the move after it's done
+                    i == 0 ? callback : () -> {}
+            );
+        }
     }
 
     /**

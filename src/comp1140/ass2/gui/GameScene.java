@@ -118,7 +118,8 @@ public class GameScene extends Scene implements UIDelegate {
         } else { // AI player
             new Thread(() -> {
                 Move move = agent.getAi().getMoveForState(state);
-                state.applyMove(move);
+                Die die = move.isPass() ? null : state.getBoard().getPieceAt(move.startLoc());
+                WarOutcome outcome = state.applyMove(move);
                 Platform.runLater(() -> boardUI.playMove(move, () -> {
                     if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
                     else {
@@ -127,7 +128,7 @@ public class GameScene extends Scene implements UIDelegate {
                         //  in both places)
                         statusLabel.updateForResult(state.getResult());
                     }
-                }));
+                }, die, outcome));
             }).start();
         }
 
