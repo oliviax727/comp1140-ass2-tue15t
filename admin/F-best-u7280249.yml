@@ -18,9 +18,6 @@ declaration: >-
 #
 # Add as many "name+comment" entries as necessary
 # (or remove it altogether if you haven't collaborated with anyone)
-collaboration:
-  - name: Zack Noyes
-    comment: Implemented a thread-timeout system in TimedAI.java
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
@@ -37,7 +34,6 @@ code:
 # I wish to submit the following classes as entirely my own (remove this if
 # you want to just submit methods):
 class:
-   - TimedAI, https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/dev/src/comp1140/ass2/ai/TimedAI.java
    - APPAI, https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/dev/src/comp1140/ass2/ai/ABPAI.java
    - Negamax, https://gitlab.cecs.anu.edu.au/u6867384/comp1140-ass2-tue15t/-/blob/dev/src/comp1140/ass2/ai/Negamax.java
 
