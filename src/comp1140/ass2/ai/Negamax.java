@@ -6,12 +6,12 @@ import comp1140.ass2.model.State;
 import comp1140.ass2.model.Turn;
 import javafx.util.Pair;
 
+/**
+ * Negamax Algorithm (AI) Class
+ *
+ * @author Olivia
+ */
 public class Negamax extends TimedAI {
-    /**
-     * Negamax Algorithm (AI) Class
-     *
-     * @author Olivia
-     */
 
     public Negamax() {
         super();

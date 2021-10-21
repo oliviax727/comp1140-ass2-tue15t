@@ -81,7 +81,7 @@ public class HeuristicTest {
         return ret;
     }
 
-    // More board variations will be added as we encounter more unfound edge cases
+    // More board variations will be added as we encounter more un-found edge cases
     private final String[][] sampleBoardsAndScores = new String[][]{
             new String[]{"1234567123456712345671234567123456712345671234567", "28"},
             new String[]{"2121212212121221212122121212212121221212122121212", "11"},
@@ -138,8 +138,8 @@ public class HeuristicTest {
     }
 
     // A state with the validity protections removed - for heuristic testing
-    class UnprotectedState extends State {
-        private Board newBoard;
+    static class UnprotectedState extends State {
+        private final Board newBoard;
 
         UnprotectedState(String encoding){
             super("Pbc1sf1sg1qe2ca3gc3ud3Sa5Qc6Oa7Fb7Sc7We7Af7"); //Arbitrary Pur state
@@ -180,7 +180,7 @@ public class HeuristicTest {
                     expectedSum += isOp? 0: 6;
                 }
 
-                UnprotectedState test = new UnprotectedState(testStates[i]+l.toEncoding());
+                UnprotectedState test = new UnprotectedState(testStates[i] + l.toEncoding());
 
                 assertEquals(
                         expectedSum,

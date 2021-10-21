@@ -2,7 +2,10 @@ package comp1140.ass2.ai;
 
 import comp1140.ass2.model.*;
 
-// Runs an Alpha-Beta vs. Negamax Tournament
+/**
+ * Runs an Alpha-Beta vs. Negamax Tournament
+ * @author Olivia
+ */
 public class Tournament {
     static Negamax negamax = new Negamax();
     static ABPAI abpai = new ABPAI();

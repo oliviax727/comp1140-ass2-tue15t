@@ -8,7 +8,10 @@ import static comp1140.ass2.model.Player.*;
 import static comp1140.ass2.model.Turn.*;
 import static comp1140.ass2.model.WarOutcome.BattleOutcome;
 
-// Represents a game state
+/**
+ * Represents a game state
+ * @author everyone
+ */
 public class State {
 
     private final Board board; // Game board
@@ -135,6 +138,7 @@ public class State {
      * @param defender the location of the defending die
      * @return true if the attacker wins, or false if the defender wins or the battle is a draw
      */
+    @SuppressWarnings("unused")
     private boolean getBattleOutcome(Location attacker, Location defender) {
         if (!attacker.adjacentLocations().contains(defender))
             throw new IllegalArgumentException("Cannot calculate a battle when two dice aren't adjacent");
@@ -208,7 +212,7 @@ public class State {
      */
     private Set<Move> getLegalMovesReversed() {
 
-        HashSet<Move> moves = new HashSet<Move>();
+        HashSet<Move> moves = new HashSet<>();
 
         Set<Step> steps = getLegalSteps();
 
@@ -527,6 +531,7 @@ public class State {
                 if (move.getStep(i).getType().isTip()) return false;
 
             // Condition #5
+            //noinspection RedundantIfStatement
             if (move.startLoc() == move.endLoc()) return false;
 
             return true;

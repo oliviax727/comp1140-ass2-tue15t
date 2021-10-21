@@ -3,13 +3,11 @@ package comp1140.ass2.ai;
 import comp1140.ass2.model.Player;
 import comp1140.ass2.model.State;
 
-import java.util.Arrays;
-
+/**
+ * Heuristic class
+ * @author Olivia
+ */
 public  class Heuristic {
-    /**
-     * Heuristic class
-     * @author Olivia
-     */
 
     protected final int[][] boardWeights;
 

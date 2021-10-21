@@ -26,7 +26,7 @@ import javafx.util.Duration;
  * Style can be either:
  * - Classic, looks like a real dice
  * - 123456, has numbers for each face
- * @author Andrew
+ * @author Andrew and Zack
  */
 public class DieUI extends Group {
 
@@ -513,6 +513,9 @@ public class DieUI extends Group {
         return potentialStep;
     }
 
+    /**
+     * @param interactive true if the die should be interactive, false otherwise
+     */
     public void setInteractive(boolean interactive) {
         isInteractive = interactive;
     }

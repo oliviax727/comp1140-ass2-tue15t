@@ -3,7 +3,10 @@ package comp1140.ass2.model;
 import static comp1140.ass2.model.Turn.BLACK_TURN;
 import static comp1140.ass2.model.Turn.WHITE_TURN;
 
-// Represents the Black and White players of the game.
+/**
+ * Represents the Black and White players of the game.
+ * @author everyone
+ */
 public enum Player {
     BLACK,
     WHITE;
@@ -12,6 +15,7 @@ public enum Player {
      * @return the other player that isn't the one calling
      * @author Olivia
      */
+    @SuppressWarnings("unused")
     public Player otherPlayer() { return (this == BLACK) ? WHITE : BLACK; }
 
     /**

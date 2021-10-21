@@ -1,6 +1,9 @@
 package comp1140.ass2.model;
 
-// Directions on board / sides of die
+/**
+ * Directions on board / sides of die
+ * @author Zack and Andrew
+ */
 public enum Direction {
     UP,
     NORTH,

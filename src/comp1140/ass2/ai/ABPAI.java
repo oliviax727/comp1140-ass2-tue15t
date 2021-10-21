@@ -4,12 +4,12 @@ import comp1140.ass2.model.*;
 import javafx.util.Pair;
 import java.lang.*;
 
+/**
+ * Alpha-Beta Pruning Algorithm (AI) Class
+ *
+ * @author Olivia
+ */
 public class ABPAI extends TimedAI {
-    /**
-     * Alpha-Beta Pruning Algorithm (AI) Class
-     *
-     * @author Olivia
-     */
 
     public ABPAI() {
         super();
@@ -25,7 +25,7 @@ public class ABPAI extends TimedAI {
     }
 
     /**
-     * Performs the maximising section of the ABP-Algorithim.
+     * Performs the maximising section of the ABP-Algorithm.
      *
      * @param state the current game state
      * @param alpha the alpha value in the pruning process
@@ -60,7 +60,7 @@ public class ABPAI extends TimedAI {
     }
 
     /**
-     * Performs the minimising section of the ABP-Algorithim.
+     * Performs the minimising section of the ABP-Algorithm.
      *
      * @param state the current game state
      * @param alpha the alpha value in the pruning process

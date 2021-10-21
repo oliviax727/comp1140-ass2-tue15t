@@ -3,13 +3,15 @@ package comp1140.ass2.model;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
-import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.List;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * @author Olivia
+ */
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class MoveAndStepTest {
 
@@ -88,8 +90,8 @@ public class MoveAndStepTest {
                 for (int k = -2; k <= 2; k++) {
                     x = new Location(i, j); y = new Location(i + k, j); z = new Location(i, j + k);
                     if (k != 0 && y.onBoard() && z.onBoard()) {
-                        assertTrue(y.equals(new Step(x, y).getEndLoc()));
-                        assertTrue(z.equals(new Step(x, z).getEndLoc()));
+                        assertEquals(y, new Step(x, y).getEndLoc());
+                        assertEquals(z, new Step(x, z).getEndLoc());
                     }
                 }
             }

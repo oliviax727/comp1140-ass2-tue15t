@@ -1,6 +1,9 @@
 package comp1140.ass2.model;
 
-// Represents the current turn.
+/**
+ * Represents the current turn.
+ * @author Zack
+ */
 public enum Turn {
     WHITE_TURN,
     BLACK_TURN,

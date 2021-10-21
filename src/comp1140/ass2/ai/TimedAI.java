@@ -1,17 +1,16 @@
 package comp1140.ass2.ai;
 
 import comp1140.ass2.model.Move;
-import comp1140.ass2.model.Player;
 import comp1140.ass2.model.State;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * TimedAI Class
+ *
+ * @author Olivia, modified by Zack
+ */
 public class TimedAI extends AI {
-    /**
-     * TimedAI Class
-     *
-     * @author Olivia
-     */
 
     StandardHeuristic heuristic = new StandardHeuristic();
     final int timeout;
@@ -74,7 +73,7 @@ public class TimedAI extends AI {
     }
 
     /**
-     * A general function that each subclass uses to run the AI algorithim.
+     * A general function that each subclass uses to run the AI algorithm.
      *
      * @param state the current state
      * @param n the depth of the lookahead game tree

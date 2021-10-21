@@ -8,6 +8,9 @@ import java.util.List;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * @author Olivia
+ */
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class LocationTest {
 

@@ -1,6 +1,9 @@
 package comp1140.ass2.model;
 
-// Represents a game result.
+/**
+ * Represents a game result.
+ * @author Zack and Andrew
+ */
 public enum Result {
     WHITE_WIN(1),
     BLACK_WIN(2),

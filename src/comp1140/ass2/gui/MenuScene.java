@@ -15,13 +15,13 @@ import java.util.List;
 
 /**
  * Menu for the start of the Cublino game
+ * @author Zack and Andrew
  */
 public class MenuScene extends Scene {
 
     private final Game game;
     private final List<String> moveMakers;
 
-    private final Group root;
     private final Group setting = new Group();  // Background elements
     private final Group menuOne = new Group(); // Initial menu of viewer + new game
     private final Group menuTwo = new Group(); // Initial menu of viewer + new game
@@ -50,7 +50,6 @@ public class MenuScene extends Scene {
         super(root, width, height);
         this.setFill(Color.rgb(97, 175, 255));
         this.game = game;
-        this.root = root;
         this.moveMakers = moveMakers;
 
         // Pre-load fonts and CSS
@@ -58,7 +57,7 @@ public class MenuScene extends Scene {
         getStylesheets().add(fontURL);
         getStylesheets().add(getClass().getResource("css/menu.css").toString());
 
-        this.root.getChildren().addAll(setting, menuOne, menuTwo, loading);
+        root.getChildren().addAll(setting, menuOne, menuTwo, loading);
         menuTwo.setTranslateX(width);
         loading.setTranslateX(width);
 
@@ -112,9 +111,7 @@ public class MenuScene extends Scene {
     private void makeMenuOne() {
 
         MenuButton newGameButton = new MenuButton("newGameButton", getWidth()/2.0,360);
-        newGameButton.setOnMouseClicked(actionEvent -> {
-            shiftView(-1);
-        });
+        newGameButton.setOnMouseClicked(actionEvent -> shiftView(-1));
         MenuButton viewerButton = new MenuButton("viewerButton", getWidth()/2.0,500);
         viewerButton.setOnMouseClicked(actionEvent -> {
             TranslateTransition shiftOne = new TranslateTransition(Duration.millis(DURATION), menuOne);
@@ -135,9 +132,7 @@ public class MenuScene extends Scene {
     private void makeMenuTwo() {
 
         MenuButton homeButton = new MenuButton("homeButton", 70, getHeight()-70);
-        homeButton.setOnMouseClicked(e -> {
-            shiftView(1);
-        });
+        homeButton.setOnMouseClicked(e -> shiftView(1));
 
         ImageView options = Game.makeIV("options");
         options.setFitWidth(getWidth());
@@ -146,12 +141,6 @@ public class MenuScene extends Scene {
         wButton = new SelectionButton(moveMakers, 550, 365);
         bButton = new SelectionButton(moveMakers, 550, 435);
         modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 550, 275);
-//        modeButton.setOnMouseClicked(e -> {
-//            boolean isContra = modeButton.getText().equals("Contra");
-//            wButton.setIsContra(isContra);
-//            bButton.setIsContra(isContra);
-//        });
-
 
         MenuButton playButton = new MenuButton("playButton", getWidth()/2.0, 580);
         playButton.setOnMouseClicked(e -> {

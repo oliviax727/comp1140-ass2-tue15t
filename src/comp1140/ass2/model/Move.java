@@ -5,6 +5,11 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * A series of steps that comprise a move
+ * @author everyone
+ */
+@SuppressWarnings({"unused", "StringConcatenationInLoop"})
 public class Move {
     // List of steps comprising the move
     // If this has no steps in it, that means that the Move is a pass move

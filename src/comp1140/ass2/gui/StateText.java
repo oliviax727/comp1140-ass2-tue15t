@@ -10,7 +10,7 @@ import javafx.scene.paint.Color;
  * Group for the text on a viewer that is state-sensitive. ie.
  * - The current turn text (with heading)
  * - The game mode text (i.e. Pur/Contra)
- * @author Andrew
+ * @author Andrew and Zack
  */
 public class StateText extends Group {
     private final int TURN_Y_POSITION = 172; // y-position of the Turn heading & text

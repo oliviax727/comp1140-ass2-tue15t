@@ -5,6 +5,11 @@ import java.util.ArrayList;
 import static comp1140.ass2.model.Player.BLACK;
 import static comp1140.ass2.model.Player.WHITE;
 
+/**
+ * Store the state of a board in a Contra game
+ * @author everyone
+ */
+@SuppressWarnings("StringConcatenationInLoop")
 public class Board {
 
     /**
@@ -12,7 +17,7 @@ public class Board {
      * Note that the first index is the column (x-coordinate)
      * and the second is the row (y-coordinate).
      */
-    private Die[][] pieces = new Die[7][7];
+    private final Die[][] pieces = new Die[7][7];
 
     /**
      * Constructor that creates an empty board.
@@ -184,6 +189,7 @@ public class Board {
      *                   displayed
      * @author Olivia, modified by Zack
      */
+    @SuppressWarnings("unused")
     public void printBoard(boolean showValues) {
         System.out.println("_ _  _  _  _  _  _  _ _");
         for (int row = 6; row >= 0; row--) {

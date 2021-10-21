@@ -4,10 +4,11 @@ import comp1140.ass2.ai.AI;
 
 /**
  * Stores an AI and the player that they are playing as.
+ * @author everyone
  */
 public class Agent {
     private final Player player; // Black or white
-    private AI ai; // Code used to make a move, e.g. AI5, or null if the player is human
+    private final AI ai; // Code used to make a move, e.g. AI5, or null if the player is human
 
     /**
      * Given a player, moveMaker, and name, construct the corresponding Agent.

@@ -5,7 +5,10 @@ import java.util.Objects;
 import static comp1140.ass2.model.Step.StepType.END;
 import static comp1140.ass2.model.Step.StepType.JUMP;
 
-// Represents a single step (or the end of a move)
+/**
+ * Represents a single step (or the end of a move)
+ * @author everyone
+ */
 public class Step {
 
     /**
@@ -228,17 +231,7 @@ public class Step {
      */
     @Override
     public String toString() {
-        return  (type != END) ? toEncoding() : "End.";
-
-        // Long form below
-        /*
-        if (type != END) {
-            return "Step (" + startLoc.toEncoding() + " to " + getEndLoc().toEncoding()
-                    + ") with type " + type + " and direction " + dir;
-        } else {
-            return "Ending Step";
-        }
-         */
+        return (type != END) ? toEncoding() : "End.";
     }
 
     /**

@@ -4,11 +4,9 @@ import comp1140.ass2.model.State;
 import javafx.css.PseudoClass;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
-import javafx.scene.paint.Color;
 
 /**
  * Contains the placement field box and the refresh button.

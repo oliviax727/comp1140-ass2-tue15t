@@ -12,6 +12,9 @@ import java.util.Set;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * @author Andrew
+ */
 @Timeout(value = 1000, unit = MILLISECONDS)
 public class StateTest {
 

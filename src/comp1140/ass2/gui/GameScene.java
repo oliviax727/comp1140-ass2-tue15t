@@ -4,7 +4,6 @@ import comp1140.ass2.model.*;
 import javafx.application.Platform;
 import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 
@@ -87,9 +86,7 @@ public class GameScene extends Scene implements UIDelegate {
         backgroundIV.setSmooth(true);
 
         MenuButton homeButton = new MenuButton("homeButton", 70, getHeight()-70);
-        homeButton.setOnMouseClicked(e -> {
-            game.launchHome();
-        });
+        homeButton.setOnMouseClicked(e -> game.launchHome());
 
         setting.getChildren().addAll(backgroundIV, homeButton);
     }

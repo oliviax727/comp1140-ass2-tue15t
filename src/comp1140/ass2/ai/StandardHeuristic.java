@@ -2,11 +2,11 @@ package comp1140.ass2.ai;
 
 import comp1140.ass2.model.*;
 
+/**
+ * Standard Heuristic class
+ * @author Olivia
+ */
 public class StandardHeuristic extends Heuristic {
-    /**
-     * Standard Heuristic class
-     * @author Olivia
-     */
 
     StandardHeuristic() {
         super();

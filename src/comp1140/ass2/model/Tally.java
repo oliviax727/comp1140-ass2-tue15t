@@ -3,6 +3,11 @@ package comp1140.ass2.model;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Keeps track of states that have been reached so that a draw can be made.
+ * Used by the State class.
+ * @author Olivia, small additions by Zack
+ */
 public class Tally {
     private final Map<String, Integer> tally;
 

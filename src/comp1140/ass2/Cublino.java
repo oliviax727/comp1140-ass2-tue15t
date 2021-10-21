@@ -3,9 +3,11 @@ package comp1140.ass2;
 import comp1140.ass2.ai.Negamax;
 import comp1140.ass2.model.Move;
 import comp1140.ass2.model.State;
-import comp1140.ass2.model.Step;
 import comp1140.ass2.model.Turn;
 
+/**
+ * @author everyone
+ */
 public class Cublino {
 
     /**
@@ -218,7 +220,9 @@ public class Cublino {
      * @return a move for the current game state.
      */
     public static String generateMoveContra(String state) {
-        return new State(state).firstLegalStep().toEncoding();
+        // Note that the heuristic is not properly optimised for the Contra game mode
+        Negamax ai = new Negamax(30);
+        return ai.getMoveForState(new State(state)).toEncoding();
     }
 
 }

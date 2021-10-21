@@ -3,7 +3,7 @@ package comp1140.ass2.model;
 import java.util.*;
 
 /**
- * Describes the outcome of a collection of battles ocurring after a Contra
+ * Describes the outcome of a collection of battles occurring after a Contra
  * turn.
  * @author Zack
  */

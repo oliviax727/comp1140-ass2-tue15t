@@ -8,7 +8,7 @@ import javafx.scene.paint.Color;
 
 /**
  * Label that will display the status of the Cublino game
- * @author Zack
+ * @author Zack and Andrew
  */
 public class StatusLabel extends Label {
 

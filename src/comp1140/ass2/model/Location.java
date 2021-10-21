@@ -1,10 +1,13 @@
 package comp1140.ass2.model;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Stores a location
+ * @author Zack and Olivia
+ */
 public class Location {
     // Coordinate on Board (Values between 0 and 6 are on-board)
     public int x;

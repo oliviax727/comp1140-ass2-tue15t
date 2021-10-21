@@ -15,7 +15,7 @@ import javafx.scene.control.Label;
  * - the default net skeleton outline (for when no dice is selected)
  * - the DieUI objects of the net
  * - the heading for the dice net
- * @author Andrew
+ * @author Andrew and Zack
  */
 public class DieNet extends Group {
 

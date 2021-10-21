@@ -3,7 +3,6 @@ package comp1140.ass2.gui;
 import comp1140.ass2.model.State;
 import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 

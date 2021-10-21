@@ -1,7 +1,7 @@
 package comp1140.ass2.model;
 
 /**
- * @author Olivia
+ * @author Olivia, additions by Zack
  */
 public class Die {
     // Black or White Die?
@@ -150,6 +150,7 @@ public class Die {
      * @return the die represented as a string
      * @author Olivia
      */
+    @SuppressWarnings("StringConcatenationInLoop")
     @Override
     public String toString() {
         String valueString = "{";

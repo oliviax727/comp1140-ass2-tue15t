@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Group for the dice on the board. However, this does not render the 'board' itself,
  * which is instead apart of the background.
- * @author Andrew, some modifications by Zack
+ * @author Andrew and Zack
  */
 public class BoardUI extends Group {
     /* Board dimensions */
@@ -245,12 +245,15 @@ public class BoardUI extends Group {
         if (outcome == null)
             playMoveFromStep(move, callback, 0, die);
         else
-            playMoveFromStep(move, () -> {
-                showWar(outcome, callback);
-            }, 0, die);
+            playMoveFromStep(move,() -> showWar(outcome, callback), 0, die);
 
     }
 
+    /**
+     * Display the outcome of a series of Contra battles in the UI
+     * @param outcome the WarOutcome object corresponding to the battle that happened
+     * @param callback a Runnable to call after the animation is done
+     */
     private void showWar(WarOutcome outcome, Runnable callback) {
         for (int i = 0; i < outcome.battles.size(); i++) {
             WarOutcome.BattleOutcome battle = outcome.battles.get(i);
