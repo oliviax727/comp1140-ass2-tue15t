@@ -21,8 +21,8 @@ declaration: >-
 collaboration:
   - name: Andrew Kerr
     comment: Andrew created the image assests used in the UI for these files. He
-    also did the original setup and design of the UI and we discussed and
-    improved the style of the animations together.
+      also did the original setup and design of the UI and we discussed and
+      improved the style of the animations together.
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
