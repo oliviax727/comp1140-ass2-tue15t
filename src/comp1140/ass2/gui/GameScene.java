@@ -81,8 +81,7 @@ public class GameScene extends Scene implements UIDelegate {
      * Creates the setting for the scene by placing background.
      */
     private void makeSetting() {
-        Image backgroundImage = new Image(getClass().getResource("assets/gameBackground2.png").toString());
-        ImageView backgroundIV = new ImageView(backgroundImage);
+        ImageView backgroundIV = Game.makeIV("gameBackground2");
         backgroundIV.setFitWidth(getWidth());
         backgroundIV.setFitHeight(getHeight());
         backgroundIV.setSmooth(true);

@@ -371,7 +371,7 @@ public class DieUI extends Group {
 
         animation.getChildren().add(new PauseTransition(Duration.seconds(1)));
 
-        ImageView redDie = new ImageView(new Image(DieUI.class.getResource("assets/dice/red.png").toString()));
+        ImageView redDie = Game.makeIV("dice/red");
         redDie.setFitWidth(size*2.0);
         redDie.setFitHeight(size*2.0);
         redDie.setX(-size);

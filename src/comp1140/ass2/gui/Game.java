@@ -103,7 +103,12 @@ public class Game extends Application {
         }
     }
 
-    // Makes an ImageView from a file name in the assets folder. Can be used anywhere in UI!
+    /**
+     * Makes an ImageView from a file name in the assets folder.
+     * Can be used anywhere in UI!
+     * @param fileName the name of the image in the assets folder
+     * @return an image view of the image
+      */
     public static ImageView makeIV(String fileName) {
         return new ImageView(new Image(Game.class.getResource("assets/"+fileName+".png").toString()));
     }
