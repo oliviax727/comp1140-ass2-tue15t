@@ -19,8 +19,8 @@ public class StandardHeuristic extends Heuristic {
     public int getHeuristic(State currentState, Player currentPlayer) {
         if (currentState.getCurrentTurn() == Turn.GAMEOVER) {
             if (currentState.getResult() == Result.DRAW) { return 0; }
-            else if (Player.toPlayer(currentState.getResult()) == currentPlayer) { return Heuristic.infinity; }
-            else { return - 1 * Heuristic.infinity; }
+            else if (Player.toPlayer(currentState.getResult()) == currentPlayer) { return Heuristic.infinity - 1; }
+            else { return 1 - Heuristic.infinity; }
         }
 
         int[][] tally = new int[7][7];
