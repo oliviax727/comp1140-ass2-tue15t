@@ -81,7 +81,6 @@ public class Game extends Application {
      *                       the black player
      */
     public void madeMenuSelection(String whiteMoveMaker, String blackMoveMaker, boolean isPur) {
-        // TODO Have a better loading thing - it looks like the game stalls at the moment
         Agent whiteAgent = new Agent(Player.WHITE, createAIFromString(whiteMoveMaker));
         Agent blackAgent = new Agent(Player.BLACK, createAIFromString(blackMoveMaker));
         GameScene scene = new GameScene(new Group(), whiteAgent, blackAgent, isPur, this);

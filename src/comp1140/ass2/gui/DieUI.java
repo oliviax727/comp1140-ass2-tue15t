@@ -465,7 +465,6 @@ public class DieUI extends Group {
      * @param selected true if the die should appear selected, false otherwise
      */
     public void setSelected(boolean selected) {
-        // TODO @Andrew make this something nicer - perhaps like a yellow border?
         baseIV.setEffect(selected ? new Glow(die.owner == Player.WHITE ? 0.7 : 0.4) : dropShadow());
         isSelected = selected;
     }

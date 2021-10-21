@@ -117,9 +117,6 @@ public class MenuScene extends Scene {
         });
         MenuButton viewerButton = new MenuButton("viewerButton", getWidth()/2.0,500);
         viewerButton.setOnMouseClicked(actionEvent -> {
-            // TODO @Andrew maybe you can figure out how to make sure this
-            //  doesn't look like it's stuck for a few seconds.
-            // TODO @Zack make sure this doesn't let the user select an AI for contra
             TranslateTransition shiftOne = new TranslateTransition(Duration.millis(DURATION), menuOne);
             shiftOne.setByX(-getWidth());
             TranslateTransition shiftLoading = new TranslateTransition(Duration.millis(DURATION), loading);

@@ -8,9 +8,6 @@ import javafx.scene.paint.Color;
 
 /**
  * Label that will display the status of the Cublino game
- * TODO @Andrew - make it nice :)
- *  I think this should be more obvious as well; something that the user can
- *  easily see whose turn it is.
  * @author Zack
  */
 public class StatusLabel extends Label {

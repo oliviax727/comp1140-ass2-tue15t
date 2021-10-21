@@ -122,9 +122,6 @@ public class GameScene extends Scene implements UIDelegate {
                 Platform.runLater(() -> boardUI.playMove(move, () -> {
                     if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
                     else {
-                        // TODO Make a better GameOver display, maybe include scores
-                        //  and an option to exit (needs to be refactored to do this
-                        //  in both places)
                         statusLabel.updateForResult(state.getResult());
                     }
                 }, die, outcome));
@@ -152,12 +149,8 @@ public class GameScene extends Scene implements UIDelegate {
         else state.applyStep(new Step());
         smallUpdate();
         if (state.getCurrentTurn() != Turn.GAMEOVER) enactTurn();
-        else {
-            // TODO Make a better GameOver display, maybe include scores
-            //  and an option to exit (needs to be refactored to do this
-            //  in both places)
+        else
             statusLabel.updateForResult(state.getResult());
-        }
     }
 
     /**
