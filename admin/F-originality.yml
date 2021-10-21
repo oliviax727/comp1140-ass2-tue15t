@@ -27,9 +27,6 @@ declaration: >-
 #
 # Add as many "name+comment" entries as necessary
 # (or remove it altogether if you haven't collaborated with anyone)
-collaboration:
-  - name:
-    comment: >-
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
@@ -43,7 +40,7 @@ code:
     cublino move/step structre.
     Artificial Intelligence - A Modern Approach, 4th US ed. Figure 5.7, Psuedocode Appendix, page 12.
     url: http://aima.cs.berkeley.edu/algorithms.pdf
-    licence: MIT Liscence >-
+    licence: MIT Liscence
 
 # Use this to list any assets (artwork, sound, etc) that you used.
 # Provide a comment explaining your use of that asset and the URL
@@ -62,8 +59,8 @@ assets:
 # Sign *your* name and uids here. (Remove entries if you have fewer
 # than three members.)
 signatures:
-  - name:
-    uid:
+  - name: Olivia Walters
+    uid: u7280249
   - name:
     uid:
   - name:
