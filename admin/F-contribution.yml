@@ -12,7 +12,7 @@ declaration: >-
 contributions:
   - uid: u7280249
     contribution: 33
-  - uid:
+  - uid: u7286774
     contribution: 33
   - uid:
     contribution: 33
@@ -22,7 +22,7 @@ contributions:
 signatures:
   - name: Olivia Walters
     uid: u7280249
-  - name:
-    uid:
+  - name: Andrew Kerr
+    uid: u7286774
   - name:
     uid:

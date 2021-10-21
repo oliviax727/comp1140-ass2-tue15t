@@ -149,11 +149,11 @@ public class MenuScene extends Scene {
         wButton = new SelectionButton(moveMakers, 550, 365);
         bButton = new SelectionButton(moveMakers, 550, 435);
         modeButton = new SelectionButton(Arrays.asList("Pur", "Contra"), 550, 275);
-        modeButton.setOnMouseClicked(e -> {
-            boolean isContra = modeButton.getText().equals("Contra");
-            wButton.setIsContra(isContra);
-            bButton.setIsContra(isContra);
-        });
+//        modeButton.setOnMouseClicked(e -> {
+//            boolean isContra = modeButton.getText().equals("Contra");
+//            wButton.setIsContra(isContra);
+//            bButton.setIsContra(isContra);
+//        });
 
 
         MenuButton playButton = new MenuButton("playButton", getWidth()/2.0, 580);
