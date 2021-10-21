@@ -16,6 +16,7 @@ public class TimedAI extends AI {
     StandardHeuristic heuristic = new StandardHeuristic();
     final int timeout;
     Move bestMove;
+    private boolean isCalculatingMove = false;
 
     public TimedAI() {
         timeout = 2000;
@@ -33,6 +34,12 @@ public class TimedAI extends AI {
      */
     @Override
     public Move getMoveForState(State state) {
+
+        if (isCalculatingMove)
+            throw new IllegalStateException("This AI is already in the process" +
+                    "of calculating a move.");
+
+        isCalculatingMove = true;
         bestMove = null;
 
         State threadState = state.deepCopy();
@@ -40,7 +47,8 @@ public class TimedAI extends AI {
             int depth;
             for (depth = 1; !Thread.currentThread().isInterrupted(); depth++) {
                 try {
-                    bestMove = runAI(threadState, depth);
+                    Move foundMove = runAI(threadState, depth);
+                    if (!Thread.currentThread().isInterrupted()) bestMove = foundMove;
                 } catch (StackOverflowError error) {
                     break;
                 }
@@ -60,6 +68,7 @@ public class TimedAI extends AI {
                 return move;
             throw new IllegalStateException("There were no moves possible");
         }
+        isCalculatingMove = false;
         return bestMove;
 
     }
