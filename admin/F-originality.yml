@@ -36,9 +36,9 @@ declaration: >-
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
 code:
-  - comment: Alpha-Beta Pruning Algorithim (Psuedocode). Had to be Reverse-Engineered into Java (page 12).
+  - comment: Alpha-Beta Pruning Algorithm (Psuedocode). Had to be Reverse-Engineered into Java (page 12).
     url: http://aima.cs.berkeley.edu/algorithms.pdf
-    licence: MIT Liscence
+    licence: MIT License
 
 # Use this to list any assets (artwork, sound, etc) that you used.
 # Provide a comment explaining your use of that asset and the URL
@@ -59,7 +59,7 @@ assets:
 signatures:
   - name: Olivia Walters
     uid: u7280249
-  - name:
-    uid:
+  - name: Andrew Kerr
+    uid: u7286774
   - name:
     uid:

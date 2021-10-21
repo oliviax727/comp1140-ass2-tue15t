@@ -2,17 +2,19 @@ package comp1140.ass2.ai;
 
 import comp1140.ass2.model.*;
 
+// Runs an Alpha-Beta vs. Negamax Tournament
 public class Tournament {
-    static Negamax negamax = new Negamax(2000);
-    static ABPAI abpai = new ABPAI(2000);
-    static long timeout = 120_000;
-    static long start = 3_600_000;
+    static Negamax negamax = new Negamax();
+    static ABPAI abpai = new ABPAI();
+    static long timeout = 3_600_000; // Can change value - set for 1 hour
+    static long start;
 
     public static void main(String[] args) {
         start = System.currentTimeMillis();
         int[] scores = new int[] {0, 0};
+        System.out.println("STARTING TOURNAMENT ....");
 
-        //while (System.currentTimeMillis() - start < timeout / 2) {
+        while (System.currentTimeMillis() - start < timeout / 2) {
             State end = simpleTournament(new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7"), true);
             System.out.println(
                     "Game (ABPAI vs. Negamax) with result: " + end.getResult()
@@ -20,17 +22,17 @@ public class Tournament {
                     );
             scores[0] += end.getBoard().getScore(Player.WHITE);
             scores[1] += end.getBoard().getScore(Player.BLACK);
-        //}
+        }
 
-        //while (System.currentTimeMillis() - start < timeout) {
-            /*State*/ end = simpleTournament(new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7"), false);
+        while (System.currentTimeMillis() - start < timeout) {
+            State end = simpleTournament(new State("PWa1Wb1Wc1Wd1We1Wf1Wg1va7vb7vc7vd7ve7vf7vg7"), false);
             System.out.println(
                     "Game (Negamax vs. ABPAI) with result: " + end.getResult()
                             + " and white score " + end.getBoard().getScore(Player.WHITE)
             );
             scores[0] += end.getBoard().getScore(Player.BLACK);
             scores[1] += end.getBoard().getScore(Player.WHITE);
-        //}
+        }
 
         System.out.println(
                 "Tournament Complete with ABPAI score: " + scores[0] + "; Negamax score: " + scores[1] + "."
