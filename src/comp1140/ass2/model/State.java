@@ -196,6 +196,7 @@ public class State {
      */
     public Set<Move> getLegalMoves() {
         Set<Move> moves = getLegalMovesReversed();
+        if (currentTurn == GAMEOVER) return moves;
         for (Move move : moves) move.reverseSteps();
         return moves;
     }

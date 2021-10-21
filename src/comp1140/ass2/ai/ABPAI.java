@@ -35,8 +35,8 @@ public class ABPAI extends TimedAI {
      * @return a pair containing the value of the child node, and it's designated best move
      */
     private Pair<Integer, Move> maxPrune(State state, int alpha, int beta, Player maxPlayer, int n) {
-        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0 || isTimeOut()) {
-            return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Move());
+        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
+            return new Pair<>(heuristic.getHeuristic(state, maxPlayer), null);
         }
 
         int value = - Heuristic.infinity;
@@ -70,8 +70,8 @@ public class ABPAI extends TimedAI {
      * @return a pair containing the value of the child node, and it's designated best move
      */
     private Pair<Integer, Move> minPrune(State state, int alpha, int beta, Player maxPlayer, int n) {
-        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0 || isTimeOut()) {
-            return new Pair<>(heuristic.getHeuristic(state, maxPlayer), new Move());
+        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
+            return new Pair<>(heuristic.getHeuristic(state, maxPlayer), null);
         }
 
         int value = Heuristic.infinity;

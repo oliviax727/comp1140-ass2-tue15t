@@ -27,8 +27,8 @@ public class Negamax extends TimedAI {
     }
 
     private Pair<Integer, Move> negamax(State state, Player maxPlayer, int n, boolean isMax) {
-        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0 || isTimeOut()) {
-            return new Pair<>(heuristic.getHeuristic(state, maxPlayer) * (isMax? 1: -1), new Move());
+        if (state.getCurrentTurn() == Turn.GAMEOVER || n <= 0) {
+            return new Pair<>(heuristic.getHeuristic(state, maxPlayer) * (isMax? 1: -1), null);
         }
 
         int value = - Heuristic.infinity;

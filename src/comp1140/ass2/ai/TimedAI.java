@@ -4,6 +4,8 @@ import comp1140.ass2.model.Move;
 import comp1140.ass2.model.Player;
 import comp1140.ass2.model.State;
 
+import java.util.concurrent.TimeUnit;
+
 public class TimedAI extends AI {
     /**
      * TimedAI Class
@@ -13,7 +15,7 @@ public class TimedAI extends AI {
 
     StandardHeuristic heuristic = new StandardHeuristic();
     final int timeout;
-    long startTime;
+    Move bestMove;
 
     public TimedAI() {
         timeout = 2000;
@@ -31,25 +33,35 @@ public class TimedAI extends AI {
      */
     @Override
     public Move getMoveForState(State state) {
-        int counter = 1;
-        startTime = System.currentTimeMillis();
-        Move formedMove = new Move();
-        state = state.deepCopy();
+        bestMove = null;
 
-        // This function will be repeatedly called with an improved value until a timeout is reached,
-        // or a stack overflow error occurs. Each loop, the pruned tree depth is increased
-        while (!isTimeOut()) {
-            try {
-                formedMove = runAI(state, counter);
-
-            } catch (StackOverflowError error) {
-                break;
-            } finally {
-                counter++;
+        State threadState = state.deepCopy();
+        Thread thread = new Thread(() -> {
+            int depth;
+            for (depth = 1; !Thread.currentThread().isInterrupted(); depth++) {
+                try {
+                    bestMove = runAI(threadState, depth);
+                } catch (StackOverflowError error) {
+                    break;
+                }
             }
-        }
+        });
+        thread.start();
 
-        return formedMove;
+        // Wait for the timeout and then return the best move found. If none
+        //  got found, return the first legal move.
+        // If interrupted, we just return the best value we found
+        try { TimeUnit.MILLISECONDS.sleep(timeout); }
+        catch (InterruptedException ignored) { }
+        thread.interrupt(); // Cancel the search
+
+        if (bestMove == null) {
+            for (Move move : state.getLegalMoves())
+                return move;
+            throw new IllegalStateException("There were no moves possible");
+        }
+        return bestMove;
+
     }
 
     /**
@@ -60,9 +72,5 @@ public class TimedAI extends AI {
      * @return The decided best move
      */
     protected Move runAI(State state, int n) { return new Move(); }
-
-    protected boolean isTimeOut() {
-        return !(System.currentTimeMillis() - startTime < timeout);
-    }
 
 }
