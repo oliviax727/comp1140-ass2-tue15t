@@ -32,7 +32,7 @@ public class Negamax extends TimedAI {
         }
 
         int value = - Heuristic.infinity;
-        Move move = new Move();
+        Move move = null;
         for (Move m: state.getLegalMoves()) {
             State newState = state.deepCopy(); newState.applyMove(m);
             int v = - negamax(newState, maxPlayer, n-1, !isMax).getKey();

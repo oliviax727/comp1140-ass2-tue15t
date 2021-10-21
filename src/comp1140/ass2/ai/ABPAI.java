@@ -40,7 +40,7 @@ public class ABPAI extends TimedAI {
         }
 
         int value = - Heuristic.infinity;
-        Move move = new Move();
+        Move move = null;
 
         for (Move s: state.getLegalMoves()) {
             State newState = state.deepCopy(); newState.applyMove(s);
@@ -75,7 +75,7 @@ public class ABPAI extends TimedAI {
         }
 
         int value = Heuristic.infinity;
-        Move move = new Move();
+        Move move = null;
 
         for (Move s: state.getLegalMoves()) {
             State newState = state.deepCopy(); newState.applyMove(s);
