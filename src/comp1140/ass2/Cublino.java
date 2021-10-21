@@ -168,7 +168,7 @@ public class Cublino {
      * @return a valid move for the current game state.
      */
     public static String generateMovePur(String state) {
-        Negamax ai = new Negamax(30);
+        Negamax ai = new Negamax(20);
         return ai.getMoveForState(new State(state)).toEncoding();
     }
 
