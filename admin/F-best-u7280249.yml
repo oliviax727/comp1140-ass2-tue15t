@@ -18,6 +18,9 @@ declaration: >-
 #
 # Add as many "name+comment" entries as necessary
 # (or remove it altogether if you haven't collaborated with anyone)
+collaboration:
+  - name: Zack Noyes
+    comment: Implemented a thread-timeout system in TimedAI.java
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
