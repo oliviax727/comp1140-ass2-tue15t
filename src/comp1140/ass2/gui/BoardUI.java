@@ -246,8 +246,8 @@ public class BoardUI extends Group {
      * @param callback a function to call after the move is done
      */
     public void playMove(Move move, Runnable callback) {
-        if (!delegate.getState().isPur)
-            throw new UnsupportedOperationException("playMove does not work for the contra game type");
+        //if (!delegate.getState().isPur)
+        //    throw new UnsupportedOperationException("playMove does not work for the contra game type");
 
         if (move.isPass()) {
             callback.run();
