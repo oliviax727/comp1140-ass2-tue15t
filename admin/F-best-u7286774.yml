@@ -19,8 +19,10 @@ declaration: >-
 # Add as many "name+comment" entries as necessary
 # (or remove it altogether if you haven't collaborated with anyone)
 collaboration:
-  - name:
-    comment: >-
+  - name: Zack Noyes
+    comment: Although I designed all the visuals of the game, Zack did a lot of work on refactoring the code in GUI, and
+    was responsible for alot of the dice animations and the underlying mechanics of the game. It was hard to find classes
+    in the GUI package that were 'purely' mine or Zacks as we collaborated alot thoughout the Game GUI.
 
 # Use this to list any code that you used that you did not write,
 # aside from code provided by the lecturer.  Provide a comment
@@ -29,23 +31,15 @@ collaboration:
 #
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
-code:
-  - comment:
-    url:
-    licence:
 
-# I wish to submit the following classes as entirely my own (remove this if
-# you want to just submit methods):
+# I wish to submit the following classes.
 class:
-   - 
-   - 
+   - /gui/assets/ folder. Although this is not code, I created all the assets and visuals of the game. It is what I am most proud of, and spent the most time on.
+   - /gui/ViewerScene
+   - /gui/MenuScene
+   - /tests/comp1140.ass2/model/StateTest
 
-# I wish to submit the following methods as entirely my own (remove this if
-# you want to just submit classes):
-method:
-   - 
-   - 
 
 # sign *your* name and uid here
-name:
-uid:
+name: Andrew Kerr
+uid: u7286774
