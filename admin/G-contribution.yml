@@ -10,7 +10,7 @@ declaration: >-
 contributions:
   - uid: u7286774
     contribution: 33
-  - uid:
+  - uid: u6867384
     contribution: 33
   - uid:
     contribution: 33
@@ -20,7 +20,7 @@ contributions:
 signatures:
   - name: Andrew Kerr
     uid: u7286774
-  - name:
-    uid:
+  - name: Zack Noyes
+    uid: u6867384
   - name:
     uid:
