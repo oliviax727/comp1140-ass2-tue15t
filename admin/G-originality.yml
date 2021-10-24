@@ -34,6 +34,10 @@ declaration: >-
 #
 # Add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external assets)
+assets:
+  - comment: Blue and White Wallpaper
+    url: https://wallpaperaccess.com/download/blue-and-white-1236480
+    licence: https://wallpaperaccess.com/faq#personaluse
 
 # Sign *your* name and uids here. (Remove entries if you have fewer
 # than three members.)
@@ -42,5 +46,5 @@ signatures:
     uid: u7280249
   - name: Andrew Kerr
     uid: u7286774
-  - name:
-    uid:
+  - name: Zack Noyes
+    uid: u6867384
